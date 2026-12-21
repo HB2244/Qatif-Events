@@ -631,6 +631,10 @@
   }
 
   function renderWeddings() {
+    try { renderWeddingsCore(); }
+    catch (err) { document.getElementById('weddingsTableBody').innerHTML = '<tr><td colspan="6" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
+  }
+  function renderWeddingsCore() {
     const town = document.getElementById('filterWeddingTown').value;
         const favOnly = document.getElementById('favOnlyCheck').checked;
     const tbody = document.getElementById('weddingsTableBody');
@@ -639,7 +643,7 @@
       (!town || w.town === town) && (!favOnly || favorites.includes(w.id))
     ).sort((a, b) => normDate(a.date).localeCompare(normDate(b.date)) || (a.time === 'نهاراً' ? -1 : 1));
 
-    if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">لا توجد مناسبات زواج مطابقة.</td></tr>'; return; }
+    if (!list.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty">لا توجد مناسبات زواج مطابقة (المحمّل من الخادم: ${weddingsData.length}).</td></tr>`; return; }
 
     let html = '', lastKey = '', n = 0;
     list.forEach(w => {
@@ -708,6 +712,10 @@
   }
 
   function renderDeaths() {
+    try { renderDeathsCore(); }
+    catch (err) { document.getElementById('deathsTableBody').innerHTML = '<tr><td colspan="7" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
+  }
+  function renderDeathsCore() {
     const town = document.getElementById('filterDeathTown').value;
     const tbody = document.getElementById('deathsTableBody');
     viewDeaths = deathsData.filter(d => !town || d.town === town);
