@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#059669">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="مناسبات القطيف">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>مناسبات الزواج والوفيات - القطيف</title>
+  <style>
+    :root { --primary:#059669; --dark:#064e3b; --gray:#64748b; --border:#a7f3d0; --bg:#f0fdf4; --card:#fff; --success:#15803d; --danger:#b91c1c; --head:#d1fae5; --headtxt:#065f46; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; -webkit-tap-highlight-color:transparent; }
+    body { background:var(--bg); color:var(--dark); line-height:1.6; padding-bottom:calc(76px + env(safe-area-inset-bottom)); transition:background .3s,color .3s; }
+    header { background:linear-gradient(135deg,#059669,#10b981); color:#fff; padding:1.1rem 1rem; padding-top:calc(1.1rem + env(safe-area-inset-top)); text-align:center; }
+    header h1 { font-size:1.35rem; margin-bottom:.2rem; }
+    header p { font-size:.85rem; opacity:.95; }
+    .container { max-width:1150px; margin:1rem auto; padding:0 .75rem; }
+
+    /* التبويبات: شريط سفلي ثابت على الجوال */
+    .tabs { position:fixed; bottom:0; right:0; left:0; z-index:500; display:flex; background:var(--card); border-top:1px solid var(--border); padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -2px 10px rgba(0,0,0,.08); }
+    .tab-btn { flex:1; min-height:60px; padding:.4rem .2rem; border:none; background:transparent; font-size:.8rem; font-weight:bold; color:var(--gray); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; }
+    .tab-btn .ic { font-size:1.35rem; line-height:1; }
+    .tab-btn.active { color:var(--primary); box-shadow:inset 0 3px 0 var(--primary); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+
+    .toolbar { display:flex; flex-direction:column; gap:.7rem; margin-bottom:1rem; background:var(--card); padding:.8rem; border-radius:10px; border:1px solid var(--border); }
+    .filters { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; align-items:center; }
+    .filters .full { grid-column:1/-1; }
+    select, input[type=text], input[type=date], input[type=password], input[type=tel], textarea { width:100%; min-height:46px; padding:.6rem .75rem; border:1px solid var(--border); border-radius:8px; font-size:16px; background:#fff; color:#111; }
+    input[type=file] { width:100%; font-size:15px; padding:.4rem 0; }
+    textarea { min-height:80px; }
+
+    .btn { min-height:46px; padding:.6rem 1.1rem; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size:1rem; display:inline-flex; align-items:center; justify-content:center; gap:.4rem; }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-success { background:var(--success); color:#fff; }
+    .btn-danger { background:var(--danger); color:#fff; }
+    .btn-outline { background:var(--card); border:1px solid var(--border); color:var(--dark); }
+    .btn-sm { min-height:40px; padding:.35rem .8rem; font-size:.9rem; }
+    .btn-block { width:100%; }
+
+    .table-wrap { background:var(--card); border-radius:10px; border:1px solid var(--border); overflow:hidden; }
+    table { width:100%; border-collapse:collapse; text-align:right; }
+    th, td { padding:.75rem; border-bottom:1px solid var(--border); font-size:.95rem; vertical-align:middle; }
+    th { background:var(--head); color:var(--headtxt); }
+    tr.day-row td { background:#fef9c3; color:#713f12; font-weight:bold; text-align:center; }
+    .fav-btn { background:none; border:none; font-size:1.6rem; cursor:pointer; color:#cbd5e1; min-width:44px; min-height:44px; }
+    .fav-btn.active { color:#ef4444; }
+    .empty { text-align:center; padding:1.5rem; color:var(--gray); }
+
+    /* الجوال: تحويل الجداول إلى بطاقات */
+    @media (max-width:720px) {
+      .table-wrap { border:none; background:transparent; }
+      table, tbody, tr, td { display:block; width:100%; }
+      thead { display:none; }
+      tr { background:var(--card); border:1px solid var(--border); border-radius:10px; margin-bottom:.6rem; overflow:hidden; }
+      td { display:flex; justify-content:space-between; align-items:center; gap:.8rem; padding:.55rem .8rem; border-bottom:1px dashed var(--border); text-align:left; }
+      td:last-child { border-bottom:none; }
+      td::before { content:attr(data-label); font-weight:bold; color:var(--gray); font-size:.85rem; flex-shrink:0; text-align:right; }
+      td.nolabel::before { display:none; }
+      td.nolabel { justify-content:flex-start; }
+      tr.day-row { background:#fef9c3; border-color:#fde047; }
+      tr.day-row td { justify-content:center; text-align:center; }
+      tr.day-row td::before { display:none; }
+    }
+    @media (min-width:721px) {
+      .tabs { position:static; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; box-shadow:none; }
+      body { padding-bottom:2rem; }
+      .tab-btn { flex-direction:row; gap:.4rem; font-size:1rem; min-height:52px; }
+      .toolbar { flex-direction:row; justify-content:space-between; align-items:center; }
+      .filters { display:flex; flex-wrap:wrap; }
+      select, input[type=text], input[type=date], input[type=password], input[type=tel] { width:auto; }
+      .form-grid select, .form-grid input, .form-group select, .form-group input[type=text], .form-group input[type=date], .form-group input[type=tel] { width:100%; }
+    }
+
+    /* النوافذ: ملء الشاشة على الجوال */
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:1000; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:.75rem; }
+    .modal-box { background:var(--card); max-width:720px; margin:0 auto; border-radius:12px; padding:1.1rem; border-top:5px solid var(--primary); color:#111; }
+    @media (max-width:720px) { .modal { padding:0; } .modal-box { border-radius:0; min-height:100dvh; padding-bottom:calc(1.5rem + env(safe-area-inset-bottom)); } }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:.7rem; margin-bottom:1rem; position:sticky; top:0; background:inherit; z-index:2; }
+    .modal-header h3 { font-size:1.1rem; }
+    .close-btn { background:none; border:none; font-size:2rem; line-height:1; cursor:pointer; color:var(--gray); min-width:44px; min-height:44px; }
+
+    .form-section { background:#f0fdf4; border:1px solid #bbf7d0; padding:.9rem; border-radius:10px; margin-bottom:1rem; }
+    .form-section h4 { color:var(--primary); margin-bottom:.8rem; border-bottom:1px solid #a7f3d0; padding-bottom:.4rem; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; }
+    .form-group { display:flex; flex-direction:column; gap:.3rem; margin-bottom:.8rem; }
+    .form-group label { font-weight:600; font-size:.95rem; }
+    .dyn-list { display:flex; flex-direction:column; gap:.4rem; }
+    .dyn-row { display:flex; gap:.4rem; }
+    .dyn-row input { flex:1; }
+    .check-group { display:flex; gap:1rem; flex-wrap:wrap; margin-top:.3rem; }
+    .check-group label { display:flex; align-items:center; gap:.4rem; font-weight:normal; min-height:40px; }
+    .check-group input, .check-inline input { width:22px; height:22px; }
+    .check-inline { display:flex; align-items:center; gap:.4rem; font-weight:bold; min-height:44px; }
+    .condolence-split { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:.8rem; }
+    .condolence-card { background:#fff; padding:.9rem; border-radius:10px; border:1px solid #cbd5e1; }
+    .condolence-card.men { border-top:4px solid #1e40af; }
+    .condolence-card.women { border-top:4px solid #be185d; }
+    .badge { padding:.2rem .55rem; border-radius:12px; font-size:.8rem; font-weight:bold; }
+    .badge-pending { background:#fef3c7; color:#92400e; }
+    .badge-approved { background:#dcfce7; color:#166534; }
+    .admin-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem; margin-bottom:1rem; }
+    .avatar-img { width:48px; height:48px; border-radius:50%; object-fit:cover; border:1px solid var(--border); }
+    .joy-banner, .mourning-banner { text-align:center; padding:.7rem; border-radius:10px; margin-bottom:1rem; font-size:.92rem; font-weight:600; }
+    .joy-banner { background:linear-gradient(135deg,#d1fae5,#ecfdf5); color:#065f46; border:1px solid #6ee7b7; }
+    .mourning-banner { background:#000; color:#d4d4d8; border:1px solid #27272a; }
+    .sub-row { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.6rem 0; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; }
+
+    /* ثيم الإدارة */
+    body.admin-theme { --primary:#1e40af; --dark:#0f172a; --border:#cbd5e1; --bg:#f8fafc; --head:#f1f5f9; --headtxt:#334155; }
+    body.admin-theme header { background:linear-gradient(135deg,#1e3a8a,#1e40af); }
+
+    /* ثيم الوفيات */
+    body.mourning-theme { --primary:#3f3f46; --dark:#f4f4f5; --gray:#a1a1aa; --border:#27272a; --bg:#09090b; --card:#121215; --head:#000; --headtxt:#e4e4e7; }
+    body.mourning-theme header { background:linear-gradient(135deg,#000,#18181b); border-bottom:2px solid #3f3f46; }
+    body.mourning-theme .tab-btn.active { color:#fff; box-shadow:inset 0 3px 0 #a1a1aa; }
+    body.mourning-theme select, body.mourning-theme input[type=text], body.mourning-theme textarea { background:#18181b; color:#f4f4f5; border-color:#3f3f46; }
+    body.mourning-theme td { color:#e4e4e7; }
+    body.mourning-theme .btn-primary { background:#000; border:1px solid #52525b; }
+    body.mourning-theme .btn-outline { background:#18181b; color:#e4e4e7; border-color:#3f3f46; }
+    body.mourning-theme .modal-box { background:#121215; color:#f4f4f5; border:1px solid #3f3f46; }
+    body.mourning-theme .avatar-img { filter:grayscale(100%); }
+    .modal-box.dark-box .form-section { background:#18181b; border-color:#27272a; }
+    .modal-box.dark-box .form-section h4 { color:#d4d4d8; border-bottom-color:#3f3f46; }
+    .modal-box.dark-box .condolence-card { background:#09090b; border-color:#27272a; }
+    .modal-box.dark-box select, .modal-box.dark-box input[type=text], .modal-box.dark-box input[type=date], .modal-box.dark-box textarea { background:#18181b; color:#f4f4f5; border-color:#3f3f46; }
+    .modal-box.dark-box h5 { color:#e4e4e7 !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>مناسبات الزواج والوفيات - القطيف</h1>
+  <p>منصة مجتمعية موحدة لتوثيق مناسبات الزواج ومجالس العزاء</p>
+</header>
+
+<div class="container">
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('weddings', this)"><span class="ic">💍</span><span>مناسبات الزواج</span></button>
+    <button class="tab-btn" onclick="switchTab('deaths', this)"><span class="ic">🏴</span><span>الوفيات</span></button>
+    <button class="tab-btn" onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
+  </nav>
+
+  <!-- ===== مناسبات الزواج ===== -->
+  <div id="tab-weddings" class="tab-content active">
+    <div class="joy-banner">🌿 بارك الله لهما وبارك عليهما وجمع بينهما في خير 🌿</div>
+    <div class="toolbar">
+      <button class="btn btn-primary btn-block" onclick="openModal('weddingModal')">➕ إضافة مناسبة زواج جديدة</button>
+      <div class="filters">
+        <label class="check-inline full"><input type="checkbox" id="favOnlyCheck" onchange="renderWeddings()"> ❤ المفضلة فقط</label>
+        <select id="filterWeddingTown" class="full" onchange="renderWeddings()"><option value="">جميع البلدان</option></select>
+        <button type="button" class="btn btn-outline full" onclick="loadPublicData()">🔄 تحديث القائمة</button>
+        
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:55px;">مفضلة</th><th style="width:40px;">م</th><th>صاحب المناسبة</th><th>المكان</th><th>البلد</th><th>بطاقة الدعوة</th>
+        </tr></thead>
+        <tbody id="weddingsTableBody"><tr><td colspan="6" class="empty">جاري التحميل...</td></tr></tbody>
+      </table>
+    </div>
+    <p id="weddingsMeta" style="text-align:center;font-size:.8rem;color:var(--gray);margin-top:.6rem;"></p>
+  </div>
+
+  <!-- ===== الوفيات ===== -->
+  <div id="tab-deaths" class="tab-content">
+    <div class="mourning-banner">﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾</div>
+    <div class="toolbar">
+      <button class="btn btn-primary btn-block" onclick="openDeathForm()">➕ إضافة حالة وفاة جديدة</button>
+      <div class="filters"><select id="filterDeathTown" class="full" onchange="renderDeaths()"><option value="">جميع البلدان</option></select>
+        <button type="button" class="btn btn-outline" onclick="openMine()">📋 طلباتي <span id="mineCount"></span></button>
+        <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>م</th><th>الصورة</th><th>اسم المتوفى/ة</th><th>البلدة</th><th>تاريخ الوفاة</th><th>التشييع</th><th>التفاصيل</th></tr></thead>
+        <tbody id="deathsTableBody"><tr><td colspan="7" class="empty">جاري التحميل...</td></tr></tbody>
+      </table>
+    </div>
+    <p id="deathsMeta" style="text-align:center;font-size:.8rem;color:var(--gray);margin-top:.6rem;"></p>
+  </div>
+
+  <!-- ===== الإدارة ===== -->
+  <div id="tab-admin" class="tab-content">
+    <div id="adminLoginBox" class="admin-card" style="max-width:420px;margin:1.5rem auto;text-align:center;">
+      <h3 style="margin-bottom:1rem;">دخول الإدارة</h3>
+      <div class="form-group"><input type="password" id="adminPassInput" placeholder="كلمة مرور المدير العام أو الثانوي"></div>
+      <button class="btn btn-primary btn-block" onclick="loginAdmin()">تسجيل الدخول</button>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <div class="toolbar">
+        <div>مرحباً: <strong id="adminRoleLabel"></strong></div>
+        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">خروج</button>
+      </div>
+
+      <div class="admin-card">
+        <h4>🩺 فحص حالة البيانات</h4>
+        <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">يعرض عدد السجلات وقيم عمود الحالة في الشيت للتأكد من الاعتماد.</p>
+        <button class="btn btn-outline btn-block" onclick="runDiagnose()">تشغيل الفحص</button>
+        <pre id="diagOut" style="white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;margin-top:.6rem;"></pre>
+      </div>
+
+      <div id="superImportSection" class="admin-card" style="display:none;">
+        <h4>📥 رفع المعلومات عن طريق ملف (CSV)</h4>
+        <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">اختر نوع السجل ثم ارفع الملف ليُضاف ويُعتمد مباشرة.</p>
+        <div class="filters">
+          <select id="importType" class="full"><option value="Weddings">مناسبات الزواج</option><option value="Deaths">سجل الوفيات</option></select>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" class="full">
+          <button class="btn btn-success full" onclick="handleCSVUpload()">رفع واستيراد الملف</button>
+        </div>
+      </div>
+
+      <div id="superSubAdminsSection" class="admin-card" style="display:none;">
+        <h4>👥 إضافة مدير ثانوي بصلاحيات محددة</h4>
+        <div class="form-grid" style="margin-top:.8rem;">
+          <input type="text" id="subAdminName" placeholder="اسم المدير الثانوي">
+          <input type="text" id="subAdminPass" placeholder="كلمة المرور الخاصة به">
+        </div>
+        <div class="check-group" style="margin:.6rem 0;">
+          <label><input type="checkbox" value="approve" class="sub-perm" checked> اعتماد المناسبات</label>
+          <label><input type="checkbox" value="delete" class="sub-perm"> حذف السجلات</label>
+          <label><input type="checkbox" value="import" class="sub-perm"> رفع ملفات</label>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير الثانوي</button>
+        <div id="subAdminsList" style="margin-top:1rem;"></div>
+      </div>
+
+      <div class="admin-card">
+        <h4 style="margin-bottom:.8rem;">💍 إدارة طلبات مناسبات الزواج</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>الحالة</th><th>صاحب المناسبة</th><th>المكان والبلد</th><th>التاريخ</th><th>رافع الطلب (سرّي)</th><th>الإجراءات</th></tr></thead>
+          <tbody id="adminWeddingsBody"></tbody>
+        </table></div>
+      </div>
+
+      <div class="admin-card">
+        <h4 style="margin-bottom:.8rem;">🏴 إدارة طلبات الوفيات</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>الحالة</th><th>اسم المتوفى/ة</th><th>البلدة</th><th>تاريخ الوفاة</th><th>المُبلّغ (سرّي)</th><th>الإجراءات</th></tr></thead>
+          <tbody id="adminDeathsBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نموذج الزواج ===== -->
+<div id="weddingModal" class="modal"><div class="modal-box">
+  <div class="modal-header"><h3>💍 إضافة مناسبة زواج جديدة</h3><button class="close-btn" onclick="closeModal('weddingModal')">&times;</button></div>
+  <form id="weddingForm" onsubmit="submitWedding(event)">
+    <div class="form-grid">
+      <div class="form-group"><label>اسم العريس الثلاثي *</label><input type="text" id="wGroom" required></div>
+      <div class="form-group"><label>اسم والد العروس الثلاثي *</label><input type="text" id="wBrideFather" required></div>
+      <div class="form-group"><label>البلد *</label><select id="wTown" required data-other="wTownOther" onchange="onCombo(this)"></select><input type="text" id="wTownOther" placeholder="اكتب اسم البلد" style="display:none;margin-top:.4rem;"></div>
+      
+      <div class="form-group"><label>اسم المكان *</label>
+        <select id="wPlaceSelect" required data-other="wPlaceOther" onchange="onCombo(this)"></select>
+        <input type="text" id="wPlaceOther" placeholder="اكتب اسم المكان" style="display:none;margin-top:.4rem;">
+      </div>
+      <div class="form-group"><label>تاريخ الزواج *</label><input type="date" id="wDate" required></div>
+      <div class="form-group"><label>توقيت الزواج *</label>
+        <select id="wTime" required><option value="ليلاً">ليلاً</option><option value="نهاراً">نهاراً</option></select></div>
+      <div class="form-group"><label>صورة بطاقة الدعوة (اختياري)</label><input type="file" id="wCardImg" accept="image/*"></div>
+    </div>
+    <div class="form-section" style="background:#fffbeb;border-color:#fde68a;color:#451a03;">
+      <h4 style="color:#92400e;">🔒 بيانات التواصل (تظهر للمدير فقط ولا تُنشر)</h4>
+      <div class="form-grid">
+        <div class="form-group"><label>اسم رافع الطلب *</label><input type="text" id="wContactName" required></div>
+        <div class="form-group"><label>رقم التواصل (جوال / واتساب) *</label><input type="tel" inputmode="tel" id="wContactPhone" required placeholder="05xxxxxxxx"></div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">إرسال للاعتماد</button>
+  </form>
+</div></div>
+
+<!-- ===== استمارة تسجيل بيانات المتوفي ===== -->
+<div id="deathModal" class="modal"><div class="modal-box dark-box">
+  <div class="modal-header"><h3 id="deathModalTitle">🏴 استمارة تسجيل بيانات المتوفي</h3><button class="close-btn" onclick="closeModal('deathModal')">&times;</button></div>
+  <form id="deathForm" onsubmit="submitDeath(event)">
+    <div class="form-section" style="border-style:dashed;">
+      <strong>ℹ️ خبر سريع:</strong> يكفي الآن كتابة الاسم والبلدة والجنس ثم الإرسال. وعند توفر وقت التشييع ومكان الفاتحة افتح زر «طلباتي» وأضفها.
+    </div>
+    <div class="form-section">
+      <h4>1. البيانات الأساسية والعائلة</h4>
+      <div class="form-grid">
+        <div class="form-group"><label>اسم المتوفى الكامل *</label><input type="text" id="dName" required></div>
+        <div class="form-group"><label>البلدة *</label><select id="dTown" required data-other="dTownOther" onchange="onCombo(this)"></select><input type="text" id="dTownOther" placeholder="اكتب اسم البلدة" style="display:none;margin-top:.4rem;"></div>
+        <div class="form-group"><label>الجنس *</label>
+          <select id="dGender" required onchange="toggleGenderFields()"><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select></div>
+      </div>
+      <div id="malePhotoGroup" class="form-group"><label>صورة المتوفى (للذكور - اختياري)</label><input type="file" id="dPhoto" accept="image/*"></div>
+      <div class="form-group"><label id="spouseLabel">اسم الزوجة</label><input type="text" id="dSpouse"></div>
+
+      <div class="form-group"><label>اسم الأبناء</label><div id="list-sons" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-sons','اسم الابن')">+ إضافة ابن</button></div>
+      <div class="form-group"><label>اسم البنات</label><div id="list-daughters" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-daughters','اسم البنت')">+ إضافة بنت</button></div>
+      <div class="form-group"><label>اسم والدة الفقيد/ة</label><input type="text" id="dMother"></div>
+      <div class="form-group"><label>أسماء إخوان الفقيد/ة</label><div id="list-brothers" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-brothers','اسم الأخ')">+ إضافة أخ</button></div>
+      <div class="form-group"><label>أسماء أخوات الفقيد/ة</label><div id="list-sisters" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-sisters','اسم الأخت')">+ إضافة أخت</button></div>
+      <div class="form-group"><label>أسماء الأعمام</label><div id="list-pUncles" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-pUncles','اسم العم')">+ إضافة عم</button></div>
+      <div class="form-group"><label>أسماء العمات</label><div id="list-pAunts" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-pAunts','اسم العمة')">+ إضافة عمة</button></div>
+      <div class="form-group"><label>أسماء الخيلان</label><div id="list-mUncles" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-mUncles','اسم الخال')">+ إضافة خال</button></div>
+      <div class="form-group"><label>أسماء الخالات</label><div id="list-mAunts" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-mAunts','اسم الخالة')">+ إضافة خالة</button></div>
+      <div class="form-group"><label>أزواج وزوجات أبناء وبنات الفقيد/ة</label><div id="list-inLaws" class="dyn-list"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-inLaws','الاسم')">+ إضافة اسم</button></div>
+
+      <div class="form-grid">
+        <div class="form-group"><label>اسم الجد من الأب</label><input type="text" id="dPGrandfather"></div>
+        <div class="form-group"><label>اسم الجد من الأم</label><input type="text" id="dMGrandfather"></div>
+        <div class="form-group"><label>اسم الجدة من الأب</label><input type="text" id="dPGrandmother"></div>
+        <div class="form-group"><label>اسم الجدة من الأم</label><input type="text" id="dMGrandmother"></div>
+      </div>
+      <div id="husbandMotherGroup" class="form-group" style="display:none;"><label>والدة زوج الفقيدة</label><input type="text" id="dHusbandMother"></div>
+      <div class="form-group"><label>أقارب وأرحام آخرون (غير مذكورين سابقاً)</label>
+        <textarea id="dOtherRelatives" placeholder="اكتب أي أقارب أو أرحام إضافيين هنا..."></textarea></div>
+    </div>
+
+    <div class="form-section">
+      <h4>2. تاريخ الوفاة ومراسم التشييع</h4>
+      <div class="form-grid">
+        <div class="form-group"><label>نوع التقويم *</label>
+          <select id="dDateType" onchange="toggleDateInput()"><option value="ميلادي">ميلادي</option><option value="هجري">هجري</option></select></div>
+        <div class="form-group"><label>تاريخ الوفاة</label>
+          <input type="date" id="dDateGreg">
+          <input type="text" id="dDateHijri" placeholder="مثال: 15 جمادى الآخرة 1448 هـ" style="display:none;"></div>
+        <div class="form-group"><label>مكان التشييع</label><select id="dFuneralPlace" data-other="dFuneralOther" onchange="onCombo(this)"></select><input type="text" id="dFuneralOther" placeholder="اكتب مكان التشييع" style="display:none;margin-top:.4rem;"></div>
+        <div class="form-group"><label>وقت وتاريخ التشييع</label><input type="text" id="dFuneralTime" placeholder="مثال: اليوم الساعة 4:00 عصراً"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4>3. مكان الفاتحة</h4>
+      <div class="form-group">
+        <label>فاتحة الرجال</label>
+        <select id="dMenPlace" data-other="dMenOther" onchange="onCombo(this)"></select>
+        <input type="text" id="dMenOther" placeholder="اكتب مكان فاتحة الرجال" style="display:none;margin-top:.4rem;">
+        <div class="check-group">
+          <label><input type="checkbox" class="men-time" value="الصبح"> الصبح</label>
+          <label><input type="checkbox" class="men-time" value="العصر" checked> العصر</label>
+          <label><input type="checkbox" class="men-time" value="الليل" checked> الليل</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>فاتحة النساء</label>
+        <select id="dWomenPlace" data-other="dWomenOther" onchange="onCombo(this)"></select>
+        <input type="text" id="dWomenOther" placeholder="اكتب مكان فاتحة النساء" style="display:none;margin-top:.4rem;">
+        <div class="check-group">
+          <label><input type="checkbox" class="women-time" value="الصبح"> الصبح</label>
+          <label><input type="checkbox" class="women-time" value="العصر" checked> العصر</label>
+          <label><input type="checkbox" class="women-time" value="الليل" checked> الليل</label>
+        </div>
+      </div>
+    </div>
+    <div class="form-section">
+      <h4>4. بيانات المُبلّغ (اختيارية - تظهر للإدارة فقط)</h4>
+      <div class="form-grid">
+        <div class="form-group"><label>الاسم</label><input type="text" id="dContactName"></div>
+        <div class="form-group"><label>رقم التواصل</label><input type="tel" inputmode="tel" id="dContactPhone"></div>
+      </div>
+    </div>
+    <button type="submit" id="deathSubmitBtn" class="btn btn-primary btn-block">إرسال بيانات المتوفي للاعتماد</button>
+  </form>
+</div></div>
+
+<!-- رمز التعديل بعد الإرسال -->
+<div id="resultModal" class="modal"><div class="modal-box dark-box">
+  <div class="modal-header"><h3>✅ تم إرسال الخبر للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
+  <p>رمز التعديل الخاص بطلبك:</p>
+  <div id="resCode" style="font-size:2rem;font-weight:bold;letter-spacing:.2rem;text-align:center;padding:.8rem;margin:.6rem 0;border:2px dashed #a1a1aa;border-radius:10px;direction:ltr;"></div>
+  <p style="font-size:.92rem;">تم حفظ الطلب تلقائياً في هذا الجهاز تحت زر «طلباتي». وعند توفر وقت التشييع ومكان الفاتحة افتح «طلباتي» واضغط «تحديث المعلومات». احتفظ بالرمز لتعديل الطلب من جهاز آخر.</p>
+  <div class="filters" style="margin-top:.8rem;">
+    <button class="btn btn-outline" onclick="copyCode()">📋 نسخ الرمز</button>
+    <a class="btn btn-outline" id="resWa" target="_blank" rel="noopener" style="text-decoration:none;">إرسال عبر واتساب</a>
+    <button class="btn btn-primary full" onclick="closeModal('resultModal'); openMine()">فتح «طلباتي»</button>
+  </div>
+</div></div>
+
+<!-- طلباتي -->
+<div id="mineModal" class="modal"><div class="modal-box dark-box">
+  <div class="modal-header"><h3>📋 طلباتي</h3><button class="close-btn" onclick="closeModal('mineModal')">&times;</button></div>
+  <div id="mineList"><p class="empty">جاري التحميل...</p></div>
+  <div class="form-section" style="margin-top:1rem;">
+    <h4>استعادة طلب برمز التعديل</h4>
+    <div class="dyn-row"><input type="text" id="mineCodeInput" placeholder="اكتب الرمز" style="direction:ltr;text-transform:uppercase;"><button type="button" class="btn btn-primary" onclick="addMineCode()">إضافة</button></div>
+  </div>
+</div></div>
+
+<!-- تفاصيل المتوفى -->
+<div id="detailsModal" class="modal"><div class="modal-box dark-box">
+  <div class="modal-header"><h3>تفاصيل المتوفى ومجلس الفاتحة</h3><button class="close-btn" onclick="closeModal('detailsModal')">&times;</button></div>
+  <div id="detBody" style="line-height:1.9;"></div>
+</div></div>
+
+<!-- تنبيه التكرار -->
+<div id="dupModal" class="modal" style="z-index:1100;"><div class="modal-box">
+  <div class="modal-header"><h3>⚠️ يوجد إدخال مشابه</h3><button class="close-btn" onclick="closeModal('dupModal')">&times;</button></div>
+  <p id="dupIntro" style="margin-bottom:.8rem;"></p>
+  <div id="dupList"></div>
+  <div class="filters" style="margin-top:1rem;">
+    <button class="btn btn-outline" onclick="closeModal('dupModal')">إلغاء الإرسال (هو نفسه)</button>
+    <button class="btn btn-primary" id="dupForceBtn">إرسال رغم ذلك (مختلف)</button>
+  </div>
+</div></div>
+
+<script src="config.js" onerror="window.__noConfig = true"></script>
+<script>
+  // يعمل بطريقتين: داخل Apps Script مباشرة (google.script.run الأصلي)، أو كتطبيق مستضاف عبر fetch
+  (function () {
+    var shown = false;
+    window.addEventListener('error', function (e) {
+      if (shown) return; shown = true;
+      alert('حدث خطأ في التطبيق: ' + (e.message || 'غير معروف'));
+    });
+    var native = window.google && window.google.script && window.google.script.run;
+    if (!native) {
+      window.google = { script: { get run() {
+        var ok = function () {}, fail = function () { alert('تعذر الاتصال بالخادم، تحقق من الإنترنت.'); };
+        var proxy = new Proxy({}, { get: function (_, name) {
+          if (name === 'withSuccessHandler') return function (f) { ok = f; return proxy; };
+          if (name === 'withFailureHandler') return function (f) { fail = f; return proxy; };
+          return function () {
+            var args = Array.prototype.slice.call(arguments);
+            var url = (typeof API_URL !== 'undefined') ? API_URL : '';
+            if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {
+              alert(window.__noConfig ? 'ملف config.js غير موجود بجانب index.html على الاستضافة.' : 'رابط الخادم غير مضبوط. افتح config.js وضع رابط النشر الذي ينتهي بـ /exec.');
+              return fail(new Error('API_URL not set'));
+            }
+            fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: name, args: args }) })
+              .then(function (r) { return r.json(); })
+              .then(function (r) { if (r && r.error) { alert('خطأ من الخادم: ' + r.error); fail(new Error(r.error)); } else ok(r); })
+              .catch(function (e) { fail(e); });
+          };
+        }});
+        return proxy;
+      }}};
+    }
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && !native) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  })();
+</script>
+<script>
+  const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين"];
+  const VENUES = ["مجلس المبارك بحي البحر","حسينية السنان بحي البحر","حسينية الجشي بحي البحر","قصر النسيم بالمجيدية","حسينية الصادق","حسينية الإمام موسى بن جعفر","قاعة توليب 2","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية آل سعيد بالدويج","حسينية الإمام الحسن","مجلس الكوثر","صالة الأقمار الخمسة","صالة الحنابي","حسينية دار المصطفى","حسينية العسيف بالشويكه","قصر الغانم للمناسبات"];
+  const FUNERAL_PLACES = ["مغتسل الدبابية","من تقاطع شارع الملك فيصل بجوار مقبرة الخباقة","من حسينية الفاطمية","من مغتسل البستان"];
+  let weddingsData = [], deathsData = [], viewDeaths = [], adminSession = null;
+  let favorites = [];
+  try { favorites = JSON.parse(localStorage.getItem('qatif_favs') || '[]'); } catch (e) {}
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^(data:image\/|https:\/\/)/.test(u || '') ? u : '';
+  const run = () => google.script.run;
+
+  window.onload = function () {
+    updateMineCount(); refreshLists(); initDynamicLists(); toggleGenderFields(); loadPublicData();
+  };
+
+  // ===== القوائم المنسدلة المتجددة (تتحدث من البيانات المعتمدة) =====
+  const uniq = arr => Array.from(new Set(arr.map(x => (x || '').trim()).filter(Boolean)));
+  const stripTimes = v => (v || '').replace(/\s*\([^)]*\)\s*$/, '');
+  function fillCombo(id, items, emptyLabel) {
+    const el = document.getElementById(id), cur = el.value;
+    el.innerHTML = '';
+    el.add(new Option(emptyLabel || '-- اختر --', ''));
+    items.forEach(v => el.add(new Option(v, v)));
+    el.add(new Option('أخرى (إضافة جديد)...', '__other'));
+    if (cur && (items.includes(cur) || cur === '__other')) el.value = cur;
+    onCombo(el);
+  }
+  function fillFilter(id, items, allLabel) {
+    const el = document.getElementById(id), cur = el.value;
+    el.innerHTML = '';
+    el.add(new Option(allLabel, ''));
+    items.forEach(v => el.add(new Option(v, v)));
+    if (items.includes(cur)) el.value = cur;
+  }
+  function onCombo(sel) {
+    const inp = document.getElementById(sel.dataset.other);
+    const other = sel.value === '__other';
+    inp.style.display = other ? 'block' : 'none';
+    inp.required = other;
+  }
+  const getCombo = id => {
+    const el = document.getElementById(id);
+    return el.value === '__other' ? document.getElementById(el.dataset.other).value.trim() : el.value;
+  };
+  function refreshLists() {
+    const towns = uniq([...TOWNS, ...weddingsData.map(w => w.town), ...deathsData.map(d => d.town)]);
+    const venues = uniq([...VENUES, ...weddingsData.map(w => w.place_name)]);
+    const funerals = uniq([...FUNERAL_PLACES, ...deathsData.map(d => d.funeral_place)]);
+    const condol = uniq([...VENUES, ...deathsData.flatMap(d => [stripTimes(d.men_condolence), stripTimes(d.women_condolence)])]);
+    fillFilter('filterWeddingTown', towns, 'جميع البلدان');
+    fillFilter('filterDeathTown', towns, 'جميع البلدان');
+    fillCombo('wTown', towns, '-- اختر البلد --');
+    fillCombo('dTown', towns, '-- اختر البلدة --');
+    fillCombo('wPlaceSelect', venues, '-- اختر المكان --');
+    fillCombo('dFuneralPlace', funerals, '-- اختر مكان التشييع --');
+    fillCombo('dMenPlace', condol, '-- اختر المكان --');
+    fillCombo('dWomenPlace', condol, '-- اختر المكان --');
+  }
+  function resetCombos() { document.querySelectorAll('select[data-other]').forEach(onCombo); }
+  function initDynamicLists() {
+    ['list-sons','list-daughters','list-brothers','list-sisters','list-pUncles','list-pAunts','list-mUncles','list-mAunts','list-inLaws'].forEach(id => addDynInput(id, 'الاسم'));
+  }
+  function addDynInput(containerId, placeholder) {
+    const row = document.createElement('div');
+    row.className = 'dyn-row';
+    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = placeholder;
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-danger btn-sm'; del.textContent = '×';
+    del.onclick = () => row.remove();
+    row.append(inp, del);
+    document.getElementById(containerId).appendChild(row);
+  }
+  const getDynValues = id => Array.from(document.querySelectorAll('#' + id + ' input')).map(i => i.value.trim()).filter(Boolean);
+
+  function switchTab(tab, btnEl) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btnEl.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.body.classList.remove('mourning-theme', 'admin-theme');
+    if (tab === 'deaths') document.body.classList.add('mourning-theme');
+    else if (tab === 'admin') document.body.classList.add('admin-theme');
+    window.scrollTo(0, 0);
+  }
+  function openModal(id) { document.getElementById(id).style.display = 'block'; document.body.style.overflow = 'hidden'; }
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+    const anyOpen = Array.from(document.querySelectorAll('.modal')).some(m => m.style.display === 'block');
+    document.body.style.overflow = anyOpen ? 'hidden' : '';
+  }
+
+  function toggleGenderFields() {
+    const g = document.getElementById('dGender').value;
+    document.getElementById('malePhotoGroup').style.display = g === 'ذكر' ? 'flex' : 'none';
+    document.getElementById('husbandMotherGroup').style.display = g === 'أنثى' ? 'flex' : 'none';
+    document.getElementById('spouseLabel').textContent = g === 'ذكر' ? 'اسم الزوجة' : 'اسم الزوج';
+  }
+  function toggleDateInput() {
+    const greg = document.getElementById('dDateType').value === 'ميلادي';
+    const g = document.getElementById('dDateGreg'), h = document.getElementById('dDateHijri');
+    g.style.display = greg ? 'block' : 'none';
+    h.style.display = greg ? 'none' : 'block';
+  }
+
+  // ضغط الصورة بحيث لا تتجاوز حد الخلية في Google Sheets (50,000 حرف)
+  function compressImage(file, callback) {
+    if (!file) return callback('');
+    const reader = new FileReader();
+    reader.onerror = () => callback('');
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = () => callback('');
+      img.onload = () => {
+        let maxW = 420, q = 0.7, out = '';
+        for (let i = 0; i < 8; i++) {
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          out = c.toDataURL('image/jpeg', q);
+          if (out.length <= 45000) return callback(out);
+          maxW *= 0.8; q = Math.max(0.4, q - 0.07);
+        }
+        alert('الصورة كبيرة جداً، ستُرسل المناسبة بدون صورة.');
+        callback('');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadPublicData() {
+    const stamp = () => new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+    const load = (type, metaId, apply) => {
+      const meta = document.getElementById(metaId);
+      run().withSuccessHandler(res => {
+        try {
+          if (res.status !== 'success') { meta.textContent = '⚠ تعذر تحديث القائمة: ' + (res.message || ''); return; }
+          apply(res.data);
+          meta.textContent = `آخر تحديث ${stamp()} — عدد السجلات المعتمدة: ${res.data.length}`;
+        } catch (err) { meta.textContent = '⚠ خطأ في عرض القائمة: ' + err.message; }
+      }).withFailureHandler(() => { meta.textContent = '⚠ تعذر الاتصال بالخادم لتحديث القائمة.'; }).getData(type, false, '');
+    };
+    load('Weddings', 'weddingsMeta', d => { weddingsData = d; refreshLists(); renderWeddings(); });
+    load('Deaths', 'deathsMeta', d => { deathsData = d; refreshLists(); renderDeaths(); });
+  }
+
+  function toggleFavorite(id) {
+    const i = favorites.indexOf(id);
+    if (i === -1) favorites.push(id); else favorites.splice(i, 1);
+    try { localStorage.setItem('qatif_favs', JSON.stringify(favorites)); } catch (e) {}
+    renderWeddings();
+  }
+
+  // ===== تنسيق اليوم والتاريخ كما في جدول الأفراح =====
+  const WD = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  function normDate(s) {
+    s = (s || '').trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    return s;
+  }
+  function dayHeader(dateStr, time) {
+    dateStr = normDate(dateStr);
+    const d = new Date(dateStr + 'T12:00:00');
+    if (isNaN(d)) return esc(dateStr) + ' ' + esc(time || '');
+    const night = time === 'ليلاً';
+    const next = new Date(d.getTime() + 86400000);
+    const dayTxt = night ? `${WD[d.getDay()]} ليلة ${WD[next.getDay()]}` : WD[d.getDay()];
+    let hij = '';
+    try { hij = d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+    const greg = d.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
+    return `${dayTxt} — ${hij} (${greg})`;
+  }
+
+  function renderWeddings() {
+    const town = document.getElementById('filterWeddingTown').value;
+        const favOnly = document.getElementById('favOnlyCheck').checked;
+    const tbody = document.getElementById('weddingsTableBody');
+
+    const list = weddingsData.filter(w =>
+      (!town || w.town === town) && (!favOnly || favorites.includes(w.id))
+    ).sort((a, b) => normDate(a.date).localeCompare(normDate(b.date)) || (a.time === 'نهاراً' ? -1 : 1));
+
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">لا توجد مناسبات زواج مطابقة.</td></tr>'; return; }
+
+    let html = '', lastKey = '', n = 0;
+    list.forEach(w => {
+      const key = normDate(w.date) + '|' + (w.time || '');
+      if (key !== lastKey) { html += `<tr class="day-row"><td colspan="6">${dayHeader(w.date, w.time)}</td></tr>`; lastKey = key; n = 0; }
+      n++;
+      const fav = favorites.includes(w.id);
+      const card = safeUrl(w.card_img) ? `<a href="${safeUrl(w.card_img)}" target="_blank" rel="noopener">عرض البطاقة</a>` : '-';
+      html += `<tr>
+        <td data-label="مفضلة" class="nolabel"><button class="fav-btn ${fav ? 'active' : ''}" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="مفضلة">${fav ? '❤' : '♡'}</button></td>
+        <td data-label="م">${n}</td>
+        <td data-label="صاحب المناسبة"><strong>${esc(w.groom)}</strong> / ${esc(w.bride_father)}</td>
+        <td data-label="المكان">${esc(w.place_name)}</td>
+        <td data-label="البلد">${esc(w.town)}</td>
+        <td data-label="البطاقة">${card}</td>
+      </tr>`;
+    });
+    tbody.innerHTML = html;
+  }
+
+  // ===== كشف التكرار =====
+  function showDuplicates(kind, matches, onForce) {
+    const label = { approved: 'منشورة', pending: 'بانتظار الاعتماد' };
+    dupIntro.textContent = kind === 'Weddings'
+      ? 'وُجدت مناسبة مشابهة أُرسلت من قبل. راجعها قبل المتابعة:'
+      : 'وُجد سجل وفاة مشابه أُرسل من قبل. راجعه قبل المتابعة:';
+    dupList.innerHTML = matches.map(m => `<div class="admin-card" style="margin-bottom:.6rem;">
+      <div class="sub-row"><strong>${esc(m.title)}</strong>
+        <span class="badge ${m.level === 'same' ? 'badge-pending' : 'badge-approved'}">${m.level === 'same' ? 'غالباً نفس السجل' : 'مشابه'}</span></div>
+      <p style="font-size:.9rem;">${[m.date, m.time, m.place, m.town].filter(Boolean).map(esc).join(' • ')}</p>
+      <p style="font-size:.8rem;color:var(--gray);">الحالة: ${label[String(m.status).trim().toLowerCase()] || 'بانتظار الاعتماد'}</p></div>`).join('');
+    dupForceBtn.onclick = () => { closeModal('dupModal'); onForce(); };
+    openModal('dupModal');
+  }
+  // يفحص التكرار ثم ينفذ الإرسال (أو يعرض المشابه للمستخدم)
+  function checkThenSend(kind, probe, btn, send) {
+    btn.disabled = true;
+    run().withSuccessHandler(res => {
+      if (res && res.status === 'success' && res.matches && res.matches.length) { btn.disabled = false; showDuplicates(kind, res.matches, () => send()); }
+      else send();
+    }).withFailureHandler(() => send()).checkDuplicate(kind, probe);
+  }
+
+  function submitWedding(e) {
+    e.preventDefault();
+    const placeName = getCombo('wPlaceSelect'), townName = getCombo('wTown');
+    if (!placeName || !townName) return alert('يرجى تعبئة البلد واسم المكان.');
+    const btn = e.target.querySelector('button[type=submit]');
+    const probe = { groom: wGroom.value.trim(), bride_father: wBrideFather.value.trim(), date: wDate.value, place_name: placeName, town: townName };
+    const send = () => {
+      btn.disabled = true;
+      compressImage(document.getElementById('wCardImg').files[0], img => {
+        const record = {
+          groom: probe.groom, bride_father: probe.bride_father, town: townName, place_name: placeName, date: wDate.value, time: wTime.value,
+          contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim(), card_img: img
+        };
+        run().withSuccessHandler(res => {
+          btn.disabled = false;
+          if (res.status !== 'success') return alert(res.message || 'تعذر الإرسال.');
+          alert(res.message);
+          document.getElementById('weddingForm').reset(); resetCombos(); loadPublicData(); closeModal('weddingModal');
+        }).withFailureHandler(() => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); }).addRecord('Weddings', record);
+      });
+    };
+    checkThenSend('Weddings', probe, btn, send);
+  }
+
+  function renderDeaths() {
+    const town = document.getElementById('filterDeathTown').value;
+    const tbody = document.getElementById('deathsTableBody');
+    viewDeaths = deathsData.filter(d => !town || d.town === town);
+    if (!viewDeaths.length) { tbody.innerHTML = '<tr><td colspan="7" class="empty">لا توجد سجلات وفيات حالياً.</td></tr>'; return; }
+    tbody.innerHTML = viewDeaths.map((d, i) => {
+      const photo = (d.gender === 'ذكر' && safeUrl(d.photo)) ? `<img src="${safeUrl(d.photo)}" class="avatar-img" alt="">` : '🏴';
+      return `<tr>
+        <td data-label="م">${i + 1}</td>
+        <td data-label="الصورة">${photo}</td>
+        <td data-label="الاسم"><strong>${esc(d.name)}</strong></td>
+        <td data-label="البلدة">${esc(d.town)}</td>
+        <td data-label="تاريخ الوفاة">${esc(d.death_date)}</td>
+        <td data-label="التشييع">${esc([d.funeral_place, d.funeral_time].filter(Boolean).join(' - ') || 'سيُعلن لاحقاً')}</td>
+        <td data-label="التفاصيل" class="nolabel"><button class="btn btn-outline btn-sm btn-block" onclick="showDeathDetails(${i})">التفاصيل والفاتحة</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function showDeathDetails(i) {
+    const d = viewDeaths[i]; if (!d) return;
+    const row = (label, v) => v ? `<p><strong>${label}:</strong> ${esc(v)}</p>` : '';
+    let h = row('الاسم', `${d.name} (${d.town})`);
+    h += row(d.gender === 'ذكر' ? 'الزوجة' : 'الزوج', d.spouse) + row('الأبناء', d.sons) + row('البنات', d.daughters) + row('والدة الفقيد/ة', d.mother)
+      + row('الإخوان', d.brothers) + row('الأخوات', d.sisters) + row('الأعمام', d.p_uncles) + row('العمات', d.p_aunts)
+      + row('الخيلان', d.m_uncles) + row('الخالات', d.m_aunts) + row('أزواج وزوجات الأبناء والبنات', d.in_laws)
+      + row('الجد من الأب', d.p_grandfather) + row('الجد من الأم', d.m_grandfather) + row('الجدة من الأب', d.p_grandmother) + row('الجدة من الأم', d.m_grandmother)
+      + (d.gender === 'أنثى' ? row('والدة زوج الفقيدة', d.husband_mother) : '') + row('أقارب وأرحام آخرون', d.other_relatives);
+    h += '<hr style="margin:.8rem 0;border-color:#3f3f46;">' + row('تاريخ الوفاة', d.death_date) + row('التشييع', [d.funeral_place, d.funeral_time].filter(Boolean).join(' - '))
+      + row('فاتحة الرجال', d.men_condolence) + row('فاتحة النساء', d.women_condolence) + row('آخر تحديث', d.updated_at)
+      + ((!d.funeral_place && !d.funeral_time && !d.men_condolence && !d.women_condolence) ? '<p style="margin-top:.6rem;padding:.6rem;border:1px dashed #a1a1aa;border-radius:8px;">ℹ️ مواعيد التشييع وأماكن الفاتحة قيد التحديث وستُضاف فور توفرها.</p>' : '');
+    document.getElementById('detBody').innerHTML = h;
+    openModal('detailsModal');
+  }
+
+  // ===== استمارة الوفاة: إرسال وتحديث لاحق =====
+  let editingToken = null;
+  const DYN_MAP = [['list-sons','sons'],['list-daughters','daughters'],['list-brothers','brothers'],['list-sisters','sisters'],['list-pUncles','p_uncles'],['list-pAunts','p_aunts'],['list-mUncles','m_uncles'],['list-mAunts','m_aunts'],['list-inLaws','in_laws']];
+
+  function resetDeathForm() {
+    document.getElementById('deathForm').reset();
+    DYN_MAP.forEach(([id]) => { document.getElementById(id).innerHTML = ''; addDynInput(id, 'الاسم'); });
+    toggleGenderFields(); toggleDateInput(); resetCombos();
+  }
+  function openDeathForm() {
+    editingToken = null; resetDeathForm();
+    deathModalTitle.textContent = '🏴 استمارة تسجيل بيانات المتوفي';
+    deathSubmitBtn.textContent = 'إرسال بيانات المتوفي للاعتماد';
+    openModal('deathModal');
+  }
+  function setCombo(id, v) {
+    const el = document.getElementById(id); v = (v || '').trim();
+    if (!v) { el.value = ''; onCombo(el); return; }
+    if (Array.from(el.options).some(o => o.value === v)) el.value = v;
+    else { el.value = '__other'; document.getElementById(el.dataset.other).value = v; }
+    onCombo(el);
+  }
+  function parseCond(str) {
+    const m = (str || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    return m ? { place: m[1].trim(), times: m[2].split('-').map(x => x.trim()) } : { place: (str || '').trim(), times: [] };
+  }
+  function loadRecordIntoForm(r) {
+    resetDeathForm();
+    dName.value = r.name || ''; setCombo('dTown', r.town);
+    dGender.value = r.gender || 'ذكر'; toggleGenderFields();
+    dSpouse.value = r.spouse || ''; dMother.value = r.mother || '';
+    DYN_MAP.forEach(([id, k]) => {
+      document.getElementById(id).innerHTML = '';
+      (r[k] || '').split('،').map(x => x.trim()).filter(Boolean).forEach(v => { addDynInput(id, 'الاسم'); document.querySelector('#' + id + ' .dyn-row:last-child input').value = v; });
+      addDynInput(id, 'الاسم');
+    });
+    dPGrandfather.value = r.p_grandfather || ''; dMGrandfather.value = r.m_grandfather || '';
+    dPGrandmother.value = r.p_grandmother || ''; dMGrandmother.value = r.m_grandmother || '';
+    dHusbandMother.value = r.husband_mother || ''; dOtherRelatives.value = r.other_relatives || '';
+    dContactName.value = r.contact_name || ''; dContactPhone.value = r.contact_phone || '';
+    const dm = (r.death_date || '').match(/^(.*?)\s*\((ميلادي|هجري)\)\s*$/);
+    if (dm) {
+      dDateType.value = dm[2]; toggleDateInput();
+      if (dm[2] === 'ميلادي') dDateGreg.value = /^\d{4}-\d{2}-\d{2}$/.test(dm[1]) ? dm[1] : ''; else dDateHijri.value = dm[1];
+    }
+    setCombo('dFuneralPlace', r.funeral_place); dFuneralTime.value = r.funeral_time || '';
+    [['dMenPlace', r.men_condolence, '.men-time'], ['dWomenPlace', r.women_condolence, '.women-time']].forEach(([id, str, cls]) => {
+      const c = parseCond(str); setCombo(id, c.place);
+      if (c.place) document.querySelectorAll(cls).forEach(cb => cb.checked = c.times.includes(cb.value));
+    });
+  }
+
+  function collectDeathRecord(gender, townName) {
+    const dateType = dDateType.value;
+    const dateVal = dateType === 'ميلادي' ? dDateGreg.value : dDateHijri.value.trim();
+    const times = cls => Array.from(document.querySelectorAll(cls + ':checked')).map(c => c.value).join(' - ');
+    const menPlace = getCombo('dMenPlace'), womenPlace = getCombo('dWomenPlace');
+    const list = id => getDynValues(id).join('، ');
+    return {
+      name: dName.value.trim(), town: townName, gender, spouse: dSpouse.value.trim(),
+      sons: list('list-sons'), daughters: list('list-daughters'), mother: dMother.value.trim(),
+      brothers: list('list-brothers'), sisters: list('list-sisters'),
+      p_uncles: list('list-pUncles'), p_aunts: list('list-pAunts'), m_uncles: list('list-mUncles'), m_aunts: list('list-mAunts'),
+      in_laws: list('list-inLaws'),
+      p_grandfather: dPGrandfather.value.trim(), m_grandfather: dMGrandfather.value.trim(),
+      p_grandmother: dPGrandmother.value.trim(), m_grandmother: dMGrandmother.value.trim(),
+      husband_mother: gender === 'أنثى' ? dHusbandMother.value.trim() : '',
+      other_relatives: dOtherRelatives.value.trim(),
+      death_date: dateVal ? `${dateVal} (${dateType})` : '',
+      funeral_place: getCombo('dFuneralPlace'), funeral_time: dFuneralTime.value.trim(),
+      men_condolence: menPlace ? `${menPlace} (${times('.men-time')})` : '',
+      women_condolence: womenPlace ? `${womenPlace} (${times('.women-time')})` : '',
+      contact_name: dContactName.value.trim(), contact_phone: dContactPhone.value.trim()
+    };
+  }
+
+  function submitDeath(e) {
+    e.preventDefault();
+    const gender = dGender.value, townName = getCombo('dTown');
+    if (!dName.value.trim() || !townName) return alert('يرجى كتابة اسم المتوفى واختيار البلدة.');
+    const file = gender === 'ذكر' ? dPhoto.files[0] : null;
+    const btn = deathSubmitBtn; btn.disabled = true;
+    const fail = () => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); };
+
+    compressImage(file, photo => {
+      const record = collectDeathRecord(gender, townName);
+      if (photo) record.photo = photo; else if (!editingToken) record.photo = '';
+
+      if (editingToken) {
+        run().withSuccessHandler(res => {
+          btn.disabled = false; alert(res.message);
+          if (res.status === 'success') { editingToken = null; closeModal('deathModal'); loadPublicData(); openMine(); }
+        }).withFailureHandler(fail).updateRecord('Deaths', editingToken, record);
+      } else {
+        const sendNew = () => run().withSuccessHandler(res => {
+          btn.disabled = false;
+          if (res.status !== 'success') return alert(res.message || 'تعذر الإرسال.');
+          const mine = getMine(); mine.push({ token: res.token, name: record.name }); saveMine(mine);
+          resetDeathForm(); closeModal('deathModal');
+          resCode.textContent = res.token;
+          resWa.href = 'https://wa.me/?text=' + encodeURIComponent(`رمز تعديل بيانات المتوفي (${record.name}): ${res.token}`);
+          openModal('resultModal'); loadPublicData();
+        }).withFailureHandler(fail).addRecord('Deaths', record);
+        checkThenSend('Deaths', { name: record.name, town: townName }, btn, sendNew);
+      }
+    });
+  }
+
+  // ===== طلباتي =====
+  const getMine = () => { try { return JSON.parse(localStorage.getItem('qatif_mine') || '[]'); } catch (e) { return []; } };
+  function saveMine(a) { try { localStorage.setItem('qatif_mine', JSON.stringify(a)); } catch (e) {} updateMineCount(); }
+  function updateMineCount() { const n = getMine().length; const el = document.getElementById('mineCount'); if (el) el.textContent = n ? `(${n})` : ''; }
+  function copyCode() {
+    const t = resCode.textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => alert('تم نسخ الرمز'), () => prompt('انسخ الرمز:', t)); else prompt('انسخ الرمز:', t);
+  }
+  function openMine() { openModal('mineModal'); renderMine(); }
+  function renderMine() {
+    const box = document.getElementById('mineList'), tokens = getMine().map(x => x.token);
+    if (!tokens.length) { box.innerHTML = '<p class="empty">لا توجد طلبات على هذا الجهاز بعد.</p>'; return; }
+    box.innerHTML = '<p class="empty">جاري التحميل...</p>';
+    run().withSuccessHandler(res => {
+      const found = res.data || []; window._mine = found;
+      box.innerHTML = tokens.map(tk => {
+        const i = found.findIndex(r => r.token === tk), r = found[i];
+        if (!r) return `<div class="admin-card"><p>الرمز <strong dir="ltr">${esc(tk)}</strong>: السجل غير موجود (ربما حُذف).</p><button class="btn btn-danger btn-sm" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة</button></div>`;
+        const missing = [];
+        if (!r.death_date) missing.push('تاريخ الوفاة');
+        if (!r.funeral_place && !r.funeral_time) missing.push('مكان ووقت التشييع');
+        if (!r.men_condolence && !r.women_condolence) missing.push('أماكن الفاتحة');
+        const ok = String(r.status).trim().toLowerCase() === 'approved';
+        return `<div class="admin-card">
+          <div class="sub-row"><strong>${esc(r.name)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
+          <p style="margin:.5rem 0;">${missing.length ? '⚠️ ناقص: ' + esc(missing.join('، ')) : '✔ المعلومات الأساسية مكتملة'}</p>
+          <p style="font-size:.8rem;color:var(--gray);" dir="ltr">${esc(tk)}</p>
+          <div class="filters" style="margin-top:.5rem;">
+            <button class="btn btn-primary" onclick="editMine(${i})">${missing.length ? 'إضافة المعلومات الناقصة' : 'تحديث المعلومات'}</button>
+            <button class="btn btn-outline" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة من جهازي</button>
+          </div></div>`;
+      }).join('');
+    }).withFailureHandler(() => { box.innerHTML = '<p class="empty">تعذر التحميل، تحقق من الإنترنت.</p>'; }).getMyRecords('Deaths', tokens);
+  }
+  function removeMine(tk) {
+    if (!confirm('إزالة الطلب من هذا الجهاز؟ (لن يُحذف من الموقع)')) return;
+    saveMine(getMine().filter(x => x.token !== tk)); renderMine();
+  }
+  function addMineCode() {
+    const code = mineCodeInput.value.trim().toUpperCase();
+    if (!code) return;
+    const mine = getMine();
+    if (!mine.some(x => x.token === code)) { mine.push({ token: code, name: '' }); saveMine(mine); }
+    mineCodeInput.value = ''; renderMine();
+  }
+  function editMine(i) {
+    const r = (window._mine || [])[i]; if (!r) return;
+    editingToken = r.token; loadRecordIntoForm(r);
+    deathModalTitle.textContent = '✏️ تحديث بيانات المتوفي';
+    deathSubmitBtn.textContent = 'حفظ التحديث';
+    closeModal('mineModal'); openModal('deathModal');
+    setTimeout(() => document.getElementById('dFuneralPlace').scrollIntoView({ block: 'center' }), 150);
+  }
+
+  // تحديث تلقائي للقوائم العامة
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadPublicData(); });
+  setInterval(() => { if (!document.hidden && document.body.style.overflow !== 'hidden') loadPublicData(); }, 120000);
+
+  // ===== الإدارة =====
+  function loginAdmin() {
+    const pass = adminPassInput.value;
+    run().withSuccessHandler(res => {
+      if (res.status !== 'success') return alert(res.message);
+      adminSession = { pass, role: res.role, permissions: res.permissions, name: res.name };
+      adminLoginBox.style.display = 'none'; adminDashboard.style.display = 'block';
+      adminRoleLabel.textContent = `${res.name} (${res.role === 'super' ? 'صلاحيات كاملة' : 'مدير ثانوي'})`;
+      if (res.role === 'super') { superSubAdminsSection.style.display = 'block'; loadSubAdmins(); }
+      if (res.permissions.includes('import')) superImportSection.style.display = 'block';
+      loadAdminTables();
+    }).adminLogin(pass);
+  }
+  function logoutAdmin() {
+    adminSession = null; adminDashboard.style.display = 'none'; adminLoginBox.style.display = 'block'; adminPassInput.value = '';
+  }
+  function actionBtns(type, o) {
+    const p = adminSession.permissions;
+    return ((o.status !== 'approved' && p.includes('approve')) ? `<button class="btn btn-success btn-sm" data-t="${type}" data-a="approve" data-id="${esc(o.id)}" onclick="execAdmin(this)">اعتماد</button> ` : '')
+         + (p.includes('delete') ? `<button class="btn btn-danger btn-sm" data-t="${type}" data-a="delete" data-id="${esc(o.id)}" onclick="execAdmin(this)">حذف</button>` : '');
+  }
+  const statusBadge = o => `<span class="badge ${o.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${o.status === 'approved' ? 'معتمد' : 'بانتظار الاعتماد'}</span>`;
+
+  function loadAdminTables() {
+    run().withSuccessHandler(res => {
+      if (res.status !== 'success') return;
+      adminWeddingsBody.innerHTML = res.data.map(w => `<tr>
+        <td data-label="الحالة">${statusBadge(w)}</td>
+        <td data-label="صاحب المناسبة">${esc(w.groom)} / ${esc(w.bride_father)}</td>
+        <td data-label="المكان">${esc(w.place_name)} - ${esc(w.town)}</td>
+        <td data-label="التاريخ">${esc(w.date)} (${esc(w.time)})</td>
+        <td data-label="رافع الطلب"><strong>${esc(w.contact_name) || '-'}</strong> <a href="tel:${esc(w.contact_phone)}">${esc(w.contact_phone) || '-'}</a></td>
+        <td data-label="الإجراءات" class="nolabel">${actionBtns('Weddings', w)}</td></tr>`).join('');
+    }).getData('Weddings', true, adminSession.pass);
+    run().withSuccessHandler(res => {
+      if (res.status !== 'success') return;
+      adminDeathsBody.innerHTML = res.data.map(d => `<tr>
+        <td data-label="الحالة">${statusBadge(d)}</td>
+        <td data-label="الاسم">${esc(d.name)}</td><td data-label="البلدة">${esc(d.town)}</td><td data-label="تاريخ الوفاة">${esc(d.death_date)}</td>
+        <td data-label="المُبلّغ"><strong>${esc(d.contact_name) || '-'}</strong> <a href="tel:${esc(d.contact_phone)}">${esc(d.contact_phone) || '-'}</a></td>
+        <td data-label="الإجراءات" class="nolabel">${actionBtns('Deaths', d)}</td></tr>`).join('');
+    }).getData('Deaths', true, adminSession.pass);
+  }
+  function runDiagnose() {
+    diagOut.textContent = '...';
+    run().withSuccessHandler(res => { diagOut.textContent = res.status === 'success' ? JSON.stringify(res.data, null, 2) : res.message; })
+      .withFailureHandler(() => { diagOut.textContent = 'تعذر الاتصال'; }).diagnose(adminSession.pass);
+  }
+  function execAdmin(btn) {
+    const { t, a, id } = btn.dataset;
+    if (a === 'delete' && !confirm('هل أنت متأكد من حذف هذا السجل نهائياً؟')) return;
+    run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).adminAction(t, a, id, adminSession.pass);
+  }
+
+  function addSubAdmin() {
+    const name = subAdminName.value.trim(), password = subAdminPass.value.trim();
+    const permissions = Array.from(document.querySelectorAll('.sub-perm:checked')).map(c => c.value);
+    if (!name || !password || !permissions.length) return alert('يرجى إكمال البيانات وتحديد صلاحية واحدة على الأقل.');
+    run().withSuccessHandler(res => { alert(res.message); subAdminName.value = ''; subAdminPass.value = ''; loadSubAdmins(); })
+      .manageSubAdmins('add', { name, password, permissions }, adminSession.pass);
+  }
+  function loadSubAdmins() {
+    run().withSuccessHandler(res => {
+      if (res.status !== 'success') return;
+      subAdminsList.innerHTML = res.data.map(s => `<div class="sub-row">
+        <span><strong>${esc(s.name)}</strong> — الصلاحيات: ${esc(s.permissions)}</span>
+        <button class="btn btn-danger btn-sm" data-row="${s.row}" onclick="deleteSubAdmin(this.dataset.row)">حذف</button></div>`).join('');
+    }).manageSubAdmins('list', {}, adminSession.pass);
+  }
+  function deleteSubAdmin(row) {
+    if (!confirm('حذف هذا المدير الثانوي؟')) return;
+    run().withSuccessHandler(res => { alert(res.message); loadSubAdmins(); }).manageSubAdmins('delete', { row: parseInt(row, 10) }, adminSession.pass);
+  }
+
+  // قارئ CSV يدعم الفواصل داخل علامات الاقتباس
+  function parseCSV(text) {
+    text = text.replace(/^\uFEFF/, '');
+    const rows = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x.trim())) rows.push(row); row = []; }
+      else cur += c;
+    }
+    row.push(cur); if (row.some(x => x.trim())) rows.push(row);
+    return rows;
+  }
+  function handleCSVUpload() {
+    const file = csvFileInput.files[0], type = importType.value;
+    if (!file) return alert('يرجى اختيار ملف CSV أولاً.');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const rows = parseCSV(e.target.result);
+      if (rows.length < 2) return alert('الملف فارغ أو لا يحتوي على بيانات.');
+      const headers = rows[0].map(h => h.trim());
+      const records = rows.slice(1).map(r => { const o = {}; headers.forEach((h, i) => o[h] = (r[i] || '').trim()); return o; });
+      run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); csvFileInput.value = ''; })
+        .importRecords(type, records, adminSession.pass);
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+</script>
+</body>
+</html>
