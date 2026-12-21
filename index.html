@@ -586,18 +586,19 @@
 
   function loadPublicData() {
     const stamp = () => new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-    const load = (type, metaId, apply) => {
+    const load = (type, metaId, keep, apply) => {
       const meta = document.getElementById(metaId);
       run().withSuccessHandler(res => {
         try {
           if (res.status !== 'success') { meta.textContent = '⚠ تعذر تحديث القائمة: ' + (res.message || ''); return; }
-          apply(res.data);
-          meta.textContent = `آخر تحديث ${stamp()} — عدد السجلات المعتمدة: ${res.data.length}`;
+          const rows = res.data.filter(keep);
+          apply(rows);
+          meta.textContent = `آخر تحديث ${stamp()} — عدد السجلات المعتمدة: ${rows.length}`;
         } catch (err) { meta.textContent = '⚠ خطأ في عرض القائمة: ' + err.message; }
       }).withFailureHandler(() => { meta.textContent = '⚠ تعذر الاتصال بالخادم لتحديث القائمة.'; }).getData(type, false, '');
     };
-    load('Weddings', 'weddingsMeta', d => { weddingsData = d; refreshLists(); renderWeddings(); });
-    load('Deaths', 'deathsMeta', d => { deathsData = d; refreshLists(); renderDeaths(); });
+    load('Weddings', 'weddingsMeta', w => w.groom || w.bride_father, d => { weddingsData = d; refreshLists(); renderWeddings(); });
+    load('Deaths', 'deathsMeta', x => x.name, d => { deathsData = d; refreshLists(); renderDeaths(); });
   }
 
   function toggleFavorite(id) {
@@ -641,7 +642,7 @@
 
     const list = weddingsData.filter(w =>
       (!town || w.town === town) && (!favOnly || favorites.includes(w.id))
-    ).sort((a, b) => normDate(a.date).localeCompare(normDate(b.date)) || (a.time === 'نهاراً' ? -1 : 1));
+    ).sort((a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); });
 
     if (!list.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty">لا توجد مناسبات زواج مطابقة (المحمّل من الخادم: ${weddingsData.length}).</td></tr>`; return; }
 
