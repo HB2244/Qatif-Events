@@ -288,7 +288,7 @@
 
     <div id="adminDashboard" style="display:none;">
       <div class="toolbar">
-        <div>مرحباً: <strong id="adminRoleLabel"></strong></div>
+        <div>مرحباً: <strong id="adminRoleLabel"></strong><div id="adminVersionNote" class="sub"></div></div>
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">خروج</button>
       </div>
 
@@ -513,6 +513,7 @@
   <div class="modal-header"><h3>تفاصيل المتوفى ومجلس الفاتحة</h3><button class="close-btn" onclick="closeModal('detailsModal')">&times;</button></div>
   <div id="detBody" style="line-height:1.9;"></div>
 </div></div>
+<p class="sub" style="text-align:center;margin:1.2rem 0 .5rem;">إصدار الواجهة 12</p>
 
 <!-- صفحة المناسبة -->
 <div id="weddingDetailModal" class="modal"><div class="modal-box">
@@ -576,7 +577,7 @@
             }
             fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: name, args: args }) })
               .then(function (r) { return r.json(); })
-              .then(function (r) { if (r && r.error) { alert('خطأ من الخادم: ' + r.error); fail(new Error(r.error)); } else ok(r); })
+              .then(function (r) { if (r && r.error) { alert('خطأ من الخادم: ' + r.error + (String(r.error).indexOf('غير مسموحة') > -1 ? '\nنسخة Code.gs المنشورة قديمة. انشر نسخة جديدة: Deploy ← Manage deployments ← New version.' : '')); fail(new Error(r.error)); } else ok(r); })
               .catch(function (e) { fail(e); });
           };
         }});
@@ -587,6 +588,7 @@
   })();
 </script>
 <script>
+  const APP_VERSION = '12';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين"];
   const VENUES = ["مجلس المبارك بحي البحر","حسينية السنان بحي البحر","حسينية الجشي بحي البحر","قصر النسيم بالمجيدية","حسينية الصادق","حسينية الإمام موسى بن جعفر","قاعة توليب 2","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية آل سعيد بالدويج","حسينية الإمام الحسن","مجلس الكوثر","صالة الأقمار الخمسة","صالة الحنابي","حسينية دار المصطفى","حسينية العسيف بالشويكه","قصر الغانم للمناسبات"];
   const FUNERAL_PLACES = ["مغتسل الدبابية","من تقاطع شارع الملك فيصل بجوار مقبرة الخباقة","من حسينية الفاطمية","من مغتسل البستان"];
@@ -1292,7 +1294,7 @@
   let editingAdmin = null;
   const adminCache = { Weddings: [], Deaths: [] };
   function openWeddingForm() {
-    editingAdmin = null; document.getElementById('weddingForm').reset(); resetCombos();
+    editingAdmin = null; document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos();
     weddingModalTitle.textContent = '💍 إضافة مناسبة زواج جديدة'; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
     openModal('weddingModal');
   }
@@ -1300,6 +1302,7 @@
     const rec = (adminCache[type] || []).find(x => x.id === id); if (!rec) return alert('تعذر العثور على السجل، حدّث الصفحة.');
     editingAdmin = { type, id };
     if (type === 'Weddings') {
+      document.getElementById('weddingForm').noValidate = true; // المدير غير مقيّد بالحقول الإلزامية
       document.getElementById('weddingForm').reset(); resetCombos();
       wGroom.value = rec.groom || ''; wBrideFather.value = rec.bride_father || '';
       setCombo('wTown', rec.town); setCombo('wPlaceSelect', rec.place_name);
@@ -1547,6 +1550,7 @@
       if (res.status !== 'success') return alert(res.message);
       adminSession = { pass, role: res.role, permissions: res.permissions, name: res.name };
       adminLoginBox.style.display = 'none'; adminDashboard.style.display = 'block';
+      adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) أقدم من الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script ليعمل التعديل والتعليقات والألبوم.</span>`;
       adminRoleLabel.textContent = `${res.name} (${res.role === 'super' ? 'صلاحيات كاملة' : 'مدير ثانوي'})`;
       if (res.role === 'super') { superSubAdminsSection.style.display = 'block'; loadSubAdmins(); }
       if (res.permissions.includes('import')) superImportSection.style.display = 'block';
@@ -1562,6 +1566,7 @@
     const btn = (cls, a, label, extra) => `<button class="btn ${cls} btn-sm" data-t="${type}" data-a="${a}" data-id="${id}" ${extra || ''} onclick="execAdmin(this)">${label}</button> `;
     const locked = String(o.comments_locked || '').trim() === '1';
     return ((o.status !== 'approved' && p.includes('approve')) ? btn('btn-success', 'approve', 'اعتماد') : '')
+      + ((o.status === 'approved' && p.includes('approve')) ? btn('btn-outline', 'unapprove', '↩ إلغاء الاعتماد') : '')
       + (p.includes('edit') ? btn('btn-outline', 'edit', '✏️ تعديل') : '')
       + (p.includes('moderate') ? btn('btn-outline', 'lock', locked ? '🔓 فتح التعليقات' : '🔒 قفل التعليقات', `data-v="${locked ? '' : '1'}"`) : '')
       + (p.includes('delete') ? btn('btn-danger', 'delete', 'حذف') : '');
