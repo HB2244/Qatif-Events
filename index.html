@@ -196,6 +196,24 @@
     .wd-names span { font-size:1.15rem; }
     .wd-card { width:100%; height:auto; border-radius:10px; margin:.8rem 0; }
     .sub { color:var(--gray); font-size:.9rem; }
+
+    .album-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .al-item { position:relative; aspect-ratio:1; border:none; padding:0; border-radius:8px; overflow:hidden; background:rgba(127,127,127,.2); cursor:pointer; }
+    .al-item img { width:100%; height:100%; object-fit:cover; display:block; }
+    .al-item .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:2.2rem; text-shadow:0 0 8px #000; }
+    .al-item .al-likes { position:absolute; bottom:4px; left:6px; color:#fff; font-size:.85rem; text-shadow:0 0 4px #000; }
+    .upload-box { margin-top:.8rem; display:flex; flex-direction:column; gap:.5rem; }
+    .lb { min-height:100dvh; display:flex; flex-direction:column; color:#fff; padding:.5rem; padding-bottom:calc(.8rem + env(safe-area-inset-bottom)); }
+    .lb-top { display:flex; justify-content:space-between; align-items:center; }
+    .lb .close-btn { color:#fff; }
+    #lbStage { flex:1; display:flex; align-items:center; justify-content:center; min-height:50vh; }
+    #lbStage img, #lbStage video { max-width:100%; max-height:70vh; border-radius:6px; }
+    #lbStage iframe { width:100%; height:62vh; border:none; border-radius:6px; background:#000; }
+    .lb-bar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.6rem; }
+    .lb-bar .btn { background:rgba(255,255,255,.14); color:#fff; border:none; }
+    .am-item { display:flex; gap:.7rem; align-items:flex-start; padding:.6rem 0; border-bottom:1px solid var(--border); }
+    .am-item img { width:84px; height:84px; object-fit:cover; border-radius:8px; background:rgba(127,127,127,.2); flex:none; }
+    .am-item > div { flex:1; }
   </style>
 </head>
 <body class="wedding-theme">
@@ -243,6 +261,7 @@
       <button class="btn btn-primary btn-block" onclick="openDeathForm()">➕ إضافة حالة وفاة جديدة</button>
       <div class="filters"><select id="filterDeathTown" class="full" onchange="renderDeaths()"><option value="">جميع البلدان</option></select>
         <button type="button" class="btn btn-outline" onclick="openMine()">📋 طلباتي <span id="mineCount"></span></button>
+        <button type="button" class="btn btn-outline full" onclick="exportDeaths()">🖼 تصدير الوفيات كصورة</button>
         <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button></div>
     </div>
     <div class="table-wrap">
@@ -300,6 +319,12 @@
         </div>
         <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير الثانوي</button>
         <div id="subAdminsList" style="margin-top:1rem;"></div>
+      </div>
+
+      <div id="adminMediaCard" class="admin-card" style="display:none;">
+        <h4>📷 إدارة صور وفيديوهات الألبوم</h4>
+        <p class="sub" style="margin:.4rem 0 .8rem;">ما يرفعه الزوار لا يظهر إلا بعد اعتماده هنا.</p>
+        <div id="adminMediaList"></div>
       </div>
 
       <div id="adminCommentsCard" class="admin-card" style="display:none;">
@@ -492,6 +517,14 @@
   <div class="modal-header"><h3>🖼 صورة المناسبة</h3><button class="close-btn" onclick="closeModal('exportModal')">&times;</button></div>
   <img id="exportImg" alt="" style="width:100%;border-radius:8px;border:1px solid #ccc;">
   <div class="filters" style="margin-top:.8rem;"><button class="btn btn-primary" onclick="saveExport()">⬇ حفظ الصورة</button><button class="btn btn-outline" onclick="shareExport()">📤 مشاركة الصورة</button></div>
+</div></div>
+
+<!-- عارض الألبوم -->
+<div id="albumModal" class="modal" style="z-index:1200;background:rgba(0,0,0,.985);"><div class="lb">
+  <div class="lb-top"><button class="close-btn" onclick="closeModal('albumModal')">&times;</button><span id="lbCount"></span></div>
+  <div id="lbStage"></div>
+  <p id="lbBy" style="text-align:center;font-size:.9rem;opacity:.8;margin-top:.4rem;"></p>
+  <div class="lb-bar"><button class="btn" onclick="lbMove(-1)">▶ السابق</button><button class="btn" id="lbLikeBtn" onclick="lbLikeToggle()">♡ 0</button><button class="btn" onclick="lbMove(1)">التالي ◀</button></div>
 </div></div>
 
 <!-- معاينة بطاقة الدعوة -->
@@ -851,7 +884,8 @@
     const txt = `﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾\nانتقل إلى رحمة الله تعالى: ${d.name} (${d.town})`
       + (d.funeral_place || d.funeral_time ? `\nالتشييع: ${[d.funeral_place, d.funeral_time].filter(Boolean).join(' - ')}` : '')
       + (d.men_condolence ? `\nفاتحة الرجال: ${d.men_condolence}` : '') + (d.women_condolence ? `\nفاتحة النساء: ${d.women_condolence}` : '');
-    document.getElementById('detBody').innerHTML = h + shareBlock('d', d.rid, txt) + commentsBlock(d.rid);
+    window._curD = d;
+    document.getElementById('detBody').innerHTML = h + '<div class="filters" style="margin-top:.8rem;"><button type="button" class="btn btn-outline full" onclick="exportOneDeath()">🖼 تصدير كصورة</button></div>' + shareBlock('d', d.rid, txt) + commentsBlock(d.rid);
     openModal('detailsModal');
     if (d.rid) loadComments('d', d.rid);
   }
@@ -1099,11 +1133,11 @@
     wdBody.innerHTML = `<div class="wd-names"><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span></div>
       <p style="margin-top:.5rem;">📅 ${dayHeader(w.date, w.time)}</p>
       <p>📍 ${esc(w.place_name)} — ${esc(w.town)}</p>${card}
-      <div class="filters" style="margin-top:.6rem;"><button type="button" class="btn btn-outline" onclick="exportOne()">🖼 تصدير كصورة</button>
+      <div class="filters" style="margin-top:.6rem;">${w.rid ? `<button type="button" id="evLikeBtn" class="btn btn-outline full" data-r="${esc(w.rid)}" onclick="toggleEventLike(this.dataset.r)">♡ 0</button>` : ''}<button type="button" class="btn btn-outline" onclick="exportOne()">🖼 تصدير كصورة</button>
       <button type="button" class="btn btn-outline" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)">${favorites.includes(w.id) ? '❤ في المفضلة' : '♡ إضافة للمفضلة'}</button></div>
-      ${shareBlock('w', w.rid, text)}${commentsBlock(w.rid)}`;
+      ${albumBlock(w.rid)}${shareBlock('w', w.rid, text)}${commentsBlock(w.rid)}`;
     openModal('weddingDetailModal');
-    if (w.rid) { try { history.replaceState(null, '', '#w=' + encodeURIComponent(w.rid)); } catch (e) {} loadComments('w', w.rid); }
+    if (w.rid) { try { history.replaceState(null, '', '#w=' + encodeURIComponent(w.rid)); } catch (e) {} loadComments('w', w.rid); loadAlbum(w.rid); }
   }
   function closeWD() { closeModal('weddingDetailModal'); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
 
@@ -1204,9 +1238,9 @@
     c.textAlign = 'left'; c.fillStyle = '#ffe9a8'; c.fillText('مناسبات وأفراح القطيف', 14, y + FH / 2);
     return cv;
   }
-  function openExport(items, filename) {
-    if (!items || !items.length) return alert('لا توجد مناسبات للتصدير.');
-    const cv = drawSchedule(items);
+  function openExport(items, filename, drawer) {
+    if (!items || !items.length || !items[0]) return alert('لا توجد سجلات للتصدير.');
+    const cv = (drawer || drawSchedule)(items);
     exportImg.src = cv.toDataURL('image/png');
     window._exp = { cv, filename };
     openModal('exportModal');
@@ -1278,6 +1312,198 @@
   function saveCmMode() { run().withSuccessHandler(res => alert(res.message)).setCommentsMode(cmMode.value, adminSession.pass); }
 
 
+  // ===== ألبوم الصور والفيديو والإعجاب =====
+  const callApi = (fn, args) => new Promise((res, rej) => {
+    const r = run().withSuccessHandler(x => (x && x.status === 'error') ? rej(new Error(x.message || 'خطأ')) : res(x)).withFailureHandler(() => rej(new Error('تعذر الاتصال بالخادم')));
+    r[fn](...args);
+  });
+  function devId() {
+    let d = lsGet('qatif_dev');
+    if (!d) {
+      d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd' + Date.now() + Math.random().toString(36).slice(2);
+      try { localStorage.setItem('qatif_dev', d); } catch (e) {}
+    }
+    return d;
+  }
+  const mediaUrl = (it, sz) => it.url ? it.url : `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.file_id)}&sz=w${sz}`;
+  const heart = (liked, n) => `${liked ? '❤' : '♡'} ${n}`;
+  window._album = []; window._albumRid = ''; window._evLike = { liked: false, likes: 0 };
+
+  function albumBlock(rid) {
+    if (!rid) return '';
+    return `<div class="soc-sec"><h4>📷 ألبوم المناسبة</h4>
+      <div id="albumGrid" class="album-grid"><p class="sub">جاري التحميل...</p></div>
+      <div class="upload-box">
+        <input type="text" id="upName" placeholder="اسمك (اختياري)" maxlength="40" value="${esc(lsGet('qatif_author'))}">
+        <label class="btn btn-outline btn-block" for="upFiles">➕ إضافة صور أو فيديو</label>
+        <input type="file" id="upFiles" accept="image/*,video/*" multiple style="display:none" data-r="${esc(rid)}" onchange="uploadFiles(this)">
+        <p class="sub">تظهر الملفات بعد موافقة الإدارة. الفيديو حتى 12 ميجا.</p><div id="upStatus" class="sub"></div>
+      </div></div>`;
+  }
+  function loadAlbum(rid) {
+    if (!rid) return;
+    callApi('getMedia', [rid, devId()]).then(res => {
+      window._album = res.items || []; window._albumRid = rid; window._evLike = res.event || { liked: false, likes: 0 };
+      const btn = document.getElementById('evLikeBtn'); if (btn) btn.textContent = heart(_evLike.liked, _evLike.likes);
+      const g = document.getElementById('albumGrid'); if (!g) return;
+      g.innerHTML = _album.length ? _album.map((it, i) => `<button type="button" class="al-item" onclick="openAlbum(${i})">
+        <img src="${esc(mediaUrl(it, 400))}" alt="" loading="lazy" onerror="this.style.opacity=.15">
+        ${it.kind === 'video' ? '<span class="play">▶</span>' : ''}<span class="al-likes">${heart(it.liked, it.likes)}</span></button>`).join('')
+        : '<p class="sub" style="grid-column:1/-1">لا توجد صور بعد، كن أول من يشارك.</p>';
+    }).catch(() => { const g = document.getElementById('albumGrid'); if (g) g.innerHTML = '<p class="sub">تعذر تحميل الألبوم.</p>'; });
+  }
+  function toggleEventLike(rid) {
+    callApi('toggleLike', ['E:' + rid, devId()]).then(r => {
+      _evLike = { liked: r.liked, likes: r.count };
+      const b = document.getElementById('evLikeBtn'); if (b) b.textContent = heart(r.liked, r.count);
+    }).catch(e => alert(e.message));
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function resizeImage(file, maxW, q) {
+    return new Promise((res, rej) => {
+      const img = new Image(), u = URL.createObjectURL(file);
+      img.onload = () => {
+        const sc = Math.min(1, maxW / img.width), c = document.createElement('canvas');
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        res(c.toDataURL('image/jpeg', q).split(',')[1]);
+      };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('تعذر قراءة الصورة: ' + file.name)); };
+      img.src = u;
+    });
+  }
+  async function prepareMedia(f) {
+    if (f.type.indexOf('image/') === 0) {
+      let w = 1400, q = 0.8, b = '';
+      for (let i = 0; i < 4; i++) { b = await resizeImage(f, w, q); if (b.length < 3300000) break; w *= 0.75; q -= 0.1; }
+      return { kind: 'image', mime: 'image/jpeg', b64: b };
+    }
+    if (['video/mp4', 'video/quicktime', 'video/webm'].indexOf(f.type) === -1) throw new Error('نوع الملف غير مدعوم: ' + f.name);
+    if (f.size > 12 * 1024 * 1024) throw new Error('الفيديو أكبر من 12 ميجا: ' + f.name);
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('تعذر قراءة الفيديو')); r.readAsDataURL(f); });
+    return { kind: 'video', mime: f.type, b64 };
+  }
+  async function uploadFiles(input) {
+    const rid = input.dataset.r, files = Array.from(input.files); input.value = '';
+    const st = document.getElementById('upStatus'), name = document.getElementById('upName').value.trim();
+    try { localStorage.setItem('qatif_author', name); } catch (e) {}
+    let ok = 0, errs = [];
+    for (let i = 0; i < files.length; i++) {
+      st.textContent = `جاري رفع ${i + 1} من ${files.length}...`;
+      try { const p = await prepareMedia(files[i]); await callApi('uploadMedia', [rid, p.kind, p.mime, p.b64, name]); ok++; }
+      catch (e) { errs.push(e.message); }
+    }
+    st.textContent = (ok ? `✅ تم رفع ${ok} ملف، وستظهر بعد موافقة الإدارة. ` : '') + (errs.length ? '⚠ ' + errs.join('، ') : '');
+  }
+
+  // العارض (مثل ألبوم فيسبوك)
+  let lbIdx = 0, lbX = 0;
+  function openAlbum(i) { lbIdx = i; renderLb(); openModal('albumModal'); }
+  function renderLb() {
+    const it = _album[lbIdx]; if (!it) return;
+    const st = document.getElementById('lbStage');
+    st.innerHTML = it.kind === 'video'
+      ? (it.url ? `<video controls playsinline src="${esc(it.url)}"></video>` : `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(it.file_id)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`)
+      : `<img src="${esc(mediaUrl(it, 1600))}" alt="">`;
+    lbCount.textContent = `${lbIdx + 1} من ${_album.length}`;
+    lbLikeBtn.textContent = heart(it.liked, it.likes);
+    lbBy.textContent = it.uploader ? 'رفعها: ' + it.uploader : '';
+  }
+  function lbMove(d) { if (!_album.length) return; lbIdx = (lbIdx + d + _album.length) % _album.length; renderLb(); }
+  function lbLikeToggle() {
+    const it = _album[lbIdx]; if (!it) return;
+    callApi('toggleLike', ['M:' + it.id, devId()]).then(r => { it.liked = r.liked; it.likes = r.count; renderLb(); loadAlbumGridOnly(); }).catch(e => alert(e.message));
+  }
+  function loadAlbumGridOnly() {
+    const g = document.getElementById('albumGrid'); if (!g) return;
+    g.querySelectorAll('.al-likes').forEach((el, i) => { if (_album[i]) el.textContent = heart(_album[i].liked, _album[i].likes); });
+  }
+  document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('#lbStage')) lbX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => { if (!(e.target.closest && e.target.closest('#lbStage'))) return; const dx = e.changedTouches[0].clientX - lbX; if (Math.abs(dx) > 50) lbMove(dx < 0 ? 1 : -1); }, { passive: true });
+  document.addEventListener('keydown', e => { if (document.getElementById('albumModal').style.display === 'block') { if (e.key === 'ArrowLeft') lbMove(1); if (e.key === 'ArrowRight') lbMove(-1); if (e.key === 'Escape') closeModal('albumModal'); } });
+
+  // إدارة الوسائط (المدير)
+  function loadAdminMedia() {
+    run().withSuccessHandler(res => {
+      if (res.status !== 'success') return;
+      adminMediaList.innerHTML = res.data.length ? res.data.map(m => {
+        const ok = String(m.status).trim() === 'approved';
+        return `<div class="am-item"><img src="${esc(mediaUrl(m, 200))}" alt="" onerror="this.style.opacity=.15">
+          <div><div class="sub-row"><strong>${m.kind === 'video' ? '🎬 فيديو' : '🖼 صورة'}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
+          <p class="sub">${esc(m.event)} ${m.uploader ? '• ' + esc(m.uploader) : ''}</p>
+          <div class="share-row">${ok ? '' : `<button class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="approve" onclick="mediaAct(this)">اعتماد</button>`}
+          <button class="btn btn-danger btn-sm" data-id="${esc(m.id)}" data-a="delete" onclick="mediaAct(this)">حذف</button>
+          ${m.kind === 'video' ? `<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${encodeURIComponent(m.file_id)}/view">مشاهدة</a>` : ''}</div></div></div>`;
+      }).join('') : '<p class="sub">لا توجد ملفات.</p>';
+    }).adminMedia(adminSession.pass);
+  }
+  function mediaAct(btn) {
+    if (btn.dataset.a === 'delete' && !confirm('حذف الملف نهائياً؟')) return;
+    run().withSuccessHandler(res => { alert(res.message); loadAdminMedia(); }).mediaAction(btn.dataset.id, btn.dataset.a, adminSession.pass);
+  }
+
+  // ===== تصدير الوفيات كصورة =====
+  function drawDeathSchedule(items) {
+    const S = 2, W = 1000, FONT = 'Tahoma, "Segoe UI", Arial, sans-serif';
+    const colsW = [34, 260, 64, 230, 110, 110, 192]; // م، المتوفى/ة، القسم، المكان، الفترات، الوفاة، التشييع
+    const right = [], left = []; let x = W;
+    colsW.forEach(w => { right.push(x); x -= w; left.push(x); });
+    const cp = s => { const m = (s || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/); return m ? { place: m[1].trim(), times: m[2].trim() } : { place: (s || '').trim(), times: '' }; };
+    const groups = items.map(d => {
+      const rows = [], m = cp(d.men_condolence), w = cp(d.women_condolence);
+      if (m.place) rows.push({ sec: 'الرجال', place: m.place, times: m.times });
+      if (w.place) rows.push({ sec: 'النساء', place: w.place, times: w.times });
+      if (!rows.length) rows.push({ sec: '', place: 'سيُعلن لاحقاً', times: '' });
+      return { d, rows };
+    });
+    const RH = 40, TH = 46, HH = 38, FH = 40;
+    const nRows = groups.reduce((n, g) => n + g.rows.length, 0), H = TH + HH + nRows * RH + FH;
+    const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+    const c = cv.getContext('2d'); c.scale(S, S); c.direction = 'rtl'; c.textBaseline = 'middle';
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    const fit = (t, maxW, size, bold) => { let s = size; for (; s > 9; s--) { c.font = `${bold ? 'bold ' : ''}${s}px ${FONT}`; if (c.measureText(t).width <= maxW) break; } return s; };
+    const txt = (t, k, cy, o) => { o = o || {}; const s = fit(t, colsW[k] - 10, o.size || 15, o.bold); c.font = `${o.bold ? 'bold ' : ''}${s}px ${FONT}`; c.fillStyle = o.color || '#111'; c.textAlign = 'center'; c.fillText(t, (left[k] + right[k]) / 2, cy); };
+    const line = (x1, y1, x2, y2) => { c.strokeStyle = '#555'; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+
+    const now = new Date(), hp = parts(now, 'islamic-umalqura'), gp = parts(now, 'gregory');
+    c.fillStyle = '#000'; c.fillRect(0, 0, W, TH); c.fillStyle = '#fff'; c.font = `bold 21px ${FONT}`; c.textAlign = 'center';
+    c.fillText(`وفيات القطيف – ${hp.month || ''} ${hp.year || ''}هـ / ${gp.year || ''} م`, W / 2, TH / 2);
+    let y = TH;
+    c.fillStyle = '#8c8c8c'; c.fillRect(0, y, W, HH);
+    ['م', 'صاحب/ة المناسبة', 'القسم', 'المكان', 'الفترات', 'الوفاة', 'التشييع'].forEach((t, k) => txt(t, k, y + HH / 2, { bold: true, size: 15, color: '#fff' }));
+    colsW.forEach((_, k) => line(left[k], y, left[k], y + HH)); line(W, y, W, y + HH); line(0, y + HH, W, y + HH);
+    y += HH;
+
+    groups.forEach((g, gi) => {
+      const gh = g.rows.length * RH, top = y, d = g.d;
+      c.fillStyle = gi % 2 === 0 ? '#d9d9d9' : '#ffffff'; c.fillRect(0, top, W, gh);
+      g.rows.forEach((r, ri) => {
+        const cy = top + ri * RH + RH / 2;
+        txt(r.sec, 2, cy, { size: 14 }); txt(r.place, 3, cy, { size: 15 }); txt(r.times, 4, cy, { size: 14 });
+        if (ri < g.rows.length - 1) [2, 3, 4].forEach(k => line(left[k], top + (ri + 1) * RH, right[k], top + (ri + 1) * RH));
+      });
+      const mid = top + gh / 2;
+      txt(String(gi + 1), 0, mid, { size: 15 });
+      const s1 = fit(d.name, colsW[1] - 12, 16, true); c.font = `bold ${s1}px ${FONT}`; c.fillStyle = '#111'; c.textAlign = 'right';
+      c.fillText(d.name, right[1] - 8, mid - (d.town ? 9 : 0));
+      if (d.town) { const s2 = fit(d.town, colsW[1] - 12, 13); c.font = `${s2}px ${FONT}`; c.fillStyle = '#444'; c.fillText(d.town, right[1] - 8, mid + 11); }
+      txt((d.death_date || '').replace(/\s*\((ميلادي|هجري)\)/, ''), 5, mid, { size: 14 });
+      if (d.funeral_place || d.funeral_time) { txt(d.funeral_place || '', 6, mid - (d.funeral_time ? 9 : 0), { size: 14, bold: true }); if (d.funeral_time) txt(d.funeral_time, 6, mid + 10, { size: 13 }); }
+      else txt('سيُعلن لاحقاً', 6, mid, { size: 14, color: '#666' });
+      colsW.forEach((_, k) => line(left[k], top, left[k], top + gh)); line(W, top, W, top + gh); line(0, top + gh, W, top + gh);
+      y += gh;
+    });
+    const tm = now.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12: true });
+    c.fillStyle = '#000'; c.fillRect(0, y, W, FH); c.fillStyle = '#fff'; c.font = `bold 14px ${FONT}`;
+    c.textAlign = 'right'; c.fillText('المصدر: تطبيق مناسبات القطيف', W - 14, y + FH / 2);
+    c.textAlign = 'left'; c.fillText(`تحديث ${gp.day || ''} ${gp.month || ''} ${gp.year || ''} م — ${tm}`, 14, y + FH / 2);
+    return cv;
+  }
+  const exportDeaths = () => openExport(viewDeaths, 'وفيات-القطيف', drawDeathSchedule);
+  const exportOneDeath = () => openExport([window._curD], 'وفاة', drawDeathSchedule);
+
+
   // تحديث تلقائي للقوائم العامة
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadPublicData(); });
   setInterval(() => { if (!document.hidden && document.body.style.overflow !== 'hidden') loadPublicData(); }, 120000);
@@ -1292,7 +1518,7 @@
       adminRoleLabel.textContent = `${res.name} (${res.role === 'super' ? 'صلاحيات كاملة' : 'مدير ثانوي'})`;
       if (res.role === 'super') { superSubAdminsSection.style.display = 'block'; loadSubAdmins(); }
       if (res.permissions.includes('import')) superImportSection.style.display = 'block';
-      if (res.permissions.includes('moderate')) { adminCommentsCard.style.display = 'block'; loadAdminComments(); }
+      if (res.permissions.includes('moderate')) { adminCommentsCard.style.display = 'block'; adminMediaCard.style.display = 'block'; loadAdminComments(); loadAdminMedia(); }
       loadAdminTables();
     }).adminLogin(pass);
   }
