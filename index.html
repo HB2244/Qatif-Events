@@ -214,6 +214,9 @@
     .am-item { display:flex; gap:.7rem; align-items:flex-start; padding:.6rem 0; border-bottom:1px solid var(--border); }
     .am-item img { width:84px; height:84px; object-fit:cover; border-radius:8px; background:rgba(127,127,127,.2); flex:none; }
     .am-item > div { flex:1; }
+    .seg { display:flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    .seg-btn { flex:1; min-height:48px; border:none; background:transparent; font-weight:bold; font-size:1rem; color:inherit; cursor:pointer; }
+    .seg-btn.active { background:var(--primary); color:#fff; }
   </style>
 </head>
 <body class="wedding-theme">
@@ -237,6 +240,8 @@
       <button class="btn btn-primary btn-block" onclick="openWeddingForm()">➕ إضافة مناسبة زواج جديدة</button>
       <div class="filters">
         <label class="check-inline full"><input type="checkbox" id="favOnlyCheck" onchange="renderWeddings()"> ❤ المفضلة فقط</label>
+        <div class="seg full"><button type="button" id="segUp" class="seg-btn active" onclick="setWMode(false)">📅 القادمة</button><button type="button" id="segPast" class="seg-btn" onclick="setWMode(true)">🗂 الأرشيف (السابقة)</button></div>
+        <input type="text" id="wSearch" class="full" placeholder="🔍 ابحث بالاسم أو المكان" oninput="renderWeddings()">
         <select id="filterWeddingTown" class="full" onchange="renderWeddings()"><option value="">جميع البلدان</option></select>
         <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
         <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
@@ -291,6 +296,7 @@
         <h4>🩺 فحص حالة البيانات</h4>
         <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">يعرض عدد السجلات وقيم عمود الحالة في الشيت للتأكد من الاعتماد.</p>
         <button class="btn btn-outline btn-block" onclick="runDiagnose()">تشغيل الفحص</button>
+        <button class="btn btn-outline btn-block" style="margin-top:.5rem;" onclick="runRepair()">🔧 إصلاح السجلات القديمة (تفعيل الألبوم والتعليقات والروابط لها)</button>
         <pre id="diagOut" style="white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;margin-top:.6rem;"></pre>
       </div>
 
@@ -757,6 +763,12 @@
     return `${dayTxt} — ${hij} (${greg})`;
   }
 
+  function setWMode(p) {
+    window._wPast = p;
+    document.getElementById('segUp').classList.toggle('active', !p);
+    document.getElementById('segPast').classList.toggle('active', p);
+    renderWeddings();
+  }
   function renderWeddings() {
     try { renderWeddingsCore(); }
     catch (err) { document.getElementById('weddingsTableBody').innerHTML = '<tr><td colspan="6" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
@@ -766,11 +778,15 @@
         const favOnly = document.getElementById('favOnlyCheck').checked;
     const tbody = document.getElementById('weddingsTableBody');
 
+    const past = !!window._wPast, q = document.getElementById('wSearch').value.trim();
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const cutoff = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+    const isPast = w => { const d = normDate(w.date); return !!d && d < cutoff; };
     const list = weddingsData.filter(w =>
-      (!town || w.town === town) && (!favOnly || favorites.includes(w.id))
-    ).sort((a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); });
+      (!town || w.town === town) && (!favOnly || favorites.includes(w.id)) && (past ? isPast(w) : !isPast(w)) && (!q || [w.groom, w.bride_father, w.place_name, w.town].join(' ').indexOf(q) > -1)
+    ).sort(past ? (a, b) => evSort(b, a) : (a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); });
 
-    if (!list.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty">لا توجد مناسبات زواج مطابقة (المحمّل من الخادم: ${weddingsData.length}).</td></tr>`; return; }
+    if (!list.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty">${past ? 'لا توجد مناسبات منتهية في الأرشيف.' : 'لا توجد مناسبات قادمة مطابقة. تصفّح «الأرشيف» لرؤية المنتهية.'} (المحمّل من الخادم: ${weddingsData.length})</td></tr>`; return; }
 
     window._viewWeddings = list;
     let html = '', lastKey = '', n = 0, k = 0;
@@ -779,7 +795,7 @@
       if (key !== lastKey) { html += `<tr class="day-row"><td colspan="6">${dayHeader(w.date, w.time)}</td></tr>`; lastKey = key; n = 0; }
       n++;
       const fav = favorites.includes(w.id);
-      const card = safeUrl(w.card_img) ? `<button type="button" class="btn btn-outline btn-sm" onclick="showCard(${idx})">🖼 البطاقة</button>` : '';
+      const card = cardSrc(w) ? `<button type="button" class="btn btn-outline btn-sm" onclick="showCard(${idx})">🖼 البطاقة</button>` : '';
       html += `<tr class="ev t${(k++) % 6}">
         <td data-label="مفضلة" class="nolabel favcell"><button class="fav-btn ${fav ? 'active' : ''}" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="مفضلة">${fav ? '❤' : '♡'}</button></td>
         <td data-label="م">${n}</td>
@@ -829,9 +845,15 @@
           groom: probe.groom, bride_father: probe.bride_father, town: townName, place_name: placeName, date: wDate.value, time: wTime.value,
           contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim(), card_img: img
         };
-        run().withSuccessHandler(res => {
-          btn.disabled = false;
-          if (res.status !== 'success') return alert(res.message || 'تعذر الإرسال.');
+        const cardFile = document.getElementById('wCardImg').files[0];
+        run().withSuccessHandler(async res => {
+          if (res.status !== 'success') { btn.disabled = false; return alert(res.message || 'تعذر الإرسال.'); }
+          if (cardFile && res.token) {
+            btn.textContent = 'جاري رفع البطاقة...';
+            try { await callApi('uploadCard', [res.token, 'image/jpeg', await resizeImage(cardFile, 1400, 0.82)]); }
+            catch (e) { alert('أُرسلت المناسبة، لكن تعذر رفع البطاقة بجودة عالية: ' + e.message); }
+          }
+          btn.disabled = false; btn.textContent = 'إرسال للاعتماد';
           alert(res.message);
           document.getElementById('weddingForm').reset(); resetCombos(); loadPublicData(); closeModal('weddingModal');
         }).withFailureHandler(() => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); }).addRecord('Weddings', record);
@@ -840,8 +862,16 @@
     checkThenSend('Weddings', probe, btn, send);
   }
 
+  const cardSrc = (w, sz) => w.card_file ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(w.card_file)}&sz=w${sz || 1400}` : safeUrl(w.card_img);
+  function openCard(w) {
+    const src = cardSrc(w); if (!src) return;
+    document.getElementById('cardImgView').src = src;
+    document.getElementById('cardCaption').textContent = `${w.groom} / ${w.bride_father}`;
+    openModal('cardModal');
+  }
+  function showCardCur() { if (window._curW) openCard(window._curW); }
   function showCard(i) {
-    const w = (window._viewWeddings || [])[i]; if (!w || !safeUrl(w.card_img)) return;
+    const w = (window._viewWeddings || [])[i]; if (!w) return; return openCard(w);
     document.getElementById('cardImgView').src = safeUrl(w.card_img);
     document.getElementById('cardCaption').textContent = `${w.groom} / ${w.bride_father}`;
     openModal('cardModal');
@@ -1129,7 +1159,7 @@
   function openWeddingDetail(w) {
     window._curW = w;
     const text = `💍 دعوة زواج\n${w.groom} / ${w.bride_father}\n${dayHeader(w.date, w.time)}\n${w.place_name} - ${w.town}`;
-    const card = safeUrl(w.card_img) ? `<img class="wd-card" src="${safeUrl(w.card_img)}" alt="بطاقة الدعوة">` : '';
+    const card = cardSrc(w) ? `<img class="wd-card" src="${esc(cardSrc(w))}" alt="بطاقة الدعوة" onclick="showCardCur()" style="cursor:zoom-in" onerror="this.style.display='none'">` : '';
     wdBody.innerHTML = `<div class="wd-names"><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span></div>
       <p style="margin-top:.5rem;">📅 ${dayHeader(w.date, w.time)}</p>
       <p>📍 ${esc(w.place_name)} — ${esc(w.town)}</p>${card}
@@ -1289,8 +1319,10 @@
     const btn = weddingSubmitBtn; btn.disabled = true;
     compressImage(document.getElementById('wCardImg').files[0], img => {
       const ch = { groom: wGroom.value.trim(), bride_father: wBrideFather.value.trim(), town: townName, place_name: placeName, date: wDate.value, time: wTime.value, contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim() };
-      if (img) ch.card_img = img;
-      run().withSuccessHandler(res => { btn.disabled = false; alert(res.message); if (res.status === 'success') { editingAdmin = null; closeModal('weddingModal'); loadAdminTables(); loadPublicData(); } })
+      const cardFile = document.getElementById('wCardImg').files[0], editId = editingAdmin.id;
+      run().withSuccessHandler(async res => {
+        if (res.status === 'success' && cardFile) { try { await callApi('adminCard', [editId, 'image/jpeg', await resizeImage(cardFile, 1400, 0.82), adminSession.pass]); } catch (e) { alert('تعذر رفع البطاقة: ' + e.message); } }
+        btn.disabled = false; alert(res.message); if (res.status === 'success') { editingAdmin = null; closeModal('weddingModal'); loadAdminTables(); loadPublicData(); } })
         .withFailureHandler(() => { btn.disabled = false; alert('تعذر الحفظ.'); }).adminUpdate('Weddings', editingAdmin.id, ch, adminSession.pass);
     });
   }
@@ -1562,6 +1594,10 @@
     diagOut.textContent = '...';
     run().withSuccessHandler(res => { diagOut.textContent = res.status === 'success' ? JSON.stringify(res.data, null, 2) : res.message; })
       .withFailureHandler(() => { diagOut.textContent = 'تعذر الاتصال'; }).diagnose(adminSession.pass);
+  }
+  function runRepair() {
+    if (!confirm('سيُضاف معرّف داخلي للسجلات التي لا تملكه. لا يتغير أي شيء آخر. المتابعة؟')) return;
+    run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).repairIds(adminSession.pass);
   }
   function execAdmin(btn) {
     const { t, a, id } = btn.dataset;
