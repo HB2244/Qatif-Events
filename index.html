@@ -324,6 +324,7 @@
     <div id="adminLoginBox" class="admin-card" style="max-width:420px;margin:1.5rem auto;text-align:center;">
       <h3 style="margin-bottom:1rem;">دخول الإدارة</h3>
       <div class="form-group"><input type="password" id="adminPassInput" placeholder="كلمة مرور المدير العام أو الثانوي"></div>
+      <div class="form-group" id="adminCodeBox" style="display:none;"><input type="text" id="adminCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>
       <button class="btn btn-primary btn-block" onclick="loginAdmin()">تسجيل الدخول</button>
     </div>
 
@@ -364,11 +365,17 @@
           <label><input type="checkbox" value="import" class="sub-perm"> رفع ملفات</label>
           <label><input type="checkbox" value="edit" class="sub-perm"> تعديل السجلات</label>
           <label><input type="checkbox" value="moderate" class="sub-perm"> إدارة التعليقات والصور</label>
+          <label><input type="checkbox" value="contacts" class="sub-perm"> رؤية أرقام التواصل</label>
           <label><input type="checkbox" value="users" class="sub-perm"> توثيق المستخدمين</label>
           <label><input type="checkbox" value="messages" class="sub-perm"> رسائل التواصل</label>
         </div>
         <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير الثانوي</button>
         <div id="subAdminsList" style="margin-top:1rem;"></div>
+      </div>
+
+      <div id="totpCard" class="admin-card" style="display:none;">
+        <h4>🔐 التحقق بخطوتين للمدير العام</h4>
+        <div id="totpBody" style="margin-top:.6rem;"></div>
       </div>
 
       <div id="adminUsersCard" class="admin-card" style="display:none;">
@@ -560,7 +567,7 @@
 <div id="resultModal" class="modal"><div class="modal-box dark-box">
   <div class="modal-header"><h3>✅ تم الإرسال للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
   <p>رمز التعديل الخاص بطلبك:</p>
-  <div id="resCode" style="font-size:2rem;font-weight:bold;letter-spacing:.2rem;text-align:center;padding:.8rem;margin:.6rem 0;border:2px dashed #a1a1aa;border-radius:10px;direction:ltr;"></div>
+  <div id="resCode" style="font-size:1.4rem;font-weight:bold;letter-spacing:.05rem;word-break:break-all;text-align:center;padding:.8rem;margin:.6rem 0;border:2px dashed #a1a1aa;border-radius:10px;direction:ltr;"></div>
   <p style="font-size:.92rem;">تم حفظ الطلب تلقائياً في هذا الجهاز تحت زر «طلباتي». ولتغيير أي معلومة أو استكمالها افتح «طلباتي». احتفظ بالرمز لتعديل الطلب من جهاز آخر.</p>
   <div class="filters" style="margin-top:.8rem;">
     <button class="btn btn-outline" onclick="copyCode()">📋 نسخ الرمز</button>
@@ -584,7 +591,7 @@
   <div class="modal-header"><h3>تفاصيل المتوفى ومجلس الفاتحة</h3><button class="close-btn" onclick="closeModal('detailsModal')">&times;</button></div>
   <div id="detBody" style="line-height:1.9;"></div>
 </div></div>
-<p class="sub" style="text-align:center;margin:1.2rem 0 .5rem;">إصدار الواجهة 14</p>
+<p class="sub" style="text-align:center;margin:1.2rem 0 .5rem;">إصدار الواجهة 15</p>
 
 <!-- صفحة المناسبة -->
 <div id="weddingDetailModal" class="modal"><div class="modal-box">
@@ -710,7 +717,7 @@
   })();
 </script>
 <script>
-  const APP_VERSION = '14';
+  const APP_VERSION = '15';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين"];
   const VENUES = ["مجلس المبارك بحي البحر","حسينية السنان بحي البحر","حسينية الجشي بحي البحر","قصر النسيم بالمجيدية","حسينية الصادق","حسينية الإمام موسى بن جعفر","قاعة توليب 2","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية آل سعيد بالدويج","حسينية الإمام الحسن","مجلس الكوثر","صالة الأقمار الخمسة","صالة الحنابي","حسينية دار المصطفى","حسينية العسيف بالشويكه","قصر الغانم للمناسبات"];
   const FUNERAL_PLACES = ["مغتسل الدبابية","من تقاطع شارع الملك فيصل بجوار مقبرة الخباقة","من حسينية الفاطمية","من مغتسل البستان"];
@@ -1042,6 +1049,7 @@
 
   function resetDeathForm() {
     document.getElementById('deathForm').reset();
+    dContactName.placeholder = dContactPhone.placeholder = '';
     DYN_MAP.forEach(([id]) => { document.getElementById(id).innerHTML = ''; addDynInput(id, 'الاسم'); });
     ['list-menSlots', 'list-womenSlots'].forEach(id => { document.getElementById(id).innerHTML = ''; addSlot(id); });
     toggleGenderFields(); toggleDateInput(); resetCombos();
@@ -1214,11 +1222,12 @@
     const r = (window._mine || [])[i]; if (!r) return;
     editingAdmin = null; closeModal('mineModal');
     if (r._type === 'Weddings') {
-      editingWed = r.token; document.getElementById('weddingForm').noValidate = false; fillWeddingForm(r);
+      editingWed = r.token; document.getElementById('weddingForm').noValidate = false; fillWeddingForm(r); keepContacts(true);
       weddingModalTitle.textContent = '✏️ تحديث مناسبتك'; weddingSubmitBtn.textContent = 'حفظ التحديث';
       return openModal('weddingModal');
     }
     editingToken = r.token; loadRecordIntoForm(r);
+    dContactName.placeholder = dContactPhone.placeholder = 'اتركه فارغاً للإبقاء على المسجل';
     deathModalTitle.textContent = '✏️ تحديث بيانات المتوفي';
     deathSubmitBtn.textContent = 'حفظ التحديث';
     openModal('deathModal');
@@ -1403,7 +1412,7 @@
   let editingAdmin = null;
   const adminCache = { Weddings: [], Deaths: [] };
   function openWeddingForm() {
-    editingAdmin = null; editingWed = null; document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos();
+    editingAdmin = null; editingWed = null; keepContacts(false); document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos();
     weddingModalTitle.textContent = '💍 إضافة مناسبة زواج جديدة'; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
     openModal('weddingModal');
   }
@@ -1958,8 +1967,11 @@
   function loginAdmin() {
     const pass = adminPassInput.value;
     run().withSuccessHandler(res => {
+      if (res.status === '2fa') { adminCodeBox.style.display = 'flex'; adminCode.focus(); return; }
       if (res.status !== 'success') return alert(res.message);
-      adminSession = { pass, role: res.role, permissions: res.permissions, name: res.name };
+      lsSet('qatif_admdev', res.device); adminPassInput.value = ''; adminCode.value = ''; adminCodeBox.style.display = 'none';
+      if (res.role === 'super') { totpCard.style.display = 'block'; paintTotp(res.twofa); }
+      adminSession = { pass: res.token, role: res.role, permissions: res.permissions, name: res.name };
       adminLoginBox.style.display = 'none'; adminDashboard.style.display = 'block';
       adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) أقدم من الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script ليعمل التعديل والتعليقات والألبوم.</span>`;
       adminRoleLabel.textContent = `${res.name} (${res.role === 'super' ? 'صلاحيات كاملة' : 'مدير ثانوي'})`;
@@ -1971,11 +1983,11 @@
       if (can('messages')) { adminMsgCard.style.display = 'block'; loadAdminMessages(); }
       if (can('export')) adminExportCard.style.display = 'block';
       loadAdminTables();
-    }).adminLogin(pass);
+    }).adminLogin(pass, adminCode.value, lsGet('qatif_admdev'));
   }
   function logoutAdmin() {
     adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {};
-    ['superImportSection', 'superSubAdminsSection', 'adminUsersCard', 'adminMsgCard', 'adminExportCard', 'adminMediaCard', 'adminCommentsCard'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+    ['totpCard', 'superImportSection', 'superSubAdminsSection', 'adminUsersCard', 'adminMsgCard', 'adminExportCard', 'adminMediaCard', 'adminCommentsCard'].forEach(id => { document.getElementById(id).style.display = 'none'; });
     ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'adminDeathsBody'].forEach(id => { document.getElementById(id).innerHTML = ''; });
     adminCache.Weddings = []; adminCache.Deaths = []; adminLoginBox.style.display = 'block'; adminPassInput.value = '';
   }
@@ -1987,7 +1999,8 @@
       + ((o.status === 'approved' && p.includes('approve')) ? btn('btn-outline', 'unapprove', '↩ إلغاء الاعتماد') : '')
       + (p.includes('edit') ? btn('btn-outline', 'edit', '✏️ تعديل') : '')
       + (p.includes('moderate') ? btn('btn-outline', 'lock', locked ? '🔓 فتح التعليقات' : '🔒 قفل التعليقات', `data-v="${locked ? '' : '1'}"`) : '')
-      + (p.includes('delete') ? btn('btn-danger', 'delete', 'حذف') : '');
+      + (p.includes('delete') ? btn('btn-danger', 'delete', 'حذف') : '')
+      + (o.card_file && (p.includes('approve') || p.includes('edit')) ? btn('btn-outline', 'card', '🖼 البطاقة') : '');
   }
   const statusBadge = o => `<span class="badge ${o.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${o.status === 'approved' ? 'معتمد' : 'بانتظار الاعتماد'}</span>`;
 
@@ -2019,6 +2032,9 @@
   function execAdmin(btn) {
     const { t, a, id } = btn.dataset;
     if (a === 'edit') return adminEdit(t, id);
+    if (a === 'card') return callApi('getCardFile', [id, adminSession.pass]).then(f => {
+      cardImgView.src = dataUri(f); cardCaption.textContent = 'بطاقة الدعوة (تُنشر عند الاعتماد)'; openModal('cardModal');
+    }).catch(onlyErr);
     if (a === 'lock') return run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).setEventLock(t, id, btn.dataset.v === '1', adminSession.pass);
     if (a === 'delete' && !confirm('هل أنت متأكد من حذف هذا السجل نهائياً؟')) return;
     run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).adminAction(t, a, id, adminSession.pass);
@@ -2383,6 +2399,33 @@
     } catch (e) { st.textContent = '⚠ ' + e.message; }
     btn.disabled = false;
   }
+
+  function keepContacts(keep) {
+    ['wContactName', 'wContactPhone'].forEach(id => { $(id).required = !keep; });
+    $('wContactName').placeholder = keep ? 'اتركه فارغاً للإبقاء على المسجل' : '';
+    $('wContactPhone').placeholder = keep ? 'اتركه فارغاً للإبقاء على المسجل' : '05xxxxxxxx';
+  }
+
+  // ===== التحقق بخطوتين =====
+  function paintTotp(on) {
+    $('totpBody').innerHTML = on
+      ? `<p class="sub">✓ مفعّل.</p><div class="form-group"><input type="text" id="totpCode" inputmode="numeric" maxlength="6" placeholder="رمز التطبيق لإيقافه"></div>
+         <button type="button" class="btn btn-outline btn-block" onclick="totpOff()">إيقاف</button>`
+      : `<p class="sub">يطلب رمزاً من تطبيق في جوالك (مثل Google Authenticator) مع كلمة المرور.</p>
+         <button type="button" class="btn btn-primary btn-block" onclick="totpStart()">تفعيل</button>`;
+  }
+  function totpStart() {
+    callApi('totpSetup', [adminSession.pass]).then(r => {
+      $('totpBody').innerHTML = `<p>1. في تطبيق المصادقة اختر «إدخال مفتاح إعداد» وأضف هذا المفتاح (لا تصوره ولا ترسله):</p>
+        <p dir="ltr" style="word-break:break-all;font-weight:bold;text-align:center;margin:.5rem 0;">${esc(r.secret)}</p>
+        <a class="btn btn-outline btn-block" style="text-decoration:none;margin-bottom:.6rem;" href="otpauth://totp/Qatif%20Admin?secret=${esc(r.secret)}&issuer=HB">فتح في تطبيق المصادقة (من الجوال)</a>
+        <p>2. اكتب الرمز الظاهر في التطبيق:</p>
+        <div class="form-group"><input type="text" id="totpCode" inputmode="numeric" maxlength="6"></div>
+        <button type="button" class="btn btn-success btn-block" onclick="totpOn()">تأكيد التفعيل</button>`;
+    }).catch(onlyErr);
+  }
+  function totpOn() { callApi('totpConfirm', [$('totpCode').value, adminSession.pass]).then(r => { adminSession.pass = r.token; alert(r.message); paintTotp(true); }).catch(onlyErr); }
+  function totpOff() { callApi('totpDisable', [$('totpCode').value, adminSession.pass]).then(r => { alert(r.message); paintTotp(false); }).catch(onlyErr); }
 
   // ===== تشغيل الإضافات =====
   function initExtras() {
