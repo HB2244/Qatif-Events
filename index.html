@@ -233,12 +233,29 @@
     .slot-row { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
     .slot-row select, .slot-row input { flex:1 1 110px; min-width:0; }
     tr.ev:hover { filter:brightness(.97); }
+
+    /* الإصدار 14 */
+    header { position:relative; }
+    header h1 { padding:0 84px; min-height:44px; display:flex; align-items:center; justify-content:center; font-size:1.15rem; }
+    .hb-logo, .install-btn { position:absolute; top:calc(1.1rem + env(safe-area-inset-top)); }
+    .hb-logo { left:.6rem; width:74px; height:auto; background:#fff; border-radius:8px; padding:3px 4px; }
+    .install-btn { right:.6rem; width:74px; min-height:44px; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.14); color:#fff; border-radius:8px; font-weight:bold; font-size:.8rem; cursor:pointer; }
+    .quick { display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; margin-bottom:.8rem; }
+    .quick .btn { font-size:.85rem; padding:.3rem; }
+    .fab { position:fixed; left:.7rem; bottom:calc(70px + env(safe-area-inset-bottom)); width:52px; height:52px; border-radius:50%; border:2px solid #fff; background:var(--primary); font-size:1.5rem; cursor:pointer; z-index:600; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+    .container { padding-bottom:70px; }
+    @media (min-width:721px) { .fab { bottom:1rem; } }
+    .notice { display:block; width:100%; text-align:right; border:1px solid #e3cf8f; background:#fbf3d9; color:#3f2f05; border-radius:10px; padding:.7rem; margin-bottom:.5rem; font-size:.95rem; cursor:pointer; }
+    .cm.me { margin-inline-start:2.5rem; border:1px solid var(--border); }
+    .modal-box input[type=password], .modal-box input[type=tel] { width:100%; }
   </style>
 </head>
 <body class="wedding-theme">
 
 <header>
+  <button type="button" id="installBtn" class="install-btn" onclick="installApp()">📲 تثبيت</button>
   <h1>أفراح وأتراح القطيف</h1>
+  <img class="hb-logo" alt="HB" src="data:image/png;base64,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">
 </header>
 
 <div class="container">
@@ -247,6 +264,13 @@
     <button class="tab-btn" onclick="switchTab('deaths', this)"><span class="ic">🏴</span><span>الوفيات</span></button>
     <button class="tab-btn" onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
   </nav>
+
+  <div id="notices" aria-live="polite"></div>
+  <div class="quick">
+    <button type="button" class="btn btn-outline" onclick="openAccount()">👤 <span id="accountBtnText">دخول / تسجيل</span></button>
+    <button type="button" class="btn btn-outline" onclick="openNotify()">🔔 التنبيهات</button>
+    <button type="button" class="btn btn-outline" onclick="openContact()">✉️ تواصل معنا</button>
+  </div>
 
   <!-- ===== مناسبات الزواج ===== -->
   <div id="tab-weddings" class="tab-content active">
@@ -260,7 +284,7 @@
         <select id="filterWeddingTown" class="full" onchange="renderWeddings()"><option value="">جميع البلدان</option></select>
         <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
         <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
-        
+        <button type="button" class="btn btn-outline full" onclick="openMine()">📋 طلباتي (تعديل ما أرسلته)</button>
       </div>
     </div>
     <div class="table-wrap">
@@ -339,10 +363,32 @@
           <label><input type="checkbox" value="delete" class="sub-perm"> حذف السجلات</label>
           <label><input type="checkbox" value="import" class="sub-perm"> رفع ملفات</label>
           <label><input type="checkbox" value="edit" class="sub-perm"> تعديل السجلات</label>
-          <label><input type="checkbox" value="moderate" class="sub-perm"> إدارة التعليقات</label>
+          <label><input type="checkbox" value="moderate" class="sub-perm"> إدارة التعليقات والصور</label>
+          <label><input type="checkbox" value="users" class="sub-perm"> توثيق المستخدمين</label>
+          <label><input type="checkbox" value="messages" class="sub-perm"> رسائل التواصل</label>
         </div>
         <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير الثانوي</button>
         <div id="subAdminsList" style="margin-top:1rem;"></div>
+      </div>
+
+      <div id="adminUsersCard" class="admin-card" style="display:none;">
+        <h4>🪪 المستخدمون المسجلون</h4>
+        <p class="sub" style="margin:.4rem 0 .8rem;">تأكد من صاحب الرقم (باتصال أو واتساب) قبل التوثيق.</p>
+        <div id="adminUsersList"></div>
+      </div>
+
+      <div id="adminMsgCard" class="admin-card" style="display:none;">
+        <h4 style="margin-bottom:.8rem;">✉️ رسائل التواصل</h4>
+        <div id="adminMsgList"></div>
+      </div>
+
+      <div id="adminExportCard" class="admin-card" style="display:none;">
+        <h4>💾 نسخة احتياطية (Excel مشفر)</h4>
+        <p class="sub" style="margin:.4rem 0 .8rem;">تشمل الزواجات والوفيات والمستخدمين والرسائل (بدون الصور وكلمات المرور). يطلب Excel كلمة المرور عند فتح الملف.</p>
+        <div class="form-group"><label>كلمة مرور الملف (10 أحرف على الأقل)</label><input type="password" id="expPass" autocomplete="new-password"></div>
+        <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" id="expPass2" autocomplete="new-password"></div>
+        <button type="button" id="expBtn" class="btn btn-success btn-block" onclick="exportBackup()">تصدير وتنزيل</button>
+        <p id="expStatus" class="sub"></p>
       </div>
 
       <div id="adminMediaCard" class="admin-card" style="display:none;">
@@ -393,6 +439,7 @@
         <select id="wPlaceSelect" required data-other="wPlaceOther" onchange="onCombo(this)"></select>
         <input type="text" id="wPlaceOther" placeholder="اكتب اسم المكان" style="display:none;margin-top:.4rem;">
       </div>
+      <div id="wMapBox"></div>
       <div class="form-group"><label>تاريخ الزواج *</label><input type="date" id="wDate" required></div>
       <div class="form-group"><label>توقيت الزواج *</label>
         <select id="wTime" required><option value="ليلاً">ليلاً</option><option value="نهاراً">نهاراً</option></select></div>
@@ -495,6 +542,10 @@
       </div>
     </div>
     <div class="form-section">
+      <h4>📍 المواقع على خرائط جوجل</h4>
+      <div id="dMapBox"></div>
+    </div>
+    <div class="form-section">
       <h4>4. بيانات المُبلّغ (اختيارية - تظهر للإدارة فقط)</h4>
       <div class="form-grid">
         <div class="form-group"><label>الاسم</label><input type="text" id="dContactName"></div>
@@ -507,10 +558,10 @@
 
 <!-- رمز التعديل بعد الإرسال -->
 <div id="resultModal" class="modal"><div class="modal-box dark-box">
-  <div class="modal-header"><h3>✅ تم إرسال الخبر للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
+  <div class="modal-header"><h3>✅ تم الإرسال للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
   <p>رمز التعديل الخاص بطلبك:</p>
   <div id="resCode" style="font-size:2rem;font-weight:bold;letter-spacing:.2rem;text-align:center;padding:.8rem;margin:.6rem 0;border:2px dashed #a1a1aa;border-radius:10px;direction:ltr;"></div>
-  <p style="font-size:.92rem;">تم حفظ الطلب تلقائياً في هذا الجهاز تحت زر «طلباتي». وعند توفر وقت التشييع ومكان الفاتحة افتح «طلباتي» واضغط «تحديث المعلومات». احتفظ بالرمز لتعديل الطلب من جهاز آخر.</p>
+  <p style="font-size:.92rem;">تم حفظ الطلب تلقائياً في هذا الجهاز تحت زر «طلباتي». ولتغيير أي معلومة أو استكمالها افتح «طلباتي». احتفظ بالرمز لتعديل الطلب من جهاز آخر.</p>
   <div class="filters" style="margin-top:.8rem;">
     <button class="btn btn-outline" onclick="copyCode()">📋 نسخ الرمز</button>
     <a class="btn btn-outline" id="resWa" target="_blank" rel="noopener" style="text-decoration:none;">إرسال عبر واتساب</a>
@@ -533,7 +584,7 @@
   <div class="modal-header"><h3>تفاصيل المتوفى ومجلس الفاتحة</h3><button class="close-btn" onclick="closeModal('detailsModal')">&times;</button></div>
   <div id="detBody" style="line-height:1.9;"></div>
 </div></div>
-<p class="sub" style="text-align:center;margin:1.2rem 0 .5rem;">إصدار الواجهة 13</p>
+<p class="sub" style="text-align:center;margin:1.2rem 0 .5rem;">إصدار الواجهة 14</p>
 
 <!-- صفحة المناسبة -->
 <div id="weddingDetailModal" class="modal"><div class="modal-box">
@@ -573,6 +624,56 @@
   </div>
 </div></div>
 
+<div id="accountModal" class="modal" style="z-index:1060;"><div class="modal-box">
+  <div class="modal-header"><h3>👤 حسابي</h3><button type="button" class="close-btn" onclick="closeModal('accountModal')">&times;</button></div>
+  <div id="accountBody"></div>
+</div></div>
+<div id="contactModal" class="modal"><div class="modal-box">
+  <div class="modal-header"><h3>✉️ تواصل مع الإدارة</h3><button type="button" class="close-btn" onclick="closeModal('contactModal')">&times;</button></div>
+  <form onsubmit="sendContact(event)">
+    <div class="form-group"><label>الاسم *</label><input type="text" id="ctName" required maxlength="60"></div>
+    <div class="form-group"><label>رقم الجوال (للرد عليك)</label><input type="tel" id="ctPhone" maxlength="20"></div>
+    <div class="form-group"><label>الرسالة *</label><textarea id="ctText" required maxlength="1000"></textarea></div>
+    <button class="btn btn-primary btn-block" id="ctSend">إرسال</button></form>
+</div></div>
+<div id="notifyModal" class="modal"><div class="modal-box">
+  <div class="modal-header"><h3>🔔 التنبيهات</h3><button type="button" class="close-btn" onclick="closeModal('notifyModal')">&times;</button></div>
+  <p class="sub">نبّهني عند إضافة:</p>
+    <div class="check-group" style="flex-direction:column;margin:.6rem 0 1rem;">
+      <label><input type="radio" name="ntf" value="Weddings"> 💍 مناسبات الزواج</label>
+      <label><input type="radio" name="ntf" value="Deaths"> 🏴 الوفيات</label>
+      <label><input type="radio" name="ntf" value="both"> كلاهما</label>
+      <label><input type="radio" name="ntf" value="off"> 🔕 كتم الإشعارات</label></div>
+    <p class="sub" style="margin-bottom:.8rem;">تصل التنبيهات عند فتح التطبيق وأثناء بقائه مفتوحاً، ولا تصل وهو مغلق.</p>
+    <button type="button" class="btn btn-primary btn-block" onclick="saveNotify()">حفظ</button>
+</div></div>
+<div id="installModal" class="modal"><div class="modal-box">
+  <div class="modal-header"><h3>📲 تثبيت التطبيق على الجوال</h3><button type="button" class="close-btn" onclick="closeModal('installModal')">&times;</button></div>
+  <div id="installBody"></div>
+</div></div>
+<div id="botModal" class="modal"><div class="modal-box">
+  <div class="modal-header"><h3>🤖 المساعد</h3><button type="button" class="close-btn" onclick="closeModal('botModal')">&times;</button></div>
+  <div id="botLog"></div>
+    <form class="dyn-row" onsubmit="event.preventDefault(); askBot($('botText').value)" style="margin-top:.8rem;">
+      <input type="text" id="botText" placeholder="اكتب سؤالك أو اسماً للبحث"><button class="btn btn-primary">إرسال</button></form>
+</div></div>
+<div id="dscModal" class="modal" style="z-index:1300;"><div class="modal-box">
+  <div class="modal-header"><h3>⚠️ إقرار المسؤولية</h3></div>
+  <p>برفع هذه الصورة أو الملف أقرّ بما يلي:</p>
+  <ul style="padding-inline-start:1.3rem;margin:.6rem 0;">
+    <li>أنني المسؤول وحدي عن صحة الصورة والمعلومات المرفقة بها.</li>
+    <li>أنني أملك حق نشرها، وحصلت على إذن أصحابها الظاهرين فيها.</li>
+    <li>أنها لا تخالف الأنظمة ولا تمس خصوصية أحد أو كرامته.</li>
+    <li>أن الموقع والتطبيق والقائمين عليهما غير مسؤولين عنها وعمّا يترتب على نشرها، وللإدارة حق رفضها أو حذفها.</li>
+  </ul>
+  <label class="check-inline"><input type="checkbox" id="dscCheck" onchange="$('dscOk').disabled = !this.checked"> قرأت وأوافق</label>
+  <div class="filters" style="margin-top:.8rem;">
+    <button type="button" class="btn btn-outline" onclick="answerDisclaimer(false)">إلغاء</button>
+    <button type="button" class="btn btn-primary" id="dscOk" disabled onclick="answerDisclaimer(true)">موافق ومتابعة</button>
+  </div>
+</div></div>
+<button type="button" class="fab" onclick="openBot()" aria-label="المساعد">🤖</button>
+
 <script src="config.js" onerror="window.__noConfig = true"></script>
 <script>
   // يعمل بطريقتين: داخل Apps Script مباشرة (google.script.run الأصلي)، أو كتطبيق مستضاف عبر fetch
@@ -609,7 +710,7 @@
   })();
 </script>
 <script>
-  const APP_VERSION = '13';
+  const APP_VERSION = '14';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين"];
   const VENUES = ["مجلس المبارك بحي البحر","حسينية السنان بحي البحر","حسينية الجشي بحي البحر","قصر النسيم بالمجيدية","حسينية الصادق","حسينية الإمام موسى بن جعفر","قاعة توليب 2","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية آل سعيد بالدويج","حسينية الإمام الحسن","مجلس الكوثر","صالة الأقمار الخمسة","صالة الحنابي","حسينية دار المصطفى","حسينية العسيف بالشويكه","قصر الغانم للمناسبات"];
   const FUNERAL_PLACES = ["مغتسل الدبابية","من تقاطع شارع الملك فيصل بجوار مقبرة الخباقة","من حسينية الفاطمية","من مغتسل البستان"];
@@ -618,11 +719,11 @@
   try { favorites = JSON.parse(localStorage.getItem('qatif_favs') || '[]'); } catch (e) {}
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeUrl = u => /^(data:image\/|https:\/\/)/.test(u || '') ? u : '';
+  const safeUrl = u => /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$|https:\/\/[^\s"'<>]+$)/.test(u || '') ? u : '';
   const run = () => google.script.run;
 
   window.onload = function () {
-    updateMineCount(); refreshLists(); initDynamicLists(); toggleGenderFields(); loadPublicData();
+    initExtras(); updateMineCount(); refreshLists(); initDynamicLists(); toggleGenderFields(); loadPublicData();
   };
 
   // ===== القوائم المنسدلة المتجددة (تتحدث من البيانات المعتمدة) =====
@@ -696,6 +797,7 @@
   function openModal(id) { document.getElementById(id).style.display = 'block'; document.body.style.overflow = 'hidden'; }
   function closeModal(id) {
     document.getElementById(id).style.display = 'none';
+    document.getElementById(id).querySelectorAll('video').forEach(v => v.pause());
     const anyOpen = Array.from(document.querySelectorAll('.modal')).some(m => m.style.display === 'block');
     document.body.style.overflow = anyOpen ? 'hidden' : '';
   }
@@ -754,8 +856,8 @@
         } catch (err) { meta.textContent = '⚠ خطأ في عرض القائمة: ' + err.message; }
       }).withFailureHandler(() => { meta.textContent = '⚠ تعذر الاتصال بالخادم لتحديث القائمة.'; }).getData(type, false, '');
     };
-    load('Weddings', 'weddingsMeta', w => w.groom || w.bride_father, d => { weddingsData = d; refreshLists(); renderWeddings(); openFromHash(); });
-    load('Deaths', 'deathsMeta', x => x.name, d => { deathsData = d; refreshLists(); renderDeaths(); openFromHash(); });
+    load('Weddings', 'weddingsMeta', w => w.groom || w.bride_father, d => { checkNew('Weddings', d); weddingsData = d; refreshLists(); renderWeddings(); openFromHash(); });
+    load('Deaths', 'deathsMeta', x => x.name, d => { checkNew('Deaths', d); deathsData = d; refreshLists(); renderDeaths(); openFromHash(); });
   }
 
   function toggleFavorite(id) {
@@ -858,35 +960,44 @@
     }).withFailureHandler(() => send()).checkDuplicate(kind, probe);
   }
 
+  const weddingFields = () => ({
+    groom: wGroom.value.trim(), bride_father: wBrideFather.value.trim(), town: getCombo('wTown'), place_name: getCombo('wPlaceSelect'),
+    date: wDate.value, time: wTime.value, map_url: mapValue('wMap'),
+    contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim()
+  });
+  async function sendCard(fn, args, what) {
+    try { await callApi(fn, args(await resizeImage(document.getElementById('wCardImg').files[0], 1400, 0.82))); }
+    catch (e) { alert(`${what}، لكن تعذر رفع البطاقة بجودة عالية: ${e.message}`); }
+  }
   function submitWedding(e) {
     e.preventDefault();
     if (editingAdmin && editingAdmin.type === 'Weddings') return submitWeddingAdmin(e);
-    const placeName = getCombo('wPlaceSelect'), townName = getCombo('wTown');
-    if (!placeName || !townName) return alert('يرجى تعبئة البلد واسم المكان.');
-    const btn = e.target.querySelector('button[type=submit]');
-    const probe = { groom: wGroom.value.trim(), bride_father: wBrideFather.value.trim(), date: wDate.value, place_name: placeName, town: townName };
+    const fields = weddingFields();
+    if (!fields.place_name || !fields.town) return alert('يرجى تعبئة البلد واسم المكان.');
+    if (!imageAccepted('wCardImg')) return guardImage(document.getElementById('wCardImg'));
+    const btn = weddingSubmitBtn, label = btn.textContent, token = editingWed;
+    const cardFile = document.getElementById('wCardImg').files[0];
+    const done = () => { btn.disabled = false; btn.textContent = label; };
+    const fail = () => { done(); alert('تعذر الإرسال، حاول مرة أخرى.'); };
     const send = () => {
       btn.disabled = true;
-      compressImage(document.getElementById('wCardImg').files[0], img => {
-        const record = {
-          groom: probe.groom, bride_father: probe.bride_father, town: townName, place_name: placeName, date: wDate.value, time: wTime.value,
-          contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim(), card_img: img
-        };
-        const cardFile = document.getElementById('wCardImg').files[0];
+      compressImage(cardFile, img => {
+        const record = Object.assign({}, fields);
+        if (img) { record.card_img = img; record.disclaimer = '1'; }
         run().withSuccessHandler(async res => {
-          if (res.status !== 'success') { btn.disabled = false; return alert(res.message || 'تعذر الإرسال.'); }
-          if (cardFile && res.token) {
-            btn.textContent = 'جاري رفع البطاقة...';
-            try { await callApi('uploadCard', [res.token, 'image/jpeg', await resizeImage(cardFile, 1400, 0.82)]); }
-            catch (e) { alert('أُرسلت المناسبة، لكن تعذر رفع البطاقة بجودة عالية: ' + e.message); }
-          }
-          btn.disabled = false; btn.textContent = 'إرسال للاعتماد';
-          alert(res.message);
-          document.getElementById('weddingForm').reset(); resetCombos(); loadPublicData(); closeModal('weddingModal');
-        }).withFailureHandler(() => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); }).addRecord('Weddings', record);
+          if (res.status !== 'success') { done(); return alert(res.message || 'تعذر الإرسال.'); }
+          const tk = token || res.token;
+          if (cardFile) { btn.textContent = 'جاري رفع البطاقة...'; await sendCard('uploadCard', b => [tk, 'image/jpeg', b, true], 'حُفظت المناسبة'); }
+          done(); closeModal('weddingModal'); loadPublicData();
+          if (token) { editingWed = null; alert(res.message); return openMine(); }
+          const mine = getMine(); mine.push({ token: tk, name: fields.groom, type: 'Weddings' }); saveMine(mine);
+          resCode.textContent = tk;
+          resWa.href = 'https://wa.me/?text=' + encodeURIComponent(`رمز تعديل مناسبة (${fields.groom}): ${tk}`);
+          openModal('resultModal');
+        }).withFailureHandler(fail)[token ? 'updateRecord' : 'addRecord'](...(token ? ['Weddings', token, record] : ['Weddings', record]));
       });
     };
-    checkThenSend('Weddings', probe, btn, send);
+    if (token) send(); else checkThenSend('Weddings', fields, btn, send);
   }
 
   const cardSrc = (w, sz) => w.card_file ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(w.card_file)}&sz=w${sz || 1400}` : safeUrl(w.card_img);
@@ -926,7 +1037,7 @@
   }
 
   // ===== استمارة الوفاة: إرسال وتحديث لاحق =====
-  let editingToken = null;
+  let editingToken = null, editingWed = null;
   const DYN_MAP = [['list-sons','sons'],['list-daughters','daughters'],['list-brothers','brothers'],['list-sisters','sisters'],['list-pUncles','p_uncles'],['list-pAunts','p_aunts'],['list-mUncles','m_uncles'],['list-mAunts','m_aunts'],['list-inLaws','in_laws'],['list-spouseSib','spouse_siblings']];
 
   function resetDeathForm() {
@@ -968,6 +1079,7 @@
       if (dm[2] === 'ميلادي') dDateGreg.value = /^\d{4}-\d{2}-\d{2}$/.test(dm[1]) ? dm[1] : ''; else dDateHijri.value = dm[1];
     }
     setCombo('dFuneralPlace', r.funeral_place); dFuneralTime.value = r.funeral_time || '';
+    dFuneralMap.value = r.funeral_map || ''; dMenMap.value = r.men_map || ''; dWomenMap.value = r.women_map || '';
     [['dMenPlace', r.men_condolence, 'list-menSlots'], ['dWomenPlace', r.women_condolence, 'list-womenSlots']].forEach(([id, str, box]) => {
       const c = parseCond(str); setCombo(id, c.place);
       document.getElementById(box).innerHTML = '';
@@ -993,6 +1105,7 @@
       other_relatives: dOtherRelatives.value.trim(),
       death_date: dateVal ? `${dateVal} (${dateType})` : '',
       funeral_place: getCombo('dFuneralPlace'), funeral_time: dFuneralTime.value.trim(),
+      funeral_map: mapValue('dFuneralMap'), men_map: mapValue('dMenMap'), women_map: mapValue('dWomenMap'),
       men_condolence: menPlace ? `${menPlace}${menT ? ' (' + menT + ')' : ''}` : '',
       women_condolence: womenPlace ? `${womenPlace}${womT ? ' (' + womT + ')' : ''}` : '',
       contact_name: dContactName.value.trim(), contact_phone: dContactPhone.value.trim()
@@ -1004,12 +1117,14 @@
     const gender = dGender.value, townName = getCombo('dTown');
     if (!dName.value.trim() || !townName) return alert('يرجى كتابة اسم المتوفى واختيار البلدة.');
     const file = gender === 'ذكر' ? dPhoto.files[0] : null;
+    if (file && !imageAccepted('dPhoto')) return guardImage(dPhoto);
+    try { ['dFuneralMap', 'dMenMap', 'dWomenMap'].forEach(mapValue); } catch (err) { return; }
     const btn = deathSubmitBtn; btn.disabled = true;
     const fail = () => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); };
 
     compressImage(file, photo => {
       const record = collectDeathRecord(gender, townName);
-      if (photo) record.photo = photo; else if (!editingToken) record.photo = '';
+      if (photo) { record.photo = photo; record.disclaimer = '1'; } else if (!editingToken && !editingAdmin) record.photo = '';
 
       if (editingAdmin && editingAdmin.type === 'Deaths') {
         run().withSuccessHandler(res => {
@@ -1025,7 +1140,7 @@
         const sendNew = () => run().withSuccessHandler(res => {
           btn.disabled = false;
           if (res.status !== 'success') return alert(res.message || 'تعذر الإرسال.');
-          const mine = getMine(); mine.push({ token: res.token, name: record.name }); saveMine(mine);
+          const mine = getMine(); mine.push({ token: res.token, name: record.name, type: 'Deaths' }); saveMine(mine);
           resetDeathForm(); closeModal('deathModal');
           resCode.textContent = res.token;
           resWa.href = 'https://wa.me/?text=' + encodeURIComponent(`رمز تعديل بيانات المتوفي (${record.name}): ${res.token}`);
@@ -1045,30 +1160,36 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => alert('تم نسخ الرمز'), () => prompt('انسخ الرمز:', t)); else prompt('انسخ الرمز:', t);
   }
   function openMine() { openModal('mineModal'); renderMine(); }
-  function renderMine() {
+  async function renderMine() {
     const box = document.getElementById('mineList'), tokens = getMine().map(x => x.token);
     if (!tokens.length) { box.innerHTML = '<p class="empty">لا توجد طلبات على هذا الجهاز بعد.</p>'; return; }
     box.innerHTML = '<p class="empty">جاري التحميل...</p>';
-    run().withSuccessHandler(res => {
-      const found = res.data || []; window._mine = found;
-      box.innerHTML = tokens.map(tk => {
-        const i = found.findIndex(r => r.token === tk), r = found[i];
-        if (!r) return `<div class="admin-card"><p>الرمز <strong dir="ltr">${esc(tk)}</strong>: السجل غير موجود (ربما حُذف).</p><button class="btn btn-danger btn-sm" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة</button></div>`;
-        const missing = [];
+    let found;
+    try {
+      const res = await Promise.all(['Weddings', 'Deaths'].map(t => callApi('getMyRecords', [t, tokens]).then(r => (r.data || []).map(x => Object.assign(x, { _type: t })))));
+      found = res[0].concat(res[1]);
+    } catch (e) { box.innerHTML = '<p class="empty">تعذر التحميل، تحقق من الإنترنت.</p>'; return; }
+    window._mine = found;
+    box.innerHTML = tokens.map(tk => {
+      const i = found.findIndex(r => r.token === tk), r = found[i];
+      if (!r) return `<div class="admin-card"><p>الرمز <strong dir="ltr">${esc(tk)}</strong>: السجل غير موجود (ربما حُذف).</p><button class="btn btn-danger btn-sm" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة</button></div>`;
+      const w = r._type === 'Weddings', missing = [];
+      if (w) { if (!r.map_url) missing.push('الموقع على الخريطة'); if (!cardSrc(r)) missing.push('بطاقة الدعوة'); }
+      else {
         if (!r.death_date) missing.push('تاريخ الوفاة');
         if (!r.funeral_place && !r.funeral_time) missing.push('مكان ووقت التشييع');
         if (!r.men_condolence && !r.women_condolence) missing.push('أماكن الفاتحة');
-        const ok = String(r.status).trim().toLowerCase() === 'approved';
-        return `<div class="admin-card">
-          <div class="sub-row"><strong>${esc(r.name)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
-          <p style="margin:.5rem 0;">${missing.length ? '⚠️ ناقص: ' + esc(missing.join('، ')) : '✔ المعلومات الأساسية مكتملة'}</p>
-          <p style="font-size:.8rem;color:var(--gray);" dir="ltr">${esc(tk)}</p>
-          <div class="filters" style="margin-top:.5rem;">
-            <button class="btn btn-primary" onclick="editMine(${i})">${missing.length ? 'إضافة المعلومات الناقصة' : 'تحديث المعلومات'}</button>
-            <button class="btn btn-outline" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة من جهازي</button>
-          </div></div>`;
-      }).join('');
-    }).withFailureHandler(() => { box.innerHTML = '<p class="empty">تعذر التحميل، تحقق من الإنترنت.</p>'; }).getMyRecords('Deaths', tokens);
+      }
+      const ok = String(r.status).trim().toLowerCase() === 'approved';
+      return `<div class="admin-card">
+        <div class="sub-row"><strong>${w ? '💍 ' + esc(r.groom) : '🏴 ' + esc(r.name)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
+        <p style="margin:.5rem 0;">${missing.length ? '➕ يمكنك إضافة: ' + esc(missing.join('، ')) : '✔ المعلومات مكتملة'}</p>
+        <p style="font-size:.8rem;color:var(--gray);" dir="ltr">${esc(tk)}</p>
+        <div class="filters" style="margin-top:.5rem;">
+          <button class="btn btn-primary" onclick="editMine(${i})">تحديث المعلومات</button>
+          <button class="btn btn-outline" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة من جهازي</button>
+        </div></div>`;
+    }).join('');
   }
   function removeMine(tk) {
     if (!confirm('إزالة الطلب من هذا الجهاز؟ (لن يُحذف من الموقع)')) return;
@@ -1081,13 +1202,26 @@
     if (!mine.some(x => x.token === code)) { mine.push({ token: code, name: '' }); saveMine(mine); }
     mineCodeInput.value = ''; renderMine();
   }
+  function fillWeddingForm(r) {
+    document.getElementById('weddingForm').reset(); resetCombos();
+    wGroom.value = r.groom || ''; wBrideFather.value = r.bride_father || '';
+    setCombo('wTown', r.town); setCombo('wPlaceSelect', r.place_name);
+    wDate.value = normDate(r.date); wTime.value = r.time || 'ليلاً';
+    wMap.value = r.map_url || '';
+    wContactName.value = r.contact_name || ''; wContactPhone.value = r.contact_phone || '';
+  }
   function editMine(i) {
     const r = (window._mine || [])[i]; if (!r) return;
-    editingAdmin = null; editingToken = r.token; loadRecordIntoForm(r);
+    editingAdmin = null; closeModal('mineModal');
+    if (r._type === 'Weddings') {
+      editingWed = r.token; document.getElementById('weddingForm').noValidate = false; fillWeddingForm(r);
+      weddingModalTitle.textContent = '✏️ تحديث مناسبتك'; weddingSubmitBtn.textContent = 'حفظ التحديث';
+      return openModal('weddingModal');
+    }
+    editingToken = r.token; loadRecordIntoForm(r);
     deathModalTitle.textContent = '✏️ تحديث بيانات المتوفي';
     deathSubmitBtn.textContent = 'حفظ التحديث';
-    closeModal('mineModal'); openModal('deathModal');
-    setTimeout(() => document.getElementById('dFuneralPlace').scrollIntoView({ block: 'center' }), 150);
+    openModal('deathModal');
   }
 
   // ===== تقويم ويوم =====
@@ -1114,9 +1248,9 @@
   }
 
   // ===== التعليقات =====
-  function commentsBlock(rid) {
+  function commentsBlock(rid, kind) {
     if (!rid) return '<div class="soc-sec"><h4>💬 التعليقات</h4><p class="sub">التعليقات غير متاحة لهذا السجل.</p></div>';
-    return '<div class="soc-sec"><h4>💬 التعليقات</h4><div id="cmList"><p class="sub">جاري التحميل...</p></div><div id="cmForm"></div></div>';
+    return '<div class="soc-sec"><h4>💬 ' + (kind === 'w' ? 'التبريكات' : 'تعظيم الأجر') + '</h4><div id="cmList"><p class="sub">جاري التحميل...</p></div><div id="cmForm"></div></div>';
   }
   const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   function loadComments(kind, rid) {
@@ -1127,13 +1261,13 @@
       if (res.status !== 'success') { list.innerHTML = '<p class="sub">تعذر تحميل التعليقات.</p>'; return; }
       list.innerHTML = res.comments.length
         ? res.comments.map(c => `<div class="cm"><strong>${esc(c.author || 'زائر')}</strong> <span class="sub">• ${esc(c.created_at)}</span><p>${esc(c.text)}</p></div>`).join('')
-        : '<p class="sub">لا توجد تعليقات بعد، كن أول من يعلّق.</p>';
+        : `<p class="sub">${kind === 'w' ? 'كن أول المباركين.' : 'كن أول المعزّين.'}</p>`;
       if (!res.enabled) { form.innerHTML = `<p class="sub">🔒 ${res.mode === 'off' ? 'التعليقات مغلقة حالياً.' : 'أُغلقت التعليقات على هذه المناسبة.'}</p>`; return; }
       const phrases = kind === 'w' ? ['مبارك وبالرفاء والبنين', 'بارك الله لهما وجمع بينهما في خير'] : ['أعظم الله أجركم', 'عظّم الله أجورنا وأجوركم', 'رحم الله فقيدكم'];
       form.innerHTML = `<div class="chips">${phrases.map(p => `<button type="button" class="chip" onclick="document.getElementById('cmText').value=this.textContent">${p}</button>`).join('')}</div>
         <input type="text" id="cmAuthor" placeholder="اسمك (اختياري)" maxlength="40" value="${esc(lsGet('qatif_author'))}" style="margin-bottom:.5rem;">
-        <textarea id="cmText" maxlength="300" placeholder="اكتب تعليقك (تبريك أو تعظيم أجر)"></textarea>
-        <button type="button" class="btn btn-primary btn-block" style="margin-top:.5rem;" data-k="${kind}" data-r="${esc(rid)}" onclick="sendComment(this)">إرسال التعليق</button>`;
+        <textarea id="cmText" maxlength="300" placeholder="${kind === 'w' ? 'اكتب كلمة تبريك' : 'اكتب كلمة تعظيم أجر'}"></textarea>
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:.5rem;" data-k="${kind}" data-r="${esc(rid)}" onclick="sendComment(this)">${kind === 'w' ? 'إرسال التبريك' : 'إرسال تعظيم الأجر'}</button>`;
     }).getComments(KT[kind], rid);
   }
   function sendComment(btn) {
@@ -1154,10 +1288,11 @@
     const card = cardSrc(w) ? `<img class="wd-card" src="${esc(cardSrc(w))}" alt="بطاقة الدعوة" onclick="showCardCur()" style="cursor:zoom-in" onerror="this.style.display='none'">` : '';
     wdBody.innerHTML = `<div class="wd-names"><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span></div>
       <p style="margin-top:.5rem;">📅 ${dayHeader(w.date, w.time)}</p>
-      <p>📍 ${esc(w.place_name)} — ${esc(w.town)}</p>${card}
+      <p>📍 ${esc(w.place_name)} — ${esc(w.town)}</p>
+      <div class="share-row">${mapBtn('الموقع على الخريطة', w.map_url, w.place_name, w.town)}</div>${card}
       <div class="filters" style="margin-top:.6rem;">${w.rid ? `<button type="button" id="evLikeBtn" class="btn btn-outline full" data-r="${esc(w.rid)}" onclick="toggleEventLike(this.dataset.r)">♡ 0</button>` : ''}<button type="button" class="btn btn-outline" onclick="exportOne()">🖼 تصدير كصورة</button>
       <button type="button" class="btn btn-outline" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)">${favorites.includes(w.id) ? '❤ في المفضلة' : '♡ إضافة للمفضلة'}</button></div>
-      ${albumBlock(w.rid)}${shareBlock('w', w.rid, text)}${commentsBlock(w.rid)}`;
+      ${calendarBlock(w)}${albumBlock(w.rid)}${shareBlock('w', w.rid, text)}${commentsBlock(w.rid, 'w')}`;
     openModal('weddingDetailModal');
     if (w.rid) { try { history.replaceState(null, '', '#w=' + encodeURIComponent(w.rid)); } catch (e) {} loadComments('w', w.rid); loadAlbum(w.rid); }
   }
@@ -1268,7 +1403,7 @@
   let editingAdmin = null;
   const adminCache = { Weddings: [], Deaths: [] };
   function openWeddingForm() {
-    editingAdmin = null; document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos();
+    editingAdmin = null; editingWed = null; document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos();
     weddingModalTitle.textContent = '💍 إضافة مناسبة زواج جديدة'; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
     openModal('weddingModal');
   }
@@ -1277,11 +1412,7 @@
     editingAdmin = { type, id };
     if (type === 'Weddings') {
       document.getElementById('weddingForm').noValidate = true; // المدير غير مقيّد بالحقول الإلزامية
-      document.getElementById('weddingForm').reset(); resetCombos();
-      wGroom.value = rec.groom || ''; wBrideFather.value = rec.bride_father || '';
-      setCombo('wTown', rec.town); setCombo('wPlaceSelect', rec.place_name);
-      wDate.value = normDate(rec.date); wTime.value = rec.time || 'ليلاً';
-      wContactName.value = rec.contact_name || ''; wContactPhone.value = rec.contact_phone || '';
+      editingWed = null; fillWeddingForm(rec);
       weddingModalTitle.textContent = '✏️ تعديل مناسبة زواج (المدير)'; weddingSubmitBtn.textContent = 'حفظ التعديل';
       openModal('weddingModal');
     } else {
@@ -1291,17 +1422,15 @@
     }
   }
   function submitWeddingAdmin(e) {
-    const placeName = getCombo('wPlaceSelect'), townName = getCombo('wTown');
-    if (!placeName || !townName) return alert('يرجى تعبئة البلد واسم المكان.');
+    const ch = weddingFields();
+    if (!ch.place_name || !ch.town) return alert('يرجى تعبئة البلد واسم المكان.');
+    if (!imageAccepted('wCardImg')) return guardImage(document.getElementById('wCardImg'));
     const btn = weddingSubmitBtn; btn.disabled = true;
-    compressImage(document.getElementById('wCardImg').files[0], img => {
-      const ch = { groom: wGroom.value.trim(), bride_father: wBrideFather.value.trim(), town: townName, place_name: placeName, date: wDate.value, time: wTime.value, contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim() };
-      const cardFile = document.getElementById('wCardImg').files[0], editId = editingAdmin.id;
-      run().withSuccessHandler(async res => {
-        if (res.status === 'success' && cardFile) { try { await callApi('adminCard', [editId, 'image/jpeg', await resizeImage(cardFile, 1400, 0.82), adminSession.pass]); } catch (e) { alert('تعذر رفع البطاقة: ' + e.message); } }
-        btn.disabled = false; alert(res.message); if (res.status === 'success') { editingAdmin = null; closeModal('weddingModal'); loadAdminTables(); loadPublicData(); } })
-        .withFailureHandler(() => { btn.disabled = false; alert('تعذر الحفظ.'); }).adminUpdate('Weddings', editingAdmin.id, ch, adminSession.pass);
-    });
+    const cardFile = document.getElementById('wCardImg').files[0], editId = editingAdmin.id;
+    run().withSuccessHandler(async res => {
+      if (res.status === 'success' && cardFile) await sendCard('adminCard', b => [editId, 'image/jpeg', b, adminSession.pass], 'حُفظ التعديل');
+      btn.disabled = false; alert(res.message); if (res.status === 'success') { editingAdmin = null; closeModal('weddingModal'); loadAdminTables(); loadPublicData(); }
+    }).withFailureHandler(() => { btn.disabled = false; alert('تعذر الحفظ.'); }).adminUpdate('Weddings', editId, ch, adminSession.pass);
   }
   function loadAdminComments() {
     run().withSuccessHandler(res => {
@@ -1334,31 +1463,47 @@
     }
     return d;
   }
-  const mediaUrl = (it, sz) => it.url ? it.url : `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.file_id)}&sz=w${sz}`;
+  window._thumbs = {};
+  const dataUri = f => `data:${f.mime};base64,${f.b64}`;
+  async function loadThumbs(ids, pass) {
+    const need = ids.filter(id => !_thumbs[id]);
+    for (let i = 0; i < need.length; i += 12) {
+      const r = await callApi('getMediaThumbs', [need.slice(i, i + 12), pass ? '' : session(), pass || '']);
+      Object.keys(r.thumbs).forEach(id => { _thumbs[id] = dataUri(r.thumbs[id]); });
+      document.querySelectorAll('img[data-thumb]').forEach(img => { if (_thumbs[img.dataset.thumb]) img.src = _thumbs[img.dataset.thumb]; });
+    }
+    document.querySelectorAll('img[data-thumb]').forEach(img => { if (_thumbs[img.dataset.thumb]) img.src = _thumbs[img.dataset.thumb]; });
+  }
+  const thumbImg = id => `<img data-thumb="${esc(id)}" ${_thumbs[id] ? `src="${_thumbs[id]}"` : ''} alt="">`;
   const heart = (liked, n) => `${liked ? '❤' : '♡'} ${n}`;
   window._album = []; window._albumRid = ''; window._evLike = { liked: false, likes: 0 };
 
   function albumBlock(rid) {
     if (!rid) return '';
     return `<div class="soc-sec"><h4>📷 ألبوم المناسبة</h4>
-      <div id="albumGrid" class="album-grid"><p class="sub">جاري التحميل...</p></div>
-      <div class="upload-box">
-        <input type="text" id="upName" placeholder="اسمك (اختياري)" maxlength="40" value="${esc(lsGet('qatif_author'))}">
+      <div id="albumGrid" class="album-grid"><p class="sub">جاري التحميل...</p></div><div id="albumUpload"></div></div>`;
+  }
+  const uploadBox = rid => `<div class="upload-box">
         <label class="btn btn-outline btn-block" for="upFiles">➕ إضافة صور أو فيديو</label>
         <input type="file" id="upFiles" accept="image/*,video/*" multiple style="display:none" data-r="${esc(rid)}" onchange="uploadFiles(this)">
         <p class="sub">تظهر الملفات بعد موافقة الإدارة. الفيديو حتى 12 ميجا.</p><div id="upStatus" class="sub"></div>
-      </div></div>`;
-  }
+      </div>`;
   function loadAlbum(rid) {
     if (!rid) return;
-    callApi('getMedia', [rid, devId()]).then(res => {
+    callApi('getMedia', [rid, devId(), session()]).then(res => {
       window._album = res.items || []; window._albumRid = rid; window._evLike = res.event || { liked: false, likes: 0 };
       const btn = document.getElementById('evLikeBtn'); if (btn) btn.textContent = heart(_evLike.liked, _evLike.likes);
       const g = document.getElementById('albumGrid'); if (!g) return;
+      if (res.access !== 'active') {
+        g.innerHTML = `<div class="cm" style="grid-column:1/-1"><p>🔒 ${res.access === 'pending' ? 'حسابك بانتظار توثيق الإدارة.' : 'الصور متاحة للمسجلين الموثقين من الإدارة.'}</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAccount()">${res.access === 'pending' ? 'حسابي' : 'دخول / تسجيل'}</button></div>`;
+        return;
+      }
       g.innerHTML = _album.length ? _album.map((it, i) => `<button type="button" class="al-item" onclick="openAlbum(${i})">
-        <img src="${esc(mediaUrl(it, 400))}" alt="" loading="lazy" onerror="this.style.opacity=.15">
-        ${it.kind === 'video' ? '<span class="play">▶</span>' : ''}<span class="al-likes">${heart(it.liked, it.likes)}</span></button>`).join('')
+        ${thumbImg(it.id)}${it.kind === 'video' ? '<span class="play">▶</span>' : ''}<span class="al-likes">${heart(it.liked, it.likes)}</span></button>`).join('')
         : '<p class="sub" style="grid-column:1/-1">لا توجد صور بعد، كن أول من يشارك.</p>';
+      document.getElementById('albumUpload').innerHTML = uploadBox(rid);
+      loadThumbs(_album.map(x => x.id)).catch(() => {});
     }).catch(() => { const g = document.getElementById('albumGrid'); if (g) g.innerHTML = '<p class="sub">تعذر تحميل الألبوم.</p>'; });
   }
   function toggleEventLike(rid) {
@@ -1395,13 +1540,16 @@
   }
   async function uploadFiles(input) {
     const rid = input.dataset.r, files = Array.from(input.files); input.value = '';
-    const st = document.getElementById('upStatus'), name = document.getElementById('upName').value.trim();
-    try { localStorage.setItem('qatif_author', name); } catch (e) {}
+    if (!files.length || !(await askDisclaimer())) return;
+    const st = document.getElementById('upStatus');
     let ok = 0, errs = [];
     for (let i = 0; i < files.length; i++) {
       st.textContent = `جاري رفع ${i + 1} من ${files.length}...`;
-      try { const p = await prepareMedia(files[i]); await callApi('uploadMedia', [rid, p.kind, p.mime, p.b64, name]); ok++; }
-      catch (e) { errs.push(e.message); }
+      try {
+        const p = await prepareMedia(files[i]);
+        const thumb = p.kind === 'image' ? await resizeImage(files[i], 360, 0.7) : '';
+        await callApi('uploadMedia', [rid, p.kind, p.mime, p.b64, thumb, session(), true]); ok++;
+      } catch (e) { errs.push(e.message); }
     }
     st.textContent = (ok ? `✅ تم رفع ${ok} ملف، وستظهر بعد موافقة الإدارة. ` : '') + (errs.length ? '⚠ ' + errs.join('، ') : '');
   }
@@ -1409,15 +1557,24 @@
   // العارض (مثل ألبوم فيسبوك)
   let lbIdx = 0, lbX = 0;
   function openAlbum(i) { lbIdx = i; renderLb(); openModal('albumModal'); }
-  function renderLb() {
+  async function renderLb() {
     const it = _album[lbIdx]; if (!it) return;
     const st = document.getElementById('lbStage');
-    st.innerHTML = it.kind === 'video'
-      ? (it.url ? `<video controls playsinline src="${esc(it.url)}"></video>` : `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(it.file_id)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`)
-      : `<img src="${esc(mediaUrl(it, 1600))}" alt="">`;
     lbCount.textContent = `${lbIdx + 1} من ${_album.length}`;
     lbLikeBtn.textContent = heart(it.liked, it.likes);
     lbBy.textContent = it.uploader ? 'رفعها: ' + it.uploader : '';
+    if (st.dataset.id === it.id && st.dataset.ready === '1') return;
+    st.dataset.id = it.id; st.dataset.ready = '';
+    st.innerHTML = '<p>جاري التحميل...</p>';
+    try {
+      if (!it.src) {
+        const f = await callApi('getMediaFile', [it.id, session(), '']);
+        it.src = it.kind === 'video' ? URL.createObjectURL(await (await fetch(dataUri(f))).blob()) : dataUri(f);
+      }
+      if (st.dataset.id !== it.id) return;
+      st.innerHTML = it.kind === 'video' ? `<video controls playsinline src="${esc(it.src)}"></video>` : `<img src="${esc(it.src)}" alt="">`;
+      st.dataset.ready = '1';
+    } catch (e) { if (st.dataset.id === it.id) st.innerHTML = `<p>⚠ ${esc(e.message)}</p>`; }
   }
   function lbMove(d) { if (!_album.length) return; lbIdx = (lbIdx + d + _album.length) % _album.length; renderLb(); }
   function lbLikeToggle() {
@@ -1438,14 +1595,24 @@
       if (res.status !== 'success') return;
       adminMediaList.innerHTML = res.data.length ? res.data.map(m => {
         const ok = String(m.status).trim() === 'approved';
-        return `<div class="am-item"><img src="${esc(mediaUrl(m, 200))}" alt="" onerror="this.style.opacity=.15">
+        return `<div class="am-item">${thumbImg(m.id)}
           <div><div class="sub-row"><strong>${m.kind === 'video' ? '🎬 فيديو' : '🖼 صورة'}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
           <p class="sub">${esc(m.event)} ${m.uploader ? '• ' + esc(m.uploader) : ''}</p>
           <div class="share-row">${ok ? '' : `<button class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="approve" onclick="mediaAct(this)">اعتماد</button>`}
           <button class="btn btn-danger btn-sm" data-id="${esc(m.id)}" data-a="delete" onclick="mediaAct(this)">حذف</button>
-          ${m.kind === 'video' ? `<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${encodeURIComponent(m.file_id)}/view">مشاهدة</a>` : ''}</div></div></div>`;
+          <button type="button" class="btn btn-outline btn-sm" data-id="${esc(m.id)}" onclick="adminView(this)">مشاهدة</button></div></div></div>`;
       }).join('') : '<p class="sub">لا توجد ملفات.</p>';
+      loadThumbs(res.data.map(m => m.id), adminSession.pass).catch(() => {});
     }).adminMedia(adminSession.pass);
+  }
+  function adminView(btn) {
+    btn.disabled = true;
+    callApi('getMediaFile', [btn.dataset.id, '', adminSession.pass]).then(async f => {
+      const url = URL.createObjectURL(await (await fetch(dataUri(f))).blob());
+      const box = btn.closest('.am-item').children[1];
+      box.insertAdjacentHTML('beforeend', f.mime.indexOf('video/') === 0 ? `<video controls playsinline style="max-width:100%" src="${url}"></video>` : `<img style="width:100%;height:auto" src="${url}" alt="">`);
+      btn.remove();
+    }).catch(e => { btn.disabled = false; alert(e.message); });
   }
   function mediaAct(btn) {
     if (btn.dataset.a === 'delete' && !confirm('حذف الملف نهائياً؟')) return;
@@ -1636,8 +1803,9 @@
     const d = viewDeaths[i]; if (!d) return;
     window._curD = d;
     document.getElementById('detBody').innerHTML = deathHtml(d)
+      + '<div class="share-row" style="margin-top:.8rem;">' + [['موقع التشييع', d.funeral_map, d.funeral_place], ['فاتحة الرجال', d.men_map, parseCond(d.men_condolence).place], ['فاتحة النساء', d.women_map, parseCond(d.women_condolence).place]].filter(x => x[1] || x[2]).map(x => mapBtn(x[0], x[1], x[2], d.town)).join('') + '</div>'
       + '<div class="filters" style="margin-top:.8rem;"><button type="button" class="btn btn-outline" onclick="copyDeathText()">📋 نسخ الإعلان</button><button type="button" class="btn btn-outline" onclick="exportOneDeath()">🖼 تصدير كصورة</button></div>'
-      + shareBlock('d', d.rid, deathText(d), 'إعلان وفاة') + commentsBlock(d.rid);
+      + shareBlock('d', d.rid, deathText(d), 'إعلان وفاة') + commentsBlock(d.rid, 'd');
     openModal('detailsModal');
     if (d.rid) loadComments('d', d.rid);
   }
@@ -1798,11 +1966,18 @@
       if (res.role === 'super') { superSubAdminsSection.style.display = 'block'; loadSubAdmins(); }
       if (res.permissions.includes('import')) superImportSection.style.display = 'block';
       if (res.permissions.includes('moderate')) { adminCommentsCard.style.display = 'block'; adminMediaCard.style.display = 'block'; loadAdminComments(); loadAdminMedia(); }
+      const can = x => res.permissions.includes(x);
+      if (can('users')) { adminUsersCard.style.display = 'block'; loadAdminUsers(); }
+      if (can('messages')) { adminMsgCard.style.display = 'block'; loadAdminMessages(); }
+      if (can('export')) adminExportCard.style.display = 'block';
       loadAdminTables();
     }).adminLogin(pass);
   }
   function logoutAdmin() {
-    adminSession = null; adminDashboard.style.display = 'none'; adminLoginBox.style.display = 'block'; adminPassInput.value = '';
+    adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {};
+    ['superImportSection', 'superSubAdminsSection', 'adminUsersCard', 'adminMsgCard', 'adminExportCard', 'adminMediaCard', 'adminCommentsCard'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+    ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'adminDeathsBody'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+    adminCache.Weddings = []; adminCache.Deaths = []; adminLoginBox.style.display = 'block'; adminPassInput.value = '';
   }
   function actionBtns(type, o) {
     const p = adminSession.permissions, id = esc(o.id);
@@ -1883,6 +2058,340 @@
     }
     row.push(cur); if (row.some(x => x.trim())) rows.push(row);
     return rows;
+  }
+  // ================= إضافات الإصدار 14 =================
+  const $ = id => document.getElementById(id);
+  const lsSet = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+  const onlyErr = e => alert(e.message);
+
+  // ===== إقرار المسؤولية عن الصور =====
+  let dscResolve = null;
+  function askDisclaimer() {
+    return new Promise(res => { dscResolve = res; $('dscCheck').checked = false; $('dscOk').disabled = true; openModal('dscModal'); });
+  }
+  function answerDisclaimer(ok) { closeModal('dscModal'); if (dscResolve) dscResolve(ok); dscResolve = null; }
+  async function guardImage(input) {
+    input.dataset.ok = '';
+    if (!input.files.length) return;
+    if (await askDisclaimer()) input.dataset.ok = '1'; else input.value = '';
+  }
+  const imageAccepted = id => { const el = $(id); return !el.files.length || el.dataset.ok === '1'; };
+
+  // ===== حساب المستخدم =====
+  let account = { state: 'guest', name: '' };
+  const session = () => lsGet('qatif_session');
+  function paintAccount() {
+    const label = { guest: 'دخول / تسجيل', pending: 'حسابي (قيد التوثيق)', active: 'حسابي ✓', blocked: 'حسابي (موقوف)' };
+    $('accountBtnText').textContent = label[account.state] || 'حسابي';
+  }
+  function refreshAccount() {
+    if (!session()) { paintAccount(); return; }
+    callApi('userStatus', [session()]).then(r => {
+      account = { state: r.state, name: r.name || '' };
+      if (r.state === 'guest') lsSet('qatif_session', '');
+      paintAccount();
+    }).catch(() => {});
+  }
+  function openAccount() { renderAccount(); openModal('accountModal'); }
+  function renderAccount() {
+    const box = $('accountBody');
+    if (account.state !== 'guest') {
+      box.innerHTML = `<p><strong>${esc(account.name)}</strong></p>
+        <p class="sub">${account.state === 'active' ? '✓ حسابك موثق: يمكنك مشاهدة الصور ورفعها.' : 'حسابك بانتظار توثيق الإدارة. بعد التوثيق تظهر لك الصور.'}</p>
+        <form onsubmit="doChangePass(event)" style="margin-top:1rem;">
+          <div class="form-group"><label>كلمة المرور الحالية</label><input type="password" id="accOld" required autocomplete="current-password"></div>
+          <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" id="accNew" required minlength="8" autocomplete="new-password"></div>
+          <button class="btn btn-outline btn-block">تغيير كلمة المرور</button></form>
+        <button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutUser()">تسجيل الخروج</button>`;
+      return;
+    }
+    box.innerHTML = `<form onsubmit="doLogin(event)">
+        <div class="form-group"><label>رقم الجوال</label><input type="tel" id="accPhone" required placeholder="05xxxxxxxx" autocomplete="username"></div>
+        <div class="form-group"><label>كلمة المرور (8 أحرف على الأقل)</label><input type="password" id="accPass" required minlength="8" autocomplete="current-password"></div>
+        <button class="btn btn-primary btn-block">تسجيل الدخول</button></form>
+      <div class="soc-sec"><h4>حساب جديد</h4>
+        <div class="form-group"><label>الاسم الكامل</label><input type="text" id="regName" autocomplete="name"></div>
+        <p class="sub" style="margin-bottom:.6rem;">اكتب رقم الجوال وكلمة المرور في الأعلى، ثم اضغط «إنشاء حساب». اسمك ورقمك يُخزنان مشفّرين ولا يظهر رقمك لغير الإدارة.</p>
+        <button type="button" class="btn btn-outline btn-block" onclick="doRegister()">إنشاء حساب</button></div>`;
+  }
+  function signedIn(r) {
+    lsSet('qatif_session', r.session);
+    account = { state: r.state, name: r.name };
+    paintAccount(); renderAccount();
+    if (window._curW && $('weddingDetailModal').style.display === 'block') openWeddingDetail(window._curW);
+  }
+  function doLogin(e) { e.preventDefault(); callApi('loginUser', [$('accPhone').value, $('accPass').value]).then(signedIn).catch(onlyErr); }
+  function doRegister() {
+    callApi('registerUser', [$('regName').value, $('accPhone').value, $('accPass').value]).then(r => { alert(r.message); signedIn(r); }).catch(onlyErr);
+  }
+  function doChangePass(e) {
+    e.preventDefault();
+    callApi('changePassword', [session(), $('accOld').value, $('accNew').value]).then(r => { lsSet('qatif_session', r.session); alert(r.message); renderAccount(); }).catch(onlyErr);
+  }
+  function logoutUser() { lsSet('qatif_session', ''); account = { state: 'guest', name: '' }; window._thumbs = {}; paintAccount(); renderAccount(); }
+
+  // ===== التواصل مع الإدارة =====
+  function openContact() { $('ctName').value = $('ctName').value || account.name; openModal('contactModal'); }
+  function sendContact(e) {
+    e.preventDefault();
+    const btn = $('ctSend'); btn.disabled = true;
+    callApi('sendMessage', [$('ctName').value, $('ctPhone').value, $('ctText').value])
+      .then(r => { alert(r.message); $('ctText').value = ''; closeModal('contactModal'); })
+      .catch(onlyErr).finally(() => { btn.disabled = false; });
+  }
+
+  // ===== التنبيهات =====
+  const notifyPref = () => lsGet('qatif_notify') || 'off';
+  function openNotify() {
+    document.querySelectorAll('input[name=ntf]').forEach(r => { r.checked = r.value === notifyPref(); });
+    openModal('notifyModal');
+  }
+  async function saveNotify() {
+    const v = (document.querySelector('input[name=ntf]:checked') || {}).value || 'off';
+    lsSet('qatif_notify', v);
+    if (v !== 'off' && 'Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) {} }
+    closeModal('notifyModal');
+    if (v !== 'off' && (!('Notification' in window) || Notification.permission !== 'granted')) alert('حُفظ اختيارك. إشعارات النظام غير مسموحة على هذا الجهاز، فستظهر التنبيهات داخل التطبيق فقط.\n(في iPhone: ثبّت التطبيق على الشاشة الرئيسية أولاً.)');
+  }
+  function systemNotify(title, body) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const opt = { body, icon: 'icons/icon-192.png', dir: 'rtl', lang: 'ar', tag: 'qatif-' + title };
+    const plain = () => { try { new Notification(title, opt); } catch (e) {} };
+    if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification(title, opt) : plain()).catch(plain); else plain();
+  }
+  // يقارن السجلات المعتمدة بما سبق رؤيته على هذا الجهاز
+  function checkNew(type, rows) {
+    const key = 'qatif_seen_' + type, ids = rows.map(r => r.rid).filter(Boolean);
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+    lsSet(key, JSON.stringify(Array.from(new Set([...(seen || []), ...ids])).slice(-6000)));
+    if (!seen) return;
+    const known = new Set(seen), fresh = rows.filter(r => r.rid && !known.has(r.rid));
+    const pref = notifyPref();
+    if (!fresh.length || !(pref === 'both' || pref === type)) return;
+    const isW = type === 'Weddings';
+    const title = isW ? '💍 مناسبة زواج جديدة' : '🏴 إعلان وفاة جديد';
+    const body = fresh.length === 1 ? (isW ? `${fresh[0].groom} / ${fresh[0].bride_father}` : fresh[0].name) : `${fresh.length} ${isW ? 'مناسبات' : 'إعلانات'} جديدة`;
+    const bar = document.createElement('button');
+    bar.type = 'button'; bar.className = 'notice'; bar.textContent = `${title}: ${body}`;
+    bar.onclick = () => { bar.remove(); switchTab(isW ? 'weddings' : 'deaths', document.querySelectorAll('.tab-btn')[isW ? 0 : 1]); };
+    $('notices').appendChild(bar);
+    systemNotify(title, body);
+  }
+
+  // ===== الموقع على خرائط جوجل =====
+  const MAP_RE = /^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(www\.)?google\.com(\.sa)?\/maps|maps\.google\.com(\.sa)?\/)[^\s"'<>]*$/;
+  // يقبل الرابط حتى لو لُصق معه اسم المكان كما يشاركه تطبيق خرائط جوجل
+  const cleanMapUrl = v => { const m = String(v || '').match(/https:\/\/\S+/); return m && MAP_RE.test(m[0]) ? m[0] : ''; };
+  const mapHref = (url, place, town) => cleanMapUrl(url) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([place, town].filter(Boolean).join(' '));
+  const mapBtn = (label, url, place, town) => `<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" style="text-decoration:none;" href="${esc(mapHref(url, place, town))}">📍 ${label}${cleanMapUrl(url) ? '' : ' (بحث بالاسم)'}</a>`;
+  function mapField(id, label) {
+    return `<div class="form-group"><label>${label}</label>
+      <input type="text" id="${id}" inputmode="url" placeholder="الصق رابط خرائط جوجل" style="direction:ltr;">
+      <div class="share-row"><button type="button" class="btn btn-outline btn-sm" onclick="useMyLocation('${id}')">📍 موقعي الحالي</button>
+      <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" style="text-decoration:none;" href="https://www.google.com/maps">فتح خرائط جوجل</a></div></div>`;
+  }
+  function useMyLocation(id) {
+    if (!navigator.geolocation) return alert('جهازك لا يدعم تحديد الموقع.');
+    navigator.geolocation.getCurrentPosition(
+      p => { $(id).value = `https://www.google.com/maps?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`; },
+      () => alert('تعذر تحديد الموقع. اسمح للتطبيق بالوصول للموقع، أو الصق الرابط يدوياً.'), { enableHighAccuracy: true, timeout: 15000 });
+  }
+  function mapValue(id) {
+    const v = $(id).value.trim(), u = cleanMapUrl(v);
+    if (v && !u) { alert('رابط الموقع ليس من خرائط جوجل. انسخه من زر «مشاركة» في الخرائط.'); $(id).focus(); throw new Error('bad map url'); }
+    return u;
+  }
+
+  // ===== التقويم والتذكير =====
+  function eventTimes(w) {
+    const d = normDate(w.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+    const start = new Date(`${d}T${w.time === 'نهاراً' ? '12:00' : '20:00'}:00+03:00`);
+    return isNaN(start) ? null : { start, end: new Date(start.getTime() + 3 * 3600000) };
+  }
+  const icsStamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const icsText = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
+  function icsFor(w, minutes) {
+    const t = eventTimes(w), title = `زواج ${w.groom}`;
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HB//Qatif Events//AR', 'BEGIN:VEVENT',
+      `UID:${w.rid || w.id}@qatif-events`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(t.start)}`, `DTEND:${icsStamp(t.end)}`,
+      `SUMMARY:${icsText(title)}`, `LOCATION:${icsText(w.place_name + ' - ' + w.town)}`,
+      `DESCRIPTION:${icsText(`${w.groom} / ${w.bride_father}\n${mapHref(w.map_url, w.place_name, w.town)}`)}`];
+    if (minutes) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(title)}`, `TRIGGER:-PT${minutes}M`, 'END:VALARM');
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    return lines.join('\r\n');
+  }
+  function calendarBlock(w) {
+    const t = eventTimes(w);
+    if (!t) return '';
+    const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('زواج ' + w.groom)
+      + `&dates=${icsStamp(t.start)}/${icsStamp(t.end)}&location=` + encodeURIComponent(w.place_name + ' - ' + w.town)
+      + '&details=' + encodeURIComponent(`${w.groom} / ${w.bride_father}`);
+    return `<div class="soc-sec"><h4>🗓 التقويم والتذكير</h4>
+      <div class="form-group"><label>ذكّرني قبل المناسبة</label><select id="calRemind"><option value="1440">بيوم</option><option value="180">بثلاث ساعات</option><option value="60">بساعة</option><option value="0">بدون تذكير</option></select></div>
+      <div class="share-row"><button type="button" class="btn btn-primary btn-sm" onclick="addToCalendar()">أضف لتقويم الجوال</button>
+      <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" style="text-decoration:none;" href="${esc(g)}">تقويم جوجل</a></div>
+      <p class="sub">الوقت المسجل تقريبي (${w.time === 'نهاراً' ? '12 ظهراً' : '8 مساءً'}). التذكير المختار يعمل مع «تقويم الجوال»؛ وفي تقويم جوجل اضبطه من التطبيق نفسه.</p></div>`;
+  }
+  function addToCalendar() {
+    const w = window._curW; if (!w) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([icsFor(w, +$('calRemind').value)], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'wedding.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+
+  // ===== تثبيت التطبيق =====
+  let installEvent = null;
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+  window.addEventListener('appinstalled', () => { installEvent = null; $('installBtn').style.display = 'none'; });
+  async function installApp() {
+    if (installEvent) {
+      installEvent.prompt();
+      try { await installEvent.userChoice; } catch (e) {}
+      installEvent = null; return;
+    }
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|Twitter|WhatsApp|; wv\)/.test(ua);
+    const steps = ios
+      ? ['افتح هذه الصفحة في متصفح Safari', 'اضغط زر المشاركة (المربع الذي يخرج منه سهم)', 'اختر «إضافة إلى الشاشة الرئيسية»', 'اضغط «إضافة»']
+      : ['افتح هذه الصفحة في متصفح Chrome', 'اضغط قائمة المتصفح ⋮', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»', 'أكّد بالضغط على «تثبيت»'];
+    $('installBody').innerHTML = (inApp ? '<p class="cm">⚠ أنت داخل متصفح تطبيق آخر. انسخ الرابط وافتحه في ' + (ios ? 'Safari' : 'Chrome') + '.</p>' : '')
+      + `<ol style="padding-inline-start:1.4rem;line-height:2.2;">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <button type="button" class="btn btn-outline btn-block" style="margin-top:.8rem;" onclick="_share.url=location.origin+location.pathname;copyLink()">🔗 نسخ رابط التطبيق</button>`;
+    openModal('installModal');
+  }
+
+  // ===== المساعد (يعمل داخل الجهاز، ولا يرسل أي بيانات) =====
+  const HELP = [
+    { q: 'إضافة زواج', k: ['اضيف زواج', 'اضافه زواج', 'اضافه مناسبه', 'اضيف مناسبه', 'دعوه'], a: 'في تبويب «مناسبات الزواج» اضغط «إضافة مناسبة زواج جديدة»، عبّئ الحقول ثم أرسلها. تظهر بعد اعتماد الإدارة.', act: ['فتح النموذج', () => openWeddingForm()] },
+    { q: 'إضافة وفاة', k: ['وفاه', 'متوفي', 'توفي', 'نعي'], a: 'يكفي الاسم والبلدة والجنس، ثم أضف التشييع والفاتحة لاحقاً من «طلباتي».', act: ['فتح الاستمارة', () => openDeathForm()] },
+    { q: 'تعديل طلبي', k: ['تعديل', 'اعدل', 'تحديث', 'طلباتي', 'رمز'], a: 'افتح «طلباتي». إذا كنت على جهاز آخر أدخل رمز التعديل الذي ظهر لك بعد الإرسال.', act: ['فتح طلباتي', () => openMine()] },
+    { q: 'الحساب والتوثيق', k: ['حساب', 'تسجيل', 'دخول', 'توثيق', 'كلمه المرور', 'الرقم السري'], a: 'التسجيل برقم الجوال وكلمة مرور. بعدها توثقك الإدارة. إذا نسيت كلمة المرور راسل الإدارة.', act: ['فتح حسابي', () => openAccount()] },
+    { q: 'الصور', k: ['صور', 'صوره', 'البوم', 'فيديو'], a: 'ألبوم المناسبة داخل صفحة تفاصيلها. المشاهدة والرفع للمسجلين الموثقين، وكل ملف يُراجع قبل ظهوره.' },
+    { q: 'تثبيت التطبيق', k: ['تثبيت', 'تنزيل', 'تحميل التطبيق', 'ايفون', 'اندرويد'], a: 'اضغط زر «تثبيت» أعلى الصفحة واتبع الخطوات. لا يحتاج إلى المتجر.', act: ['تثبيت', () => installApp()] },
+    { q: 'التنبيهات', k: ['تنبيه', 'اشعار', 'كتم'], a: 'من زر «التنبيهات» اختر: زواج، وفيات، كلاهما، أو كتم. يفحص التطبيق الجديد عند فتحه وأثناء بقائه مفتوحاً.', act: ['فتح التنبيهات', () => openNotify()] },
+    { q: 'التقويم', k: ['تقويم', 'تذكير', 'ذكرني'], a: 'افتح تفاصيل المناسبة، واختر وقت التذكير ثم «أضف لتقويم الجوال».' },
+    { q: 'الموقع', k: ['موقع', 'خريطه', 'لوكيشن', 'وين', 'اين'], a: 'في تفاصيل المناسبة زر «الموقع». وعند الإضافة الصق رابط خرائط جوجل أو اضغط «موقعي الحالي» إذا كنت في المكان.' },
+    { q: 'تواصل مع الإدارة', k: ['تواصل', 'اداره', 'شكوي', 'مشكله', 'اقتراح', 'حذف'], a: 'اكتب رسالتك من زر «تواصل معنا».', act: ['كتابة رسالة', () => openContact()] },
+    { q: 'الخصوصية', k: ['خصوصيه', 'تشفير', 'رقمي', 'بياناتي'], a: 'اسم رافع الطلب ورقمه وبيانات الحساب تُخزن مشفرة، ولا يراها الزوار.' }
+  ];
+  function say(who, text, extra) {
+    const d = document.createElement('div');
+    d.className = 'cm ' + who; d.textContent = text;
+    if (extra) d.appendChild(extra);
+    $('botLog').appendChild(d);
+    d.scrollIntoView({ block: 'nearest' });
+  }
+  function chipBtn(label, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.onclick = fn; return b; }
+  function askBot(text) {
+    text = String(text || '').trim(); if (!text) return;
+    say('me', text); $('botText').value = '';
+    const n = xlNorm(text);
+    // البحث عن اسم في المناسبات والوفيات
+    const words = n.split(' ').map(x => x.replace(/[؟?!.،]/g, '')).filter(x => x.length > 2 && !['متي', 'زواج', 'وين', 'اين', 'فاتحه', 'عزاء', 'وفاه', 'مناسبه', 'ابحث', 'عن'].includes(x));
+    const hit = rec => words.length && words.every(x => xlNorm(rec).indexOf(x) > -1);
+    const ws = weddingsData.filter(w => hit(w.groom + ' ' + w.bride_father)).slice(0, 4);
+    const ds = deathsData.filter(d => hit(d.name)).slice(0, 4);
+    if (ws.length || ds.length) {
+      const box = document.createElement('div'); box.className = 'chips';
+      ws.forEach(w => box.appendChild(chipBtn(`💍 ${w.groom} — ${w.date}`, () => { closeModal('botModal'); openWeddingDetail(w); })));
+      ds.forEach(d => box.appendChild(chipBtn(`🏴 ${d.name}`, () => { closeModal('botModal'); viewDeaths = [d]; showDeathDetails(0); })));
+      return say('bot', 'وجدت التالي:', box);
+    }
+    const found = HELP.filter(h => h.k.some(k => n.indexOf(xlNorm(k)) > -1))[0];
+    if (!found) return say('bot', 'لم أفهم السؤال. اختر من المواضيع، أو اكتب اسماً للبحث عنه، أو راسل الإدارة.', chipBtn('✉️ تواصل معنا', () => { closeModal('botModal'); openContact(); }));
+    say('bot', found.a, found.act ? chipBtn(found.act[0], () => { closeModal('botModal'); found.act[1](); }) : null);
+  }
+  function openBot() {
+    if (!$('botLog').children.length) {
+      const box = document.createElement('div'); box.className = 'chips';
+      HELP.forEach(h => box.appendChild(chipBtn(h.q, () => askBot(h.k[0]))));
+      say('bot', 'أهلاً بك 👋 اسألني عن استخدام التطبيق، أو اكتب اسماً للبحث عنه.', box);
+    }
+    openModal('botModal');
+  }
+
+  // ===== المدير: المستخدمون والرسائل =====
+  function loadAdminUsers() {
+    callApi('adminUsers', [adminSession.pass]).then(res => {
+      const label = { pending: 'بانتظار التوثيق', active: 'موثق', blocked: 'موقوف' };
+      $('adminUsersList').innerHTML = res.data.length ? res.data.map(u => {
+        const b = (a, t, c) => `<button type="button" class="btn ${c} btn-sm" data-id="${esc(u.id)}" data-a="${a}" onclick="userAct(this)">${t}</button>`;
+        return `<div class="cm"><div class="sub-row"><strong>${esc(u.name)}</strong><span class="badge ${u.status === 'active' ? 'badge-approved' : 'badge-pending'}">${label[u.status] || esc(u.status)}</span></div>
+          <p><a href="tel:+${esc(u.phone)}" dir="ltr">+${esc(u.phone)}</a> <span class="sub">• ${esc(u.created_at)}</span></p>
+          <div class="share-row">${u.status !== 'active' ? b('approve', 'توثيق', 'btn-success') : b('block', 'إيقاف', 'btn-outline')}${b('reset', 'كلمة مرور مؤقتة', 'btn-outline')}${b('delete', 'حذف', 'btn-danger')}</div></div>`;
+      }).join('') : '<p class="sub">لا يوجد مسجلون بعد.</p>';
+    }).catch(onlyErr);
+  }
+  function userAct(btn) {
+    const a = btn.dataset.a;
+    if (a === 'delete' && !confirm('حذف الحساب نهائياً؟')) return;
+    if (a === 'reset' && !confirm('هل تأكدت من هوية صاحب الحساب؟')) return;
+    callApi('userAction', [btn.dataset.id, a, adminSession.pass]).then(r => { if (r.temp) prompt(r.message, r.temp); else alert(r.message); loadAdminUsers(); }).catch(onlyErr);
+  }
+  function loadAdminMessages() {
+    callApi('adminMessages', [adminSession.pass]).then(res => {
+      $('adminMsgList').innerHTML = res.data.length ? res.data.map(m => `<div class="cm"><div class="sub-row"><strong>${esc(m.name)}</strong><span class="badge ${m.status === 'done' ? 'badge-approved' : 'badge-pending'}">${m.status === 'done' ? 'منجزة' : 'جديدة'}</span></div>
+        <p style="white-space:pre-wrap;">${esc(m.text)}</p><p class="sub">${esc(m.phone)} • ${esc(m.created_at)}</p>
+        <div class="share-row">${m.status === 'done' ? '' : `<button type="button" class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="done" onclick="msgAct(this)">تمت</button>`}
+        <button type="button" class="btn btn-danger btn-sm" data-id="${esc(m.id)}" data-a="delete" onclick="msgAct(this)">حذف</button></div></div>`).join('') : '<p class="sub">لا توجد رسائل.</p>';
+    }).catch(onlyErr);
+  }
+  function msgAct(btn) {
+    if (btn.dataset.a === 'delete' && !confirm('حذف الرسالة؟')) return;
+    callApi('messageAction', [btn.dataset.id, btn.dataset.a, adminSession.pass]).then(loadAdminMessages).catch(onlyErr);
+  }
+
+  // ===== المدير: تصدير إلى Excel محمي بكلمة مرور (تشفير AES) =====
+  function loadEncryptLib() {
+    return new Promise((res, rej) => {
+      if (window.XlsxPopulate) return res();
+      const sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/xlsx-populate@1.21.0/browser/xlsx-populate.min.js';
+      sc.integrity = 'sha384-YnsK3VaaV54M5EcU58Pt9SdJqzL0iZpQzQAcav+18Kgn5tbwk16y/3g6FpT2d83h';
+      sc.crossOrigin = 'anonymous';
+      sc.onload = res; sc.onerror = () => { sc.remove(); rej(new Error('تعذر تحميل مكتبة التشفير، تحقق من الإنترنت.')); };
+      document.head.appendChild(sc);
+    });
+  }
+  async function exportBackup() {
+    const p1 = $('expPass').value, p2 = $('expPass2').value, st = $('expStatus'), btn = $('expBtn');
+    if (p1.length < 10) return alert('كلمة مرور الملف 10 أحرف على الأقل.');
+    if (p1 !== p2) return alert('كلمتا المرور غير متطابقتين.');
+    btn.disabled = true; st.textContent = 'جاري تجهيز الملف...';
+    try {
+      await loadEncryptLib();
+      const res = await callApi('exportData', [adminSession.pass]);
+      const wb = await XlsxPopulate.fromBlankAsync();
+      const names = { Weddings: 'الزواجات', Deaths: 'الوفيات', Users: 'المستخدمون', Messages: 'الرسائل' };
+      Object.keys(names).forEach((k, i) => {
+        const ws = i ? wb.addSheet(names[k]) : wb.sheet(0).name(names[k]);
+        ws.rightToLeft(true);
+        const rows = (res.sheets[k] || []).filter(r => r.length).map(r => r.map(v => String(v).slice(0, 32000)));
+        if (rows.length) ws.cell('A1').value(rows);
+      });
+      const blob = await wb.outputAsync({ password: p1 });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `qatif-backup-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      $('expPass').value = $('expPass2').value = '';
+      st.textContent = '✅ نزل الملف. لا يمكن فتحه بدون كلمة المرور، فاحفظها.';
+    } catch (e) { st.textContent = '⚠ ' + e.message; }
+    btn.disabled = false;
+  }
+
+  // ===== تشغيل الإضافات =====
+  function initExtras() {
+    $('wMapBox').innerHTML = mapField('wMap', 'موقع المناسبة على الخريطة (اختياري)');
+    $('dMapBox').innerHTML = mapField('dFuneralMap', 'موقع التشييع (اختياري)') + mapField('dMenMap', 'موقع فاتحة الرجال (اختياري)') + mapField('dWomenMap', 'موقع فاتحة النساء (اختياري)');
+    ['wCardImg', 'dPhoto'].forEach(id => $(id).addEventListener('change', e => guardImage(e.target)));
+    ['weddingForm', 'deathForm'].forEach(id => $(id).addEventListener('reset', () => $(id).querySelectorAll('input[type=file]').forEach(f => f.dataset.ok = '')));
+    if (isStandalone() || (window.google.script.host)) $('installBtn').style.display = 'none';
+    paintAccount(); refreshAccount();
   }
 </script>
 </body>
