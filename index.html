@@ -308,6 +308,13 @@ body.wedding-theme.ui-purple tr.ev{--tint:#fff;--acc:#5b3a9e}
 body.wedding-theme.ui-purple tr.ev td{background:#fff !important}
 body.wedding-theme.ui-purple tr.ev:nth-of-type(even) td{background:#f1edfb !important}
 
+/* قلب المفضلة وتقريب الأعمدة على الشاشات العريضة */
+#tab-weddings .table-wrap thead th:first-child, #tab-weddings .table-wrap tr.ev td.numcell{width:4rem !important;white-space:nowrap;opacity:1;padding-inline:.2rem !important}
+body.ui-no-num #tab-weddings .table-wrap thead th:first-child, body.ui-no-num #tab-weddings .table-wrap tr.ev td.numcell{width:2.6rem !important}
+.favbtn{vertical-align:middle;margin-inline-end:.15rem !important;background:none;border:0;cursor:pointer;font:inherit;font-size:1.35rem;line-height:1;color:var(--gray);min-width:32px;min-height:40px;padding:0}
+.favbtn.on{color:#dc2626}
+@media (max-width:340px){ .sbar select{flex-basis:6.5rem} }
+#tab-weddings{max-width:680px;margin-inline:auto}
   </style>
 </head>
 <body class="wedding-theme">
@@ -3134,6 +3141,8 @@ var qrcode = function() {
     if (i === -1) favorites.push(id); else favorites.splice(i, 1);
     try { localStorage.setItem('qatif_favs', JSON.stringify(favorites)); } catch (e) {}
     renderWeddings();
+    // تحديث زر المفضلة في صفحة المناسبة المفتوحة
+    document.querySelectorAll('button.btn[onclick^="toggleFavorite"]').forEach(b => { b.textContent = favorites.includes(b.dataset.id) ? '❤ في المفضلة' : '♡ إضافة للمفضلة'; });
   }
 
   // ===== تنسيق اليوم والتاريخ كما في جدول الأفراح =====
@@ -3193,7 +3202,7 @@ var qrcode = function() {
       if (key !== lastKey) { html += `<tr class="day-row"><td colspan="3">${shortDay(w.date, w.time, past)}</td></tr>`; lastKey = key; n = 0; }
       n++;
       html += `<tr class="ev t${(k++) % 6}" onclick="rowOpen(event, ${idx})" style="cursor:pointer">
-        <td>${n}</td>
+        <td class="numcell"><button type="button" class="favbtn${favorites.includes(w.id) ? ' on' : ''}" data-id="${esc(w.id)}" aria-label="المفضلة" aria-pressed="${favorites.includes(w.id)}" onclick="toggleFavorite(this.dataset.id)">${favorites.includes(w.id) ? '❤' : '♡'}</button>${n}</td>
         <td><strong>${esc(w.groom)}</strong><span>${esc(w.bride_father)}</span>${cardSrc(w) ? ' 🖼' : ''}</td>
         <td>${esc(w.place_name)}<small>${esc(w.town)}</small></td>
       </tr>`;
