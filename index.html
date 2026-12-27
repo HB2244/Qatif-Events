@@ -274,6 +274,40 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
 #panel details[hidden]{display:none}
 #panel summary{list-style-position:inside}
 
+/* ===== تخصيص الواجهة ===== */
+.sbar select{flex:0 1 9.5rem;min-width:0;margin:0;padding:.4rem .3rem}
+@media (max-width:460px){ .sbar .addtxt{display:none} .sbar select{flex-basis:8rem} .sbar{gap:.3rem} }
+.sbar .plus{font-weight:bold;font-size:1.25rem;line-height:1}
+#uiBtn{width:100%;margin-top:.3rem}
+.ui-h{display:block;margin:.8rem 0 .3rem}
+.ui-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.ui-colors button{color:#fff;border:3px solid transparent;border-radius:10px;padding:.6rem 0;font:inherit;cursor:pointer}
+.ui-colors button.on{border-color:#111;font-weight:bold}
+#uiChecks label{display:flex;gap:.6rem;align-items:center;padding:.4rem 0;cursor:pointer}
+#uiChecks input{width:20px;height:20px;margin:0}
+#tab-weddings .table-wrap{zoom:var(--zoom,1)}
+body.ui-no-search #wSearch, body.ui-no-filter .sbar select, body.ui-no-add .sbar .btn-primary, body.ui-no-hint .after-table, body.ui-no-town tr.ev td:nth-child(3) small{display:none !important}
+body.ui-no-search .sbar{justify-content:flex-end}
+body.ui-no-num thead th:first-child, body.ui-no-num tr.ev td:first-child{font-size:0 !important;color:transparent !important;width:6px !important;min-width:0 !important;padding:0 !important}
+body.wedding-theme.ui-blue{--primary:#1f5fae;--border:#e6effb;--head:#e6effb;--headtxt:#123a6b}
+body.wedding-theme.ui-blue header{background:linear-gradient(135deg,#123a6b,#1f5fae)}
+body.wedding-theme.ui-blue th{background:#1f5fae}
+body.wedding-theme.ui-blue tr.ev{--tint:#fff;--acc:#1f5fae}
+body.wedding-theme.ui-blue tr.ev td{background:#fff !important}
+body.wedding-theme.ui-blue tr.ev:nth-of-type(even) td{background:#eaf2fc !important}
+body.wedding-theme.ui-rose{--primary:#9b2c5a;--border:#fae8ef;--head:#fae8ef;--headtxt:#6b1a3d}
+body.wedding-theme.ui-rose header{background:linear-gradient(135deg,#6b1a3d,#9b2c5a)}
+body.wedding-theme.ui-rose th{background:#9b2c5a}
+body.wedding-theme.ui-rose tr.ev{--tint:#fff;--acc:#9b2c5a}
+body.wedding-theme.ui-rose tr.ev td{background:#fff !important}
+body.wedding-theme.ui-rose tr.ev:nth-of-type(even) td{background:#fbedf2 !important}
+body.wedding-theme.ui-purple{--primary:#5b3a9e;--border:#eee9fa;--head:#eee9fa;--headtxt:#392268}
+body.wedding-theme.ui-purple header{background:linear-gradient(135deg,#392268,#5b3a9e)}
+body.wedding-theme.ui-purple th{background:#5b3a9e}
+body.wedding-theme.ui-purple tr.ev{--tint:#fff;--acc:#5b3a9e}
+body.wedding-theme.ui-purple tr.ev td{background:#fff !important}
+body.wedding-theme.ui-purple tr.ev:nth-of-type(even) td{background:#f1edfb !important}
+
   </style>
 </head>
 <body class="wedding-theme">
@@ -296,7 +330,8 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   <div id="tab-weddings" class="tab-content active">
     <div class="sbar">
       <input type="text" id="wSearch" placeholder="🔍 ابحث" oninput="renderWeddings()">
-      <button type="button" class="btn btn-primary" onclick="openWeddingForm()">➕ إضافة</button>
+      <select id="placeFilter" aria-label="فلتر المكان" onchange="renderWeddings()"><option value="">📍 كل الأماكن</option></select>
+      <button type="button" class="btn btn-primary" onclick="openWeddingForm()" aria-label="إضافة مناسبة"><span class="plus">＋</span><span class="addtxt"> إضافة</span></button>
       <button type="button" id="menuBtn" class="btn btn-outline" aria-label="المزيد" aria-expanded="false" onclick="toggleMenu()">☰</button>
     </div>
     <div id="more" hidden>
@@ -304,7 +339,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
         <div class="filters">
           <label class="check-inline full"><input type="checkbox" id="favOnlyCheck" onchange="toggleMenu(false); renderWeddings()"> ❤ المفضلة فقط</label>
           <div class="seg full"><button type="button" id="segUp" class="seg-btn active" onclick="toggleMenu(false); setWMode(false)">📅 القادمة</button><button type="button" id="segPast" class="seg-btn" onclick="toggleMenu(false); setWMode(true)">🗂 الأرشيف (السابقة)</button></div>
-          <select id="filterWeddingTown" class="full" onchange="toggleMenu(false); renderWeddings()"><option value="">جميع البلدان</option></select>
           <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
           <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
           <button type="button" class="btn btn-outline full" onclick="openMine()">📋 طلباتي (تعديل ما أرسلته)</button>
@@ -314,6 +348,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
         <button type="button" class="btn btn-outline" onclick="openAccount()">👤 <span id="accountBtnText">دخول / تسجيل</span></button>
         <button type="button" class="btn btn-outline" onclick="openNotify()">🔔 التنبيهات</button>
         <button type="button" class="btn btn-outline" onclick="openContact()">✉️ تواصل معنا</button>
+        <button type="button" class="btn btn-primary" id="uiBtn" onclick="openUi()">🎨 خصّص واجهتي</button>
       </div>
     </div>
     <div id="showing" hidden></div>
@@ -323,7 +358,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
         <tbody id="weddingsTableBody"><tr><td colspan="3" class="empty">جاري التحميل...</td></tr></tbody>
       </table>
     </div>
-    <p class="sub" style="text-align:center;margin-top:.5rem;">اضغط على أي مناسبة لعرض تفاصيلها وبطاقتها وألبومها</p>
+    <p class="sub after-table" style="text-align:center;margin-top:.5rem;">اضغط على أي مناسبة لعرض تفاصيلها وبطاقتها وألبومها</p>
     <p id="weddingsMeta" style="text-align:center;font-size:.8rem;color:var(--gray);margin-top:.6rem;"></p>
   </div>
 
@@ -508,6 +543,29 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     <button type="submit" id="weddingSubmitBtn" class="btn btn-primary btn-block">إرسال للاعتماد</button>
   </form>
 </div></div>
+
+
+<div id="uiModal" class="modal" role="dialog" aria-label="خصّص واجهتي">
+  <div class="modal-box">
+    <div class="modal-header"><h3>🎨 خصّص واجهتي</h3><span class="close-btn" onclick="closeModal('uiModal')">&times;</span></div>
+    <p class="hint">التغيير يظهر فوراً، ويُحفظ في جهازك أنت فقط.</p>
+    <b class="ui-h">اللون</b>
+    <div class="ui-colors" id="uiColors">
+      <button type="button" data-v="" style="background:#2a8463">أخضر</button>
+      <button type="button" data-v="blue" style="background:#1f5fae">أزرق</button>
+      <button type="button" data-v="rose" style="background:#9b2c5a">وردي</button>
+      <button type="button" data-v="purple" style="background:#5b3a9e">بنفسجي</button>
+    </div>
+    <b class="ui-h">حجم خط الجدول</b>
+    <div class="seg" id="uiSizes"><button type="button" class="seg-btn" data-v="1">عادي</button><button type="button" class="seg-btn" data-v="1.15">كبير</button><button type="button" class="seg-btn" data-v="1.3">أكبر</button></div>
+    <b class="ui-h">أعرض دائماً مناسبات</b>
+    <select id="uiPlace" aria-label="المكان الافتراضي"></select>
+    <b class="ui-h">ماذا تريد أن ترى؟</b>
+    <div id="uiChecks"></div>
+    <button type="button" class="btn btn-primary btn-block" onclick="closeModal('uiModal')">تم</button>
+    <button type="button" class="btn btn-outline btn-block" onclick="resetUi()">↩ رجوع للشكل الأصلي</button>
+  </div>
+</div>
 
 <div id="resultModal" class="modal"><div class="modal-box">
   <div class="modal-header"><h3>✅ تم الإرسال للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
@@ -702,7 +760,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   function refreshLists() {
     const towns = uniq([...TOWNS, ...weddingsData.map(w => w.town)]);
     const venues = uniq([...VENUES, ...weddingsData.map(w => w.place_name)]);
-    fillFilter('filterWeddingTown', towns, 'جميع البلدان');
+    fillPlaceFilter();
     fillCombo('wTown', towns, '-- اختر البلد --');
     fillCombo('wPlaceSelect', venues, '-- اختر المكان --'); drawVenues();
   }
@@ -811,7 +869,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     catch (err) { document.getElementById('weddingsTableBody').innerHTML = '<tr><td colspan="3" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
   }
   function renderWeddingsCore() {
-    const town = document.getElementById('filterWeddingTown').value;
+    const place = $('placeFilter').value;
         const favOnly = document.getElementById('favOnlyCheck').checked;
     const tbody = document.getElementById('weddingsTableBody');
 
@@ -820,12 +878,12 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     const cutoff = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
     const isPast = w => { const d = normDate(w.date); return !!d && d < cutoff; };
     const list = weddingsData.filter(w =>
-      (!town || w.town === town) && (!favOnly || favorites.includes(w.id)) && (past ? isPast(w) : !isPast(w)) && (!q || xlNorm([w.groom, w.bride_father, w.place_name, w.town].join(' ')).indexOf(xlNorm(q)) > -1)
+      matchPlace(w, place) && (!favOnly || favorites.includes(w.id)) && (past ? isPast(w) : !isPast(w)) && (!q || xlNorm([w.groom, w.bride_father, w.place_name, w.town].join(' ')).indexOf(xlNorm(q)) > -1)
     ).sort(past ? (a, b) => evSort(b, a) : (a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); });
 
     if (!list.length) { tbody.innerHTML = `<tr><td colspan="3" class="empty">${past ? 'لا توجد مناسبات منتهية في الأرشيف.' : 'لا توجد مناسبات قادمة مطابقة. تصفّح «الأرشيف» لرؤية المنتهية.'} (المحمّل من الخادم: ${weddingsData.length})</td></tr>`; return; }
 
-    const sig = [town, past, favOnly, q].join('|'); if (sig !== window._wSig) { window._wSig = sig; window._wLimit = 80; }
+    const sig = [place, past, favOnly, q].join('|'); if (sig !== window._wSig) { window._wSig = sig; window._wLimit = 80; }
     const shown = list.slice(0, window._wLimit || 80);
     window._viewWeddings = list;
     let html = '', lastKey = '', n = 0, k = 0;
@@ -848,11 +906,11 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     return past ? t : t.replace(/\s*٢٠[٠-٩]{2}(?=\s*م?\))/, '');
   }
   function paintShowing() {
-    const on = [window._wPast && 'الأرشيف', $('filterWeddingTown').value, $('favOnlyCheck').checked && 'المفضلة'].filter(Boolean);
+    const on = [window._wPast && 'الأرشيف', $('placeFilter').value.slice(2), $('favOnlyCheck').checked && 'المفضلة'].filter(Boolean);
     $('showing').hidden = !on.length;
     $('showing').innerHTML = on.length ? `تعرض: <strong>${on.map(esc).join(' • ')}</strong> <button type="button" class="linkbtn" onclick="showAll()">رجوع لكل المناسبات القادمة</button>` : '';
   }
-  function showAll() { $('filterWeddingTown').value = ''; $('favOnlyCheck').checked = false; $('wSearch').value = ''; setWMode(false); }
+  function showAll() { $('placeFilter').value = ''; $('favOnlyCheck').checked = false; $('wSearch').value = ''; setWMode(false); }
   function toggleMenu(open) {
     const m = $('more'), show = open === undefined ? m.hidden : open;
     m.hidden = !show; $('menuBtn').textContent = show ? '✕' : '☰'; $('menuBtn').setAttribute('aria-expanded', show);
@@ -2204,6 +2262,48 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     if (isStandalone() || (window.google.script.host)) $('installBtn').style.display = 'none';
     paintAccount(); refreshAccount();
   }
+
+  // ===== فلتر المكان =====
+  function matchPlace(w, v) { return !v || (v[0] === 't' ? w.town === v.slice(2) : w.place_name === v.slice(2)); }
+  function placeOptions(first) {
+    const towns = uniq(weddingsData.map(w => w.town)), venues = uniq(weddingsData.map(w => w.place_name));
+    const keep = UI.place; if (keep) { const list = keep[0] === 't' ? towns : venues; if (list.indexOf(keep.slice(2)) < 0) list.push(keep.slice(2)); }
+    const group = (label, k, items) => `<optgroup label="${label}">` + items.map(x => `<option value="${k}:${esc(x)}">${esc(x)}</option>`).join('') + '</optgroup>';
+    return `<option value="">${first}</option>` + group('البلدان', 't', towns) + group('الأماكن', 'p', venues);
+  }
+  let uiPlaceApplied = false;
+  function fillPlaceFilter() {
+    const f = $('placeFilter'); const old = uiPlaceApplied ? f.value : UI.place; uiPlaceApplied = true;
+    f.innerHTML = placeOptions('📍 كل الأماكن'); f.value = old || '';
+    $('uiPlace').innerHTML = placeOptions('كل الأماكن'); $('uiPlace').value = UI.place || '';
+  }
+  // ===== تخصيص الواجهة (يحفظ في جهاز المستخدم) =====
+  const UI_ITEMS = [['search','خانة البحث'],['filter','فلتر المكان'],['add','زر الإضافة'],['num','ترقيم المناسبات'],['town','اسم البلد تحت المكان'],['hint','التلميح أسفل الجدول']];
+  let UI = { color: '', size: '1', place: '', off: [] };
+  try { Object.assign(UI, JSON.parse(localStorage.getItem('qatif_ui') || '{}')); } catch (e) {}
+  function applyUi() {
+    const b = document.body.classList;
+    ['blue','rose','purple'].forEach(c => b.toggle('ui-' + c, UI.color === c));
+    UI_ITEMS.forEach(i => b.toggle('ui-no-' + i[0], UI.off.indexOf(i[0]) > -1));
+    if (UI.off.indexOf('search') > -1) $('wSearch').value = '';
+    document.documentElement.style.setProperty('--zoom', UI.size);
+    document.querySelectorAll('#uiColors button').forEach(x => x.classList.toggle('on', x.dataset.v === UI.color));
+    document.querySelectorAll('#uiSizes button').forEach(x => x.classList.toggle('active', x.dataset.v === UI.size));
+  }
+  function saveUi() { try { localStorage.setItem('qatif_ui', JSON.stringify(UI)); } catch (e) {} applyUi(); renderWeddings(); }
+  function setPlaceDefault(v) { UI.place = v; $('placeFilter').value = v; $('uiPlace').value = v; saveUi(); }
+  function openUi() {
+    toggleMenu(false);
+    $('uiChecks').innerHTML = UI_ITEMS.map(i => `<label><input type="checkbox" value="${i[0]}" ${UI.off.indexOf(i[0]) < 0 ? 'checked' : ''}> ${i[1]}</label>`).join('');
+    openModal('uiModal');
+  }
+  function resetUi() { UI = { color: '', size: '1', place: '', off: [] }; $('placeFilter').value = ''; $('uiPlace').value = ''; saveUi(); openUi(); }
+  $('uiColors').onclick = e => { const b = e.target.closest('button'); if (b) { UI.color = b.dataset.v; saveUi(); } };
+  $('uiSizes').onclick = e => { const b = e.target.closest('button'); if (b) { UI.size = b.dataset.v; saveUi(); } };
+  $('uiPlace').onchange = e => setPlaceDefault(e.target.value);
+  $('uiChecks').onchange = () => { UI.off = [...document.querySelectorAll('#uiChecks input')].filter(x => !x.checked).map(x => x.value); if (UI.off.indexOf('filter') > -1) $('placeFilter').value = UI.place; saveUi(); };
+  UI.off = UI.off.filter(k => UI_ITEMS.some(i => i[0] === k));
+  applyUi();
 </script>
 </body>
 </html>
