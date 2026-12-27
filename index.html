@@ -98,39 +98,18 @@
     .check-group label { display:flex; align-items:center; gap:.4rem; font-weight:normal; min-height:40px; }
     .check-group input, .check-inline input { width:22px; height:22px; }
     .check-inline { display:flex; align-items:center; gap:.4rem; font-weight:bold; min-height:44px; }
-    .condolence-split { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:.8rem; }
-    .condolence-card { background:#fff; padding:.9rem; border-radius:10px; border:1px solid #cbd5e1; }
-    .condolence-card.men { border-top:4px solid #1e40af; }
-    .condolence-card.women { border-top:4px solid #be185d; }
     .badge { padding:.2rem .55rem; border-radius:12px; font-size:.8rem; font-weight:bold; }
     .badge-pending { background:#fef3c7; color:#92400e; }
     .badge-approved { background:#dcfce7; color:#166534; }
     .admin-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem; margin-bottom:1rem; }
-    .avatar-img { width:48px; height:48px; border-radius:50%; object-fit:cover; border:1px solid var(--border); }
-    .joy-banner, .mourning-banner { text-align:center; padding:.7rem; border-radius:10px; margin-bottom:1rem; font-size:.92rem; font-weight:600; }
+    .joy-banner{ text-align:center; padding:.7rem; border-radius:10px; margin-bottom:1rem; font-size:.92rem; font-weight:600; }
     .joy-banner { background:linear-gradient(135deg,#d1fae5,#ecfdf5); color:#065f46; border:1px solid #6ee7b7; }
-    .mourning-banner { background:#000; color:#d4d4d8; border:1px solid #27272a; }
     .sub-row { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.6rem 0; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; }
 
     /* ثيم الإدارة */
     body.admin-theme { --primary:#1e40af; --dark:#0f172a; --border:#cbd5e1; --bg:#f8fafc; --head:#f1f5f9; --headtxt:#334155; }
     body.admin-theme header { background:linear-gradient(135deg,#1e3a8a,#1e40af); }
 
-    /* ثيم الوفيات */
-    body.mourning-theme { --primary:#3f3f46; --dark:#f4f4f5; --gray:#a1a1aa; --border:#27272a; --bg:#09090b; --card:#121215; --head:#000; --headtxt:#e4e4e7; }
-    body.mourning-theme header { background:linear-gradient(135deg,#000,#18181b); border-bottom:2px solid #3f3f46; }
-    body.mourning-theme .tab-btn.active { color:#fff; box-shadow:inset 0 3px 0 #a1a1aa; }
-    body.mourning-theme select, body.mourning-theme input[type=text], body.mourning-theme textarea { background:#18181b; color:#f4f4f5; border-color:#3f3f46; }
-    body.mourning-theme td { color:#e4e4e7; }
-    body.mourning-theme .btn-primary { background:#000; border:1px solid #52525b; }
-    body.mourning-theme .btn-outline { background:#18181b; color:#e4e4e7; border-color:#3f3f46; }
-    body.mourning-theme .modal-box { background:#121215; color:#f4f4f5; border:1px solid #3f3f46; }
-    body.mourning-theme .avatar-img { filter:grayscale(100%); }
-    .modal-box.dark-box .form-section { background:#18181b; border-color:#27272a; }
-    .modal-box.dark-box .form-section h4 { color:#d4d4d8; border-bottom-color:#3f3f46; }
-    .modal-box.dark-box .condolence-card { background:#09090b; border-color:#27272a; }
-    .modal-box.dark-box select, .modal-box.dark-box input[type=text], .modal-box.dark-box input[type=date], .modal-box.dark-box textarea { background:#18181b; color:#f4f4f5; border-color:#3f3f46; }
-    .modal-box.dark-box h5 { color:#e4e4e7 !important; }
 
     /* ===== الإصدار 8: خطوط أكبر، ثيمات، ألوان متقاربة للتمييز ===== */
     html { font-size: 17px; }
@@ -149,20 +128,6 @@
     body.wedding-theme tr.ev.t4 { --tint:#f6f3e3; --acc:#b8923a; }
     body.wedding-theme tr.ev.t5 { --tint:#e3efe6; --acc:#2f6f4a; }
 
-    body.mourning-theme { --primary:#d8d6cf; --dark:#f2f2f4; --gray:#b5b7c0; --border:#2b2b33; --bg:#0b0b0d; --card:#141418; --head:#0f0f12; --headtxt:#e9e9ee; }
-    body.mourning-theme header { background:#000; border-bottom:3px solid #4a4a55; }
-    body.mourning-theme .tab-btn.active { color:#fff; box-shadow:inset 0 3px 0 #d8d6cf; }
-    body.mourning-theme td, body.mourning-theme p { color:#f2f2f4; }
-    body.mourning-theme strong { color:#fff; }
-    body.mourning-theme th { background:#000; color:#e9e9ee; }
-    body.mourning-theme .btn-primary { background:#e8e6df; color:#0b0b0d; border:none; }
-    body.mourning-theme .mourning-banner { background:#000; color:#e6e4dc; border:1px solid #3a3a44; font-size:1.05rem; }
-    body.mourning-theme tr.ev.t0 { --tint:#15151a; --acc:#8a8f98; }
-    body.mourning-theme tr.ev.t1 { --tint:#18171c; --acc:#a89886; }
-    body.mourning-theme tr.ev.t2 { --tint:#14171b; --acc:#7d93a8; }
-    body.mourning-theme tr.ev.t3 { --tint:#171518; --acc:#9a8aa0; }
-    body.mourning-theme tr.ev.t4 { --tint:#151816; --acc:#86a08f; }
-    body.mourning-theme tr.ev.t5 { --tint:#191617; --acc:#b09090; }
 
     tr.ev { background:var(--tint); }
     tr.ev td:first-child { border-inline-start:5px solid var(--acc); }
@@ -218,17 +183,6 @@
     .seg-btn { flex:1; min-height:48px; border:none; background:transparent; font-weight:bold; font-size:1rem; color:inherit; cursor:pointer; }
     .seg-btn.active { background:var(--primary); color:#fff; }
 
-    .announce { background:#fbfbf8; color:#111; border-radius:12px; padding:1rem 1.1rem; line-height:2; font-size:1.05rem; }
-    .announce, .announce p, .announce strong, .announce span { color:#111 !important; }
-    .announce .ah { font-size:1.12rem; margin-bottom:.6rem; }
-    .announce .al { margin:.1rem 0; }
-    .announce .dl { color:#1d4ed8 !important; font-weight:bold; }
-    .announce .dg { color:#15803d !important; font-weight:bold; }
-    .announce .dk { color:#111 !important; font-weight:bold; }
-    .announce .tw { color:#d00000 !important; font-weight:bold; }
-    .announce .sub2 { font-size:.9rem; color:#555 !important; }
-    .announce .agap { height:.7rem; }
-    .announce-photo { width:96px; height:96px; object-fit:cover; border-radius:50%; float:left; margin:0 .8rem .4rem 0; border:2px solid #ddd; filter:grayscale(100%); }
     .slot-list { display:flex; flex-direction:column; gap:.4rem; margin:.5rem 0; }
     .slot-row { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
     .slot-row select, .slot-row input { flex:1 1 110px; min-width:0; }
@@ -277,12 +231,8 @@
 body tr.ev.t0, body tr.ev.t2, body tr.ev.t4, body tr.ev.t0 td, body tr.ev.t2 td, body tr.ev.t4 td{background:#ffffff !important}
 body tr.ev.t1, body tr.ev.t3, body tr.ev.t5, body tr.ev.t1 td, body tr.ev.t3 td, body tr.ev.t5 td{background:#bfe3cf !important}
 body tr.ev{border-bottom:3px solid #0f5a43 !important}
-body.mourning-theme tr.ev.t0, body.mourning-theme tr.ev.t2, body.mourning-theme tr.ev.t4, body.mourning-theme tr.ev.t0 td, body.mourning-theme tr.ev.t2 td, body.mourning-theme tr.ev.t4 td{background:#121215 !important}
-body.mourning-theme tr.ev.t1, body.mourning-theme tr.ev.t3, body.mourning-theme tr.ev.t5, body.mourning-theme tr.ev.t1 td, body.mourning-theme tr.ev.t3 td, body.mourning-theme tr.ev.t5 td{background:#303038 !important}
-body.mourning-theme tr.ev{border-bottom:3px solid #71717a !important}
 .notice-send{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:8px;padding:.6rem .8rem;margin-bottom:.8rem;font-size:.9rem}
 .maplink{display:block;margin-top:.4rem;font-weight:bold;font-size:.9rem;color:#1d4ed8}
-.mourning-theme .maplink, #deathModal .maplink{color:#93c5fd}
 .hint{font-size:.8rem;opacity:.75;margin-top:.25rem}
 .pq{background:#fff;border:1px solid #cbd5e1;border-right:5px solid #f59e0b;border-radius:10px;padding:.8rem;margin-bottom:.6rem;color:#0f172a}
 .pq .acts{display:flex;gap:.4rem;margin-top:.6rem}.pq .acts button{flex:1}
@@ -337,7 +287,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
 <div class="container">
   <nav class="tabs">
     <button class="tab-btn active" onclick="switchTab('weddings', this)"><span class="ic">💍</span><span>مناسبات الزواج</span></button>
-    <button class="tab-btn" hidden style="display:none" onclick="switchTab('deaths', this)"><span class="ic">🏴</span><span>الوفيات</span></button>
     <button class="tab-btn" onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
   </nav>
 
@@ -376,26 +325,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     </div>
     <p class="sub" style="text-align:center;margin-top:.5rem;">اضغط على أي مناسبة لعرض تفاصيلها وبطاقتها وألبومها</p>
     <p id="weddingsMeta" style="text-align:center;font-size:.8rem;color:var(--gray);margin-top:.6rem;"></p>
-  </div>
-
-  <!-- ===== الوفيات ===== -->
-  <div id="tab-deaths" class="tab-content">
-    <div class="mourning-banner">﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾</div>
-    <div class="toolbar">
-      <button class="btn btn-primary btn-block" onclick="openDeathForm()">➕ إضافة حالة وفاة جديدة</button>
-      <div class="filters"><select id="filterDeathTown" class="full" onchange="renderDeaths()"><option value="">جميع البلدان</option></select>
-        <button type="button" class="btn btn-outline" onclick="openMine()">📋 طلباتي <span id="mineCount"></span></button>
-        <button type="button" class="btn btn-outline full" onclick="exportDeaths()">🖼 تصدير الوفيات كصورة</button>
-        <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button></div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>م</th><th>الصورة</th><th>اسم المتوفى/ة</th><th>البلدة</th><th>تاريخ الوفاة</th><th>التشييع</th></tr></thead>
-        <tbody id="deathsTableBody"><tr><td colspan="6" class="empty">جاري التحميل...</td></tr></tbody>
-      </table>
-    </div>
-    <p class="sub" style="text-align:center;margin-top:.5rem;">اضغط على اسم المتوفى لعرض التفاصيل ومواعيد التشييع والفاتحة</p>
-    <p id="deathsMeta" style="text-align:center;font-size:.8rem;color:var(--gray);margin-top:.6rem;"></p>
   </div>
 
   <!-- ===== الإدارة ===== -->
@@ -537,15 +466,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
       </div>
         </details>
       </div>
-      <div hidden>
-      <div class="admin-card">
-        <h4 style="margin-bottom:.8rem;">🏴 إدارة طلبات الوفيات</h4>
-        <div class="table-wrap"><table>
-          <thead><tr><th>الحالة</th><th>اسم المتوفى/ة</th><th>البلدة</th><th>تاريخ الوفاة</th><th>المُبلّغ (سرّي)</th><th>الإجراءات</th></tr></thead>
-          <tbody id="adminDeathsBody"></tbody>
-        </table></div>
-      </div>
-      </div>
     </div>
   </div>
 </div>
@@ -589,108 +509,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   </form>
 </div></div>
 
-<!-- ===== استمارة تسجيل بيانات المتوفي ===== -->
-<div id="deathModal" class="modal"><div class="modal-box dark-box">
-  <div class="modal-header"><h3 id="deathModalTitle">🏴 استمارة تسجيل بيانات المتوفي</h3><button class="close-btn" onclick="closeModal('deathModal')">&times;</button></div>
-  <form id="deathForm" onsubmit="submitDeath(event)">
-    <div class="form-section" style="border-style:dashed;">
-      <strong>ℹ️ خبر سريع:</strong> يكفي الآن كتابة الاسم والبلدة والجنس ثم الإرسال. وعند توفر وقت التشييع ومكان الفاتحة افتح زر «طلباتي» وأضفها.
-    </div>
-    <div class="form-section">
-      <h4>1. البيانات الأساسية والعائلة</h4>
-      <p class="sub" style="margin-bottom:.6rem;">يمكن كتابة الكنية والبلدة مع الاسم، مثل: علي (أبو حسين) (الشويكة). وتظهر البلدة بالأحمر في الإعلان.</p>
-      <div class="form-grid">
-        <div class="form-group"><label>اللقب (اختياري)</label><select id="dTitle"><option value="">—</option><option>الحاج</option><option>الحاجة</option><option>الشاب</option><option>الشابة</option><option>السيد</option><option>السيدة</option><option>الشيخ</option><option>الدكتور</option><option>الدكتورة</option></select></div>
-        <div class="form-group"><label>اسم المتوفى الكامل *</label><input type="text" id="dName" required></div>
-        <div class="form-group"><label>البلدة *</label><select id="dTown" required data-other="dTownOther" onchange="onCombo(this)"></select><input type="text" id="dTownOther" placeholder="اكتب اسم البلدة" style="display:none;margin-top:.4rem;"></div>
-        <div class="form-group"><label>الجنس *</label>
-          <select id="dGender" required onchange="toggleGenderFields()"><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select></div>
-      </div>
-      <div id="malePhotoGroup" class="form-group"><label>صورة المتوفى (للذكور - اختياري)</label><input type="file" id="dPhoto" accept="image/*"></div>
-      <div class="form-group"><label id="spouseLabel">اسم الزوجة</label><input type="text" id="dSpouse" placeholder="مثال: فوزية راضي آل عبيدان (القطيف - الشويكة)"></div>
-      <div class="form-group"><label id="spouseSibLabel">إخوان وأخوات زوجة الفقيد</label><div id="list-spouseSib" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-spouseSib','الاسم')">+ إضافة</button></div>
-
-      <div class="form-group"><label>اسم الأبناء</label><div id="list-sons" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-sons','اسم الابن')">+ إضافة ابن</button></div>
-      <div class="form-group"><label>اسم البنات</label><div id="list-daughters" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-daughters','اسم البنت')">+ إضافة بنت</button></div>
-      <div class="form-group"><label>اسم والد الفقيد/ة</label><input type="text" id="dFather"></div>
-      <div class="form-group"><label>اسم والدة الفقيد/ة</label><input type="text" id="dMother"></div>
-      <div class="form-group"><label>أسماء إخوان الفقيد/ة</label><div id="list-brothers" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-brothers','اسم الأخ')">+ إضافة أخ</button></div>
-      <div class="form-group"><label>أسماء أخوات الفقيد/ة</label><div id="list-sisters" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-sisters','اسم الأخت')">+ إضافة أخت</button></div>
-      <div class="form-group"><label>أسماء الأعمام</label><div id="list-pUncles" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-pUncles','اسم العم')">+ إضافة عم</button></div>
-      <div class="form-group"><label>أسماء العمات</label><div id="list-pAunts" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-pAunts','اسم العمة')">+ إضافة عمة</button></div>
-      <div class="form-group"><label>أسماء الخيلان</label><div id="list-mUncles" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-mUncles','اسم الخال')">+ إضافة خال</button></div>
-      <div class="form-group"><label>أسماء الخالات</label><div id="list-mAunts" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-mAunts','اسم الخالة')">+ إضافة خالة</button></div>
-      <div class="form-group"><label>أزواج وزوجات أبناء وبنات الفقيد/ة</label><div id="list-inLaws" class="dyn-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addDynInput('list-inLaws','الاسم')">+ إضافة اسم</button></div>
-
-      <div class="form-grid">
-        <div class="form-group"><label>اسم الجد من الأب</label><input type="text" id="dPGrandfather"></div>
-        <div class="form-group"><label>اسم الجد من الأم</label><input type="text" id="dMGrandfather"></div>
-        <div class="form-group"><label>اسم الجدة من الأب</label><input type="text" id="dPGrandmother"></div>
-        <div class="form-group"><label>اسم الجدة من الأم</label><input type="text" id="dMGrandmother"></div>
-      </div>
-      <div id="husbandMotherGroup" class="form-group"><label id="spouseMotherLabel">والدة زوجة الفقيد</label><input type="text" id="dHusbandMother"></div>
-      <div class="form-group"><label>أقارب وأرحام آخرون (غير مذكورين سابقاً)</label>
-        <textarea id="dOtherRelatives" placeholder="اكتب أي أقارب أو أرحام إضافيين هنا..."></textarea></div>
-    </div>
-
-    <div class="form-section">
-      <h4>2. تاريخ الوفاة ومراسم التشييع</h4>
-      <div class="form-grid">
-        <div class="form-group"><label>نوع التقويم *</label>
-          <select id="dDateType" onchange="toggleDateInput()"><option value="ميلادي">ميلادي</option><option value="هجري">هجري</option></select></div>
-        <div class="form-group"><label>تاريخ الوفاة</label>
-          <input type="date" id="dDateGreg">
-          <input type="text" id="dDateHijri" placeholder="مثال: 15 جمادى الآخرة 1448 هـ" style="display:none;"></div>
-        <div class="form-group"><label>مكان التشييع</label><select id="dFuneralPlace" data-other="dFuneralOther" onchange="onCombo(this)"></select><input type="text" id="dFuneralOther" placeholder="اكتب مكان التشييع" style="display:none;margin-top:.4rem;"></div>
-        <div class="form-group"><label>وقت وتاريخ التشييع</label><input type="text" id="dFuneralTime" placeholder="مثال: اليوم الساعة 4:00 عصراً"></div>
-      </div>
-    </div>
-
-    <div class="form-section">
-      <h4>3. مكان الفاتحة وأوقاتها</h4>
-      <p class="sub" style="margin-bottom:.6rem;">لكل وقت: اليوم (اختياري) والفترة والساعة. يمكنك إضافة أكثر من وقت، مثل: الأربعاء 7:30 مساءً، والخميس 3:15 عصراً.</p>
-      <div class="form-group">
-        <label>فاتحة الرجال</label>
-        <select id="dMenPlace" data-other="dMenOther" onchange="onCombo(this)"></select>
-        <input type="text" id="dMenOther" placeholder="اكتب مكان فاتحة الرجال" style="display:none;margin-top:.4rem;">
-        <div id="list-menSlots" class="slot-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addSlot('list-menSlots')">+ إضافة وقت</button>
-      </div>
-      <div class="form-group">
-        <label>فاتحة النساء</label>
-        <select id="dWomenPlace" data-other="dWomenOther" onchange="onCombo(this)"></select>
-        <input type="text" id="dWomenOther" placeholder="اكتب مكان فاتحة النساء" style="display:none;margin-top:.4rem;">
-        <div id="list-womenSlots" class="slot-list"></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="addSlot('list-womenSlots')">+ إضافة وقت</button>
-      </div>
-    </div>
-    <div class="form-section">
-      <h4>📍 المواقع على خرائط جوجل</h4>
-      <div id="dMapBox"></div>
-    </div>
-    <div class="form-section">
-      <h4>4. بيانات المُبلّغ (اختيارية - تظهر للإدارة فقط)</h4>
-      <div class="form-grid">
-        <div class="form-group"><label>الاسم</label><input type="text" id="dContactName"></div>
-        <div class="form-group"><label>رقم التواصل</label><input type="tel" inputmode="tel" id="dContactPhone"></div>
-      </div>
-    </div>
-    <button type="submit" id="deathSubmitBtn" class="btn btn-primary btn-block">إرسال بيانات المتوفي للاعتماد</button>
-  </form>
-</div></div>
-
-<!-- رمز التعديل بعد الإرسال -->
-<div id="resultModal" class="modal"><div class="modal-box dark-box">
+<div id="resultModal" class="modal"><div class="modal-box">
   <div class="modal-header"><h3>✅ تم الإرسال للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
   <p>رمز التعديل الخاص بطلبك:</p>
   <div id="resCode" style="font-size:1.4rem;font-weight:bold;letter-spacing:.05rem;word-break:break-all;text-align:center;padding:.8rem;margin:.6rem 0;border:2px dashed #a1a1aa;border-radius:10px;direction:ltr;"></div>
@@ -703,19 +522,13 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
 </div></div>
 
 <!-- طلباتي -->
-<div id="mineModal" class="modal"><div class="modal-box dark-box">
+<div id="mineModal" class="modal"><div class="modal-box">
   <div class="modal-header"><h3>📋 طلباتي</h3><button class="close-btn" onclick="closeModal('mineModal')">&times;</button></div>
   <div id="mineList"><p class="empty">جاري التحميل...</p></div>
   <div class="form-section" style="margin-top:1rem;">
     <h4>استعادة طلب برمز التعديل</h4>
     <div class="dyn-row"><input type="text" id="mineCodeInput" placeholder="اكتب الرمز" style="direction:ltr;text-transform:uppercase;"><button type="button" class="btn btn-primary" onclick="addMineCode()">إضافة</button></div>
   </div>
-</div></div>
-
-<!-- تفاصيل المتوفى -->
-<div id="detailsModal" class="modal"><div class="modal-box dark-box">
-  <div class="modal-header"><h3>تفاصيل المتوفى ومجلس الفاتحة</h3><button class="close-btn" onclick="closeModal('detailsModal')">&times;</button></div>
-  <div id="detBody" style="line-height:1.9;"></div>
 </div></div>
 
 <!-- صفحة المناسبة -->
@@ -846,8 +659,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
   const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
   const VENUES = Array.from(new Set(Object.values(VENUES_BY_TOWN).flat()));
-  const FUNERAL_PLACES = ["مغتسل الدبابية","من تقاطع شارع الملك فيصل بجوار مقبرة الخباقة","من حسينية الفاطمية","من مغتسل البستان"];
-  let weddingsData = [], deathsData = [], viewDeaths = [], adminSession = null;
+  let weddingsData = [], adminSession = null;
   let favorites = [];
   try { favorites = JSON.parse(localStorage.getItem('qatif_favs') || '[]'); } catch (e) {}
 
@@ -856,12 +668,11 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   const run = () => google.script.run;
 
   window.onload = function () {
-    initExtras(); updateMineCount(); refreshLists(); initDynamicLists(); toggleGenderFields(); loadPublicData();
+    initExtras(); updateMineCount(); refreshLists(); loadPublicData();
   };
 
   // ===== القوائم المنسدلة المتجددة (تتحدث من البيانات المعتمدة) =====
   const uniq = arr => Array.from(new Set(arr.map(x => (x || '').trim()).filter(Boolean)));
-  const stripTimes = v => (v || '').replace(/\s*\([^)]*\)\s*$/, '');
   function fillCombo(id, items, emptyLabel) {
     const el = document.getElementById(id), cur = el.value;
     el.innerHTML = '';
@@ -889,34 +700,13 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     return el.value === '__other' ? document.getElementById(el.dataset.other).value.trim() : el.value;
   };
   function refreshLists() {
-    const towns = uniq([...TOWNS, ...weddingsData.map(w => w.town), ...deathsData.map(d => d.town)]);
+    const towns = uniq([...TOWNS, ...weddingsData.map(w => w.town)]);
     const venues = uniq([...VENUES, ...weddingsData.map(w => w.place_name)]);
-    const funerals = uniq([...FUNERAL_PLACES, ...deathsData.map(d => d.funeral_place)]);
-    const condol = uniq([...VENUES, ...deathsData.flatMap(d => [stripTimes(d.men_condolence), stripTimes(d.women_condolence)])]);
     fillFilter('filterWeddingTown', towns, 'جميع البلدان');
-    fillFilter('filterDeathTown', towns, 'جميع البلدان');
     fillCombo('wTown', towns, '-- اختر البلد --');
-    fillCombo('dTown', towns, '-- اختر البلدة --');
     fillCombo('wPlaceSelect', venues, '-- اختر المكان --'); drawVenues();
-    fillCombo('dFuneralPlace', funerals, '-- اختر مكان التشييع --');
-    fillCombo('dMenPlace', condol, '-- اختر المكان --');
-    fillCombo('dWomenPlace', condol, '-- اختر المكان --');
   }
   function resetCombos() { document.querySelectorAll('select[data-other]').forEach(onCombo); }
-  function initDynamicLists() {
-    ['list-sons','list-daughters','list-brothers','list-sisters','list-pUncles','list-pAunts','list-mUncles','list-mAunts','list-inLaws','list-spouseSib'].forEach(id => addDynInput(id, 'الاسم'));
-    ['list-menSlots', 'list-womenSlots'].forEach(id => addSlot(id));
-  }
-  function addDynInput(containerId, placeholder) {
-    const row = document.createElement('div');
-    row.className = 'dyn-row';
-    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = placeholder;
-    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-danger btn-sm'; del.textContent = '×';
-    del.onclick = () => row.remove();
-    row.append(inp, del);
-    document.getElementById(containerId).appendChild(row);
-  }
-  const getDynValues = id => Array.from(document.querySelectorAll('#' + id + ' input')).map(i => i.value.trim()).filter(Boolean);
 
   function switchTab(tab, btnEl) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -924,8 +714,8 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     btnEl.classList.add('active');
     document.getElementById('tab-' + tab).classList.add('active');
     if (tab === 'admin' && adminSession) refreshAdmin();
-    document.body.classList.remove('mourning-theme', 'admin-theme', 'wedding-theme');
-    document.body.classList.add(tab === 'deaths' ? 'mourning-theme' : tab === 'admin' ? 'admin-theme' : 'wedding-theme');
+    document.body.classList.remove('admin-theme', 'wedding-theme');
+    document.body.classList.add(tab === 'admin' ? 'admin-theme' : 'wedding-theme');
     window.scrollTo(0, 0);
   }
   function openModal(id) { document.getElementById(id).style.display = 'block'; document.body.style.overflow = 'hidden'; }
@@ -936,19 +726,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     document.body.style.overflow = anyOpen ? 'hidden' : '';
   }
 
-  function toggleGenderFields() {
-    const g = document.getElementById('dGender').value;
-    document.getElementById('malePhotoGroup').style.display = g === 'ذكر' ? 'flex' : 'none';
-    document.getElementById('spouseLabel').textContent = g === 'ذكر' ? 'اسم الزوجة' : 'اسم الزوج';
-    document.getElementById('spouseSibLabel').textContent = g === 'ذكر' ? 'إخوان وأخوات زوجة الفقيد' : 'إخوان وأخوات زوج الفقيدة';
-    document.getElementById('spouseMotherLabel').textContent = g === 'ذكر' ? 'والدة زوجة الفقيد' : 'والدة زوج الفقيدة';
-  }
-  function toggleDateInput() {
-    const greg = document.getElementById('dDateType').value === 'ميلادي';
-    const g = document.getElementById('dDateGreg'), h = document.getElementById('dDateHijri');
-    g.style.display = greg ? 'block' : 'none';
-    h.style.display = greg ? 'none' : 'block';
-  }
 
   // ضغط الصورة بحيث لا تتجاوز حد الخلية في Google Sheets (50,000 حرف)
   function compressImage(file, callback) {
@@ -1084,9 +861,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   // ===== كشف التكرار =====
   function showDuplicates(kind, matches, onForce) {
     const label = { approved: 'منشورة', pending: 'بانتظار الاعتماد' };
-    dupIntro.textContent = kind === 'Weddings'
-      ? 'وُجدت مناسبة مشابهة أُرسلت من قبل. راجعها قبل المتابعة:'
-      : 'وُجد سجل وفاة مشابه أُرسل من قبل. راجعه قبل المتابعة:';
+    dupIntro.textContent = 'وُجدت مناسبة مشابهة أُرسلت من قبل. راجعها قبل المتابعة:';
     dupList.innerHTML = matches.map(m => `<div class="admin-card" style="margin-bottom:.6rem;">
       <div class="sub-row"><strong>${esc(m.title)}</strong>
         <span class="badge ${m.level === 'same' ? 'badge-pending' : 'badge-approved'}">${m.level === 'same' ? 'غالباً نفس السجل' : 'مشابه'}</span></div>
@@ -1158,45 +933,10 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     document.getElementById('cardCaption').textContent = `${w.groom} / ${w.bride_father}`;
     openModal('cardModal');
   }
-  function renderDeaths() {
-    try { renderDeathsCore(); }
-    catch (err) { document.getElementById('deathsTableBody').innerHTML = '<tr><td colspan="6" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
-  }
-  function renderDeathsCore() {
-    const town = document.getElementById('filterDeathTown').value;
-    const tbody = document.getElementById('deathsTableBody');
-    viewDeaths = deathsData.filter(d => !town || d.town === town);
-    if (!viewDeaths.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">لا توجد سجلات وفيات حالياً.</td></tr>'; return; }
-    tbody.innerHTML = viewDeaths.map((d, i) => {
-      const photo = (d.gender === 'ذكر' && safeUrl(d.photo)) ? `<img src="${safeUrl(d.photo)}" class="avatar-img" alt="">` : '🏴';
-      return `<tr class="ev t${i % 6}" onclick="rowOpenD(event, ${i})" style="cursor:pointer">
-        <td data-label="م">${i + 1}</td>
-        <td data-label="الصورة" class="nolabel favcell">${photo}</td>
-        <td data-label="الاسم" class="wide"><strong>${esc(d.name)}</strong></td>
-        <td data-label="البلدة">${esc(d.town)}</td>
-        <td data-label="تاريخ الوفاة">${esc(d.death_date)}</td>
-        <td data-label="التشييع">${esc([d.funeral_place, d.funeral_time].filter(Boolean).join(' - ') || 'سيُعلن لاحقاً')}</td>
-      </tr>`;
-    }).join('');
-  }
 
-  // ===== استمارة الوفاة: إرسال وتحديث لاحق =====
-  let editingToken = null, editingWed = null;
-  const DYN_MAP = [['list-sons','sons'],['list-daughters','daughters'],['list-brothers','brothers'],['list-sisters','sisters'],['list-pUncles','p_uncles'],['list-pAunts','p_aunts'],['list-mUncles','m_uncles'],['list-mAunts','m_aunts'],['list-inLaws','in_laws'],['list-spouseSib','spouse_siblings']];
+  // ===== إرسال المناسبة وتحديثها لاحقاً =====
+  let editingWed = null;
 
-  function resetDeathForm() {
-    document.getElementById('deathForm').reset();
-    dContactName.placeholder = dContactPhone.placeholder = '';
-    DYN_MAP.forEach(([id]) => { document.getElementById(id).innerHTML = ''; addDynInput(id, 'الاسم'); });
-    ['list-menSlots', 'list-womenSlots'].forEach(id => { document.getElementById(id).innerHTML = ''; addSlot(id); });
-    toggleGenderFields(); toggleDateInput(); resetCombos();
-  }
-  function openDeathForm() {
-    editingToken = null; editingAdmin = null; resetDeathForm();
-    deathModalTitle.textContent = '🏴 استمارة تسجيل بيانات المتوفي';
-    deathSubmitBtn.textContent = 'إرسال بيانات المتوفي للاعتماد';
-    openModal('deathModal');
-  }
   function setCombo(id, v) {
     const el = document.getElementById(id); v = (v || '').trim();
     if (!v) { el.value = ''; onCombo(el); return; }
@@ -1204,97 +944,8 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     else { el.value = '__other'; document.getElementById(el.dataset.other).value = v; }
     onCombo(el);
   }
-  function loadRecordIntoForm(r) {
-    resetDeathForm();
-    dTitle.value = r.title || ''; dName.value = r.name || ''; setCombo('dTown', r.town); dFather.value = r.father || '';
-    dGender.value = r.gender || 'ذكر'; toggleGenderFields();
-    dSpouse.value = r.spouse || ''; dMother.value = r.mother || '';
-    DYN_MAP.forEach(([id, k]) => {
-      document.getElementById(id).innerHTML = '';
-      (r[k] || '').split('،').map(x => x.trim()).filter(Boolean).forEach(v => { addDynInput(id, 'الاسم'); document.querySelector('#' + id + ' .dyn-row:last-child input').value = v; });
-      addDynInput(id, 'الاسم');
-    });
-    dPGrandfather.value = r.p_grandfather || ''; dMGrandfather.value = r.m_grandfather || '';
-    dPGrandmother.value = r.p_grandmother || ''; dMGrandmother.value = r.m_grandmother || '';
-    dHusbandMother.value = r.spouse_mother || r.husband_mother || ''; dOtherRelatives.value = r.other_relatives || '';
-    dContactName.value = r.contact_name || ''; dContactPhone.value = r.contact_phone || '';
-    const dm = (r.death_date || '').match(/^(.*?)\s*\((ميلادي|هجري)\)\s*$/);
-    if (dm) {
-      dDateType.value = dm[2]; toggleDateInput();
-      if (dm[2] === 'ميلادي') dDateGreg.value = /^\d{4}-\d{2}-\d{2}$/.test(dm[1]) ? dm[1] : ''; else dDateHijri.value = dm[1];
-    }
-    setCombo('dFuneralPlace', r.funeral_place); dFuneralTime.value = r.funeral_time || '';
-    dFuneralMap.value = r.funeral_map || ''; dMenMap.value = r.men_map || ''; dWomenMap.value = r.women_map || '';
-    [['dMenPlace', r.men_condolence, 'list-menSlots'], ['dWomenPlace', r.women_condolence, 'list-womenSlots']].forEach(([id, str, box]) => {
-      const c = parseCond(str); setCombo(id, c.place);
-      document.getElementById(box).innerHTML = '';
-      c.times.forEach(t => addSlot(box, parseSlot(t))); addSlot(box);
-    });
-  }
 
-  function collectDeathRecord(gender, townName) {
-    const dateType = dDateType.value;
-    const dateVal = dateType === 'ميلادي' ? dDateGreg.value : dDateHijri.value.trim();
-    const menT = slotsOf('list-menSlots').join('، '), womT = slotsOf('list-womenSlots').join('، ');
-    const menPlace = getCombo('dMenPlace'), womenPlace = getCombo('dWomenPlace');
-    const list = id => getDynValues(id).join('، ');
-    return {
-      title: dTitle.value, name: dName.value.trim(), town: townName, gender, spouse: dSpouse.value.trim(), father: dFather.value.trim(), spouse_siblings: getDynValues('list-spouseSib').join('، '),
-      sons: list('list-sons'), daughters: list('list-daughters'), mother: dMother.value.trim(),
-      brothers: list('list-brothers'), sisters: list('list-sisters'),
-      p_uncles: list('list-pUncles'), p_aunts: list('list-pAunts'), m_uncles: list('list-mUncles'), m_aunts: list('list-mAunts'),
-      in_laws: list('list-inLaws'),
-      p_grandfather: dPGrandfather.value.trim(), m_grandfather: dMGrandfather.value.trim(),
-      p_grandmother: dPGrandmother.value.trim(), m_grandmother: dMGrandmother.value.trim(),
-      spouse_mother: dHusbandMother.value.trim(),
-      other_relatives: dOtherRelatives.value.trim(),
-      death_date: dateVal ? `${dateVal} (${dateType})` : '',
-      funeral_place: getCombo('dFuneralPlace'), funeral_time: dFuneralTime.value.trim(),
-      funeral_map: mapValue('dFuneralMap'), men_map: mapValue('dMenMap'), women_map: mapValue('dWomenMap'),
-      men_condolence: menPlace ? `${menPlace}${menT ? ' (' + menT + ')' : ''}` : '',
-      women_condolence: womenPlace ? `${womenPlace}${womT ? ' (' + womT + ')' : ''}` : '',
-      contact_name: dContactName.value.trim(), contact_phone: dContactPhone.value.trim()
-    };
-  }
 
-  function submitDeath(e) {
-    e.preventDefault();
-    const gender = dGender.value, townName = getCombo('dTown');
-    if (!dName.value.trim() || !townName) return alert('يرجى كتابة اسم المتوفى واختيار البلدة.');
-    const file = gender === 'ذكر' ? dPhoto.files[0] : null;
-    if (file && !imageAccepted('dPhoto')) return guardImage(dPhoto);
-    try { ['dFuneralMap', 'dMenMap', 'dWomenMap'].forEach(mapValue); } catch (err) { return; }
-    const btn = deathSubmitBtn; btn.disabled = true;
-    const fail = () => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); };
-
-    compressImage(file, photo => {
-      const record = collectDeathRecord(gender, townName);
-      if (photo) { record.photo = photo; record.disclaimer = '1'; } else if (!editingToken && !editingAdmin) record.photo = '';
-
-      if (editingAdmin && editingAdmin.type === 'Deaths') {
-        run().withSuccessHandler(res => {
-          btn.disabled = false; alert(res.message);
-          if (res.status === 'success') { editingAdmin = null; closeModal('deathModal'); loadAdminTables(); loadPublicData(); }
-        }).withFailureHandler(fail).adminUpdate('Deaths', editingAdmin.id, record, adminSession.pass);
-      } else if (editingToken) {
-        run().withSuccessHandler(res => {
-          btn.disabled = false; alert(res.message);
-          if (res.status === 'success') { editingToken = null; closeModal('deathModal'); loadPublicData(); openMine(); }
-        }).withFailureHandler(fail).updateRecord('Deaths', editingToken, record);
-      } else {
-        const sendNew = () => run().withSuccessHandler(res => {
-          btn.disabled = false;
-          if (res.status !== 'success') return alert(res.message || 'تعذر الإرسال.');
-          const mine = getMine(); mine.push({ token: res.token, name: record.name, type: 'Deaths' }); saveMine(mine);
-          resetDeathForm(); closeModal('deathModal');
-          resCode.textContent = res.token;
-          resWa.href = 'https://wa.me/?text=' + encodeURIComponent(`رمز تعديل بيانات المتوفي (${record.name}): ${res.token}`);
-          openModal('resultModal'); loadPublicData();
-        }).withFailureHandler(fail).addRecord('Deaths', record);
-        checkThenSend('Deaths', { name: record.name, town: townName }, btn, sendNew);
-      }
-    });
-  }
 
   // ===== طلباتي =====
   const getMine = () => { try { return JSON.parse(localStorage.getItem('qatif_mine') || '[]'); } catch (e) { return []; } };
@@ -1311,23 +962,17 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     box.innerHTML = '<p class="empty">جاري التحميل...</p>';
     let found;
     try {
-      const res = await Promise.all(['Weddings', 'Deaths'].map(t => callApi('getMyRecords', [t, tokens]).then(r => (r.data || []).map(x => Object.assign(x, { _type: t })))));
-      found = res[0].concat(res[1]);
+      found = (await callApi('getMyRecords', ['Weddings', tokens])).data || [];
     } catch (e) { box.innerHTML = '<p class="empty">تعذر التحميل، تحقق من الإنترنت.</p>'; return; }
     window._mine = found;
     box.innerHTML = tokens.map(tk => {
       const i = found.findIndex(r => r.token === tk), r = found[i];
       if (!r) return `<div class="admin-card"><p>الرمز <strong dir="ltr">${esc(tk)}</strong>: السجل غير موجود (ربما حُذف).</p><button class="btn btn-danger btn-sm" data-tk="${esc(tk)}" onclick="removeMine(this.dataset.tk)">إزالة</button></div>`;
-      const w = r._type === 'Weddings', missing = [];
-      if (w) { if (!r.map_url) missing.push('الموقع على الخريطة'); if (!cardSrc(r)) missing.push('بطاقة الدعوة'); }
-      else {
-        if (!r.death_date) missing.push('تاريخ الوفاة');
-        if (!r.funeral_place && !r.funeral_time) missing.push('مكان ووقت التشييع');
-        if (!r.men_condolence && !r.women_condolence) missing.push('أماكن الفاتحة');
-      }
+      const missing = [];
+      if (!r.map_url) missing.push('الموقع على الخريطة'); if (!cardSrc(r)) missing.push('بطاقة الدعوة');
       const ok = String(r.status).trim().toLowerCase() === 'approved';
       return `<div class="admin-card">
-        <div class="sub-row"><strong>${w ? '💍 ' + esc(r.groom) : '🏴 ' + esc(r.name)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
+        <div class="sub-row"><strong>💍 ${esc(r.groom)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
         <p style="margin:.5rem 0;">${missing.length ? '➕ يمكنك إضافة: ' + esc(missing.join('، ')) : '✔ المعلومات مكتملة'}</p>
         <p style="font-size:.8rem;color:var(--gray);" dir="ltr">${esc(tk)}</p>
         <div class="filters" style="margin-top:.5rem;">
@@ -1358,16 +1003,9 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   function editMine(i) {
     const r = (window._mine || [])[i]; if (!r) return;
     editingAdmin = null; closeModal('mineModal');
-    if (r._type === 'Weddings') {
-      editingWed = r.token; document.getElementById('weddingForm').noValidate = false; fillWeddingForm(r); keepContacts(true);
-      weddingModalTitle.textContent = '✏️ تحديث مناسبتك'; weddingSubmitBtn.textContent = 'حفظ التحديث';
-      return openModal('weddingModal');
-    }
-    editingToken = r.token; loadRecordIntoForm(r);
-    dContactName.placeholder = dContactPhone.placeholder = 'اتركه فارغاً للإبقاء على المسجل';
-    deathModalTitle.textContent = '✏️ تحديث بيانات المتوفي';
-    deathSubmitBtn.textContent = 'حفظ التحديث';
-    openModal('deathModal');
+    editingWed = r.token; document.getElementById('weddingForm').noValidate = false; fillWeddingForm(r); keepContacts(true);
+    weddingModalTitle.textContent = '✏️ تحديث مناسبتك'; weddingSubmitBtn.textContent = 'حفظ التحديث';
+    openModal('weddingModal');
   }
 
   // ===== تقويم ويوم =====
@@ -1385,7 +1023,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   const evSort = (a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); };
 
   // ===== مشاركة =====
-  const KT = { w: 'Weddings', d: 'Deaths' };
+  const KT = { w: 'Weddings' };
   const eventUrl = (kind, rid) => `${location.origin}${location.pathname}#${kind}=${encodeURIComponent(rid)}`;
   window._share = { text: '', url: '' };
   function copyLink() {
@@ -1448,19 +1086,9 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   let hashDone = false;
   function openFromHash() {
     if (hashDone) return;
-    const m = location.hash.match(/^#([wd])=(.+)$/); if (!m) { hashDone = true; return; }
-    const rid = decodeURIComponent(m[2]);
-    if (m[1] === 'w') {
-      const w = weddingsData.find(x => x.rid === rid);
-      if (w) { hashDone = true; openWeddingDetail(w); }
-    } else {
-      const d = deathsData.find(x => x.rid === rid);
-      if (d) {
-        hashDone = true; switchTab('deaths', document.querySelectorAll('.tab-btn')[1]);
-        document.getElementById('filterDeathTown').value = ''; renderDeaths();
-        const i = viewDeaths.indexOf(d); if (i > -1) showDeathDetails(i);
-      }
-    }
+    const m = location.hash.match(/^#w=(.+)$/); if (!m) { hashDone = true; return; }
+    const w = weddingsData.find(x => x.rid === decodeURIComponent(m[1]));
+    if (w) { hashDone = true; openWeddingDetail(w); }
   }
 
   // ===== تصدير الجدول كصورة (بتنسيق جدول المناسبات) =====
@@ -1547,7 +1175,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   }
   // ===== المدير: تعديل وقفل التعليقات وإدارتها =====
   let editingAdmin = null;
-  const adminCache = { Weddings: [], Deaths: [] };
+  const adminCache = { Weddings: [] };
   function openWeddingForm() {
     editingAdmin = null; editingWed = null; keepContacts(false); document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos(); resetPicker();
     weddingModalTitle.textContent = '💍 إضافة مناسبة زواج جديدة'; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
@@ -1556,16 +1184,10 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   function adminEdit(type, id) {
     const rec = (adminCache[type] || []).find(x => x.id === id); if (!rec) return alert('تعذر العثور على السجل، حدّث الصفحة.');
     editingAdmin = { type, id };
-    if (type === 'Weddings') {
-      document.getElementById('weddingForm').noValidate = true; // المدير غير مقيّد بالحقول الإلزامية
-      editingWed = null; fillWeddingForm(rec);
-      weddingModalTitle.textContent = '✏️ تعديل مناسبة زواج (المدير)'; weddingSubmitBtn.textContent = 'حفظ التعديل';
-      openModal('weddingModal');
-    } else {
-      editingToken = null; loadRecordIntoForm(rec);
-      deathModalTitle.textContent = '✏️ تعديل بيانات المتوفي (المدير)'; deathSubmitBtn.textContent = 'حفظ التعديل';
-      openModal('deathModal');
-    }
+    document.getElementById('weddingForm').noValidate = true; // المدير غير مقيّد بالحقول الإلزامية
+    editingWed = null; fillWeddingForm(rec);
+    weddingModalTitle.textContent = '✏️ تعديل مناسبة زواج (المدير)'; weddingSubmitBtn.textContent = 'حفظ التعديل';
+    openModal('weddingModal');
   }
   function submitWeddingAdmin(e) {
     const ch = weddingFields();
@@ -1583,7 +1205,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
       cmMode.value = res.mode;
       adminCmList.innerHTML = res.data.length ? res.data.map(c => `<div class="cm"><div class="sub-row"><strong>${esc(c.author)}</strong>
         <span class="badge ${c.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${c.status === 'approved' ? 'منشور' : 'بانتظار الموافقة'}</span></div>
-        <p>${esc(c.text)}</p><p class="sub">${c.target_type === 'Weddings' ? 'زواج' : 'وفاة'} • ${esc(c.created_at)}</p>
+        <p>${esc(c.text)}</p><p class="sub">${esc(c.created_at)}</p>
         <div class="act-row">${c.status !== 'approved' ? `<button class="btn btn-success btn-sm" data-id="${esc(c.id)}" data-a="approve" onclick="cmAct(this)">اعتماد</button>` : ''}
         <button class="btn btn-danger btn-sm" data-id="${esc(c.id)}" data-a="delete" onclick="cmAct(this)">حذف</button></div></div>`).join('') : '<p class="sub">لا توجد تعليقات.</p>';
     }).adminComments(adminSession.pass);
@@ -1768,65 +1390,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     run().withSuccessHandler(res => { alert(res.message); loadAdminMedia(); }).mediaAction(btn.dataset.id, btn.dataset.a, adminSession.pass);
   }
 
-  // ===== تصدير الوفيات كصورة =====
-  function drawDeathSchedule(items) {
-    const S = 2, W = 1000, FONT = 'Tahoma, "Segoe UI", Arial, sans-serif';
-    const colsW = [34, 230, 60, 200, 180, 100, 196]; // م، المتوفى/ة، القسم، المكان، الفترات، الوفاة، التشييع
-    const right = [], left = []; let x = W;
-    colsW.forEach(w => { right.push(x); x -= w; left.push(x); });
-    const cp = s => { const m = (s || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/); return m ? { place: m[1].trim(), times: m[2].trim() } : { place: (s || '').trim(), times: '' }; };
-    const groups = items.map(d => {
-      const rows = [], m = cp(d.men_condolence), w = cp(d.women_condolence);
-      if (m.place) rows.push({ sec: 'الرجال', place: m.place, times: m.times });
-      if (w.place) rows.push({ sec: 'النساء', place: w.place, times: w.times });
-      if (!rows.length) rows.push({ sec: '', place: 'سيُعلن لاحقاً', times: '' });
-      return { d, rows };
-    });
-    const RH = 40, TH = 46, HH = 38, FH = 40;
-    const nRows = groups.reduce((n, g) => n + g.rows.length, 0), H = TH + HH + nRows * RH + FH;
-    const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
-    const c = cv.getContext('2d'); c.scale(S, S); c.direction = 'rtl'; c.textBaseline = 'middle';
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-    const fit = (t, maxW, size, bold) => { let s = size; for (; s > 9; s--) { c.font = `${bold ? 'bold ' : ''}${s}px ${FONT}`; if (c.measureText(t).width <= maxW) break; } return s; };
-    const txt = (t, k, cy, o) => { o = o || {}; const s = fit(t, colsW[k] - 10, o.size || 15, o.bold); c.font = `${o.bold ? 'bold ' : ''}${s}px ${FONT}`; c.fillStyle = o.color || '#111'; c.textAlign = 'center'; c.fillText(t, (left[k] + right[k]) / 2, cy); };
-    const line = (x1, y1, x2, y2) => { c.strokeStyle = '#555'; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
-
-    const now = new Date(), hp = parts(now, 'islamic-umalqura'), gp = parts(now, 'gregory');
-    c.fillStyle = '#000'; c.fillRect(0, 0, W, TH); c.fillStyle = '#fff'; c.font = `bold 21px ${FONT}`; c.textAlign = 'center';
-    c.fillText(`وفيات القطيف – ${hp.month || ''} ${hp.year || ''}هـ / ${gp.year || ''} م`, W / 2, TH / 2);
-    let y = TH;
-    c.fillStyle = '#8c8c8c'; c.fillRect(0, y, W, HH);
-    ['م', 'صاحب/ة المناسبة', 'القسم', 'المكان', 'الفترات', 'الوفاة', 'التشييع'].forEach((t, k) => txt(t, k, y + HH / 2, { bold: true, size: 15, color: '#fff' }));
-    colsW.forEach((_, k) => line(left[k], y, left[k], y + HH)); line(W, y, W, y + HH); line(0, y + HH, W, y + HH);
-    y += HH;
-
-    groups.forEach((g, gi) => {
-      const gh = g.rows.length * RH, top = y, d = g.d;
-      c.fillStyle = gi % 2 === 0 ? '#d9d9d9' : '#ffffff'; c.fillRect(0, top, W, gh);
-      g.rows.forEach((r, ri) => {
-        const cy = top + ri * RH + RH / 2;
-        txt(r.sec, 2, cy, { size: 14 }); txt(r.place, 3, cy, { size: 15 }); txt(r.times, 4, cy, { size: 14 });
-        if (ri < g.rows.length - 1) [2, 3, 4].forEach(k => line(left[k], top + (ri + 1) * RH, right[k], top + (ri + 1) * RH));
-      });
-      const mid = top + gh / 2;
-      txt(String(gi + 1), 0, mid, { size: 15 });
-      const s1 = fit(d.name, colsW[1] - 12, 16, true); c.font = `bold ${s1}px ${FONT}`; c.fillStyle = '#111'; c.textAlign = 'right';
-      c.fillText(d.name, right[1] - 8, mid - (d.town ? 9 : 0));
-      if (d.town) { const s2 = fit(d.town, colsW[1] - 12, 13); c.font = `${s2}px ${FONT}`; c.fillStyle = '#444'; c.fillText(d.town, right[1] - 8, mid + 11); }
-      txt((d.death_date || '').replace(/\s*\((ميلادي|هجري)\)/, ''), 5, mid, { size: 14 });
-      if (d.funeral_place || d.funeral_time) { txt(d.funeral_place || '', 6, mid - (d.funeral_time ? 9 : 0), { size: 14, bold: true }); if (d.funeral_time) txt(d.funeral_time, 6, mid + 10, { size: 13 }); }
-      else txt('سيُعلن لاحقاً', 6, mid, { size: 14, color: '#666' });
-      colsW.forEach((_, k) => line(left[k], top, left[k], top + gh)); line(W, top, W, top + gh); line(0, top + gh, W, top + gh);
-      y += gh;
-    });
-    const tm = now.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12: true });
-    c.fillStyle = '#000'; c.fillRect(0, y, W, FH); c.fillStyle = '#fff'; c.font = `bold 14px ${FONT}`;
-    c.textAlign = 'right'; c.fillText('المصدر: تطبيق مناسبات القطيف', W - 14, y + FH / 2);
-    c.textAlign = 'left'; c.fillText(`تحديث ${gp.day || ''} ${gp.month || ''} ${gp.year || ''} م — ${tm}`, 14, y + FH / 2);
-    return cv;
-  }
-  const exportDeaths = () => openExport(viewDeaths, 'وفيات-القطيف', drawDeathSchedule);
-  const exportOneDeath = () => openExport([window._curD], 'وفاة', drawDeathSchedule);
 
 
   // ===== قارئ جدول مناسبات الزواج (ملف Excel بتنسيق صحيفة المناسبات) =====
@@ -1894,101 +1457,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     return { records: out, bad: st.bad, mismatch: st.mismatch, dup: st.dup };
   }
 
-  // ===== إعلان الوفاة بتنسيق صحيفة الوفيات =====
-  const isTownish = t => { t = (t || '').trim(); return t.length > 1 && !/^(أبو|ابو|أبي|ابي|أم|ام)(\s|$)/.test(t) && !/\d/.test(t); };
-  const fmtNames = v => esc(v).replace(/\(([^()]*)\)/g, (m, inner) => isTownish(inner) ? `(<span class="tw">${inner}</span>)` : m);
-  function parseCond(str) {
-    const m = (str || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/);
-    return { place: m ? m[1].trim() : (str || '').trim(), times: m ? m[2].split(/\s*(?:،|\s-\s)\s*/).map(x => x.trim()).filter(Boolean) : [] };
-  }
-  const condDisplay = str => { const c = parseCond(str); return c.place ? c.place + (c.times.length ? ': ' + c.times.join('، ') : '') : ''; };
-  function deathDateText(s) {
-    const m = (s || '').match(/^(.*?)\s*\((ميلادي|هجري)\)\s*$/); if (!m) return (s || '').trim();
-    if (m[2] === 'هجري') return m[1].trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) return m[1].trim();
-    const d = new Date(m[1] + 'T12:00:00'), h = parts(d, 'islamic-umalqura'), g = parts(d, 'gregory');
-    return `${WD[d.getDay()]} ${h.day || ''} ${h.month || ''} ${h.year || ''}هـ الموافق ${g.day} ${g.month} ${g.year}م`;
-  }
-  function deathLines(d) {
-    const f = d.gender === 'أنثى', L = f ? 'الفقيدة' : 'الفقيد', sp = f ? 'زوج' : 'زوجة', pr = f ? 'ها' : 'ه';
-    return [
-      [`بنات ${L}`, d.daughters], [`إخوان ${L}`, d.brothers], [`أخوات ${L}`, d.sisters], [`أعمام ${L}`, d.p_uncles], [`عمات ${L}`, d.p_aunts],
-      [`والد ${L}`, d.father], [`والدة ${L}`, d.mother], [`أخوال ${L}`, d.m_uncles], [`خالات ${L}`, d.m_aunts],
-      [`جد ${L} لأبي${pr}`, d.p_grandfather], [`جد ${L} لأم${pr}`, d.m_grandfather], [`جدة ${L} لأبي${pr}`, d.p_grandmother], [`جدة ${L} لأم${pr}`, d.m_grandmother],
-      [`${sp} ${L}`, d.spouse], [`إخوان وأخوات ${sp} ${L}`, d.spouse_siblings], [`والدة ${sp} ${L}`, d.spouse_mother || d.husband_mother],
-      [`أزواج وزوجات أبناء وبنات ${L}`, d.in_laws], ['أقارب وأرحام آخرون', d.other_relatives]
-    ].filter(x => (x[1] || '').trim());
-  }
-  function deathHead(d, html) {
-    const f = d.gender === 'أنثى', nm = (d.title ? d.title + ' ' : '') + d.name;
-    const town = d.town ? ` من أهالي ${html ? `<span class="tw">${esc(d.town)}</span>` : d.town}` : '';
-    const kids = (d.sons || '').trim() ? `، ${f ? 'والدة' : 'والد'} كل من: ${html ? fmtNames(d.sons) : d.sons}` : '';
-    return `انتقل إلى رحمة الله تعالى ${html ? `<strong>${esc(nm)}</strong>` : nm}${town ? '،' + town : ''}${kids}.`;
-  }
-  function deathInfo(d) {
-    const info = [];
-    const dd = deathDateText(d.death_date); if (dd) info.push(['تاريخ الوفاة', dd, 'dk']);
-    const fun = [d.funeral_time, d.funeral_place].filter(Boolean).join(' - '); if (fun) info.push(['التشييع', fun, 'dg']);
-    const men = condDisplay(d.men_condolence), wom = condDisplay(d.women_condolence);
-    if (men || wom) info.push(['الفاتحة', [men && 'للرجال: ' + men, wom && 'للنساء: ' + wom].filter(Boolean).join('، '), 'dg']);
-    return info;
-  }
-  function deathHtml(d) {
-    const photo = (d.gender === 'ذكر' && safeUrl(d.photo)) ? `<img src="${safeUrl(d.photo)}" class="announce-photo" alt="">` : '';
-    const lines = deathLines(d).map(([l, v]) => `<p class="al">- <span class="dl">${l}:</span> ${fmtNames(v)}</p>`).join('');
-    const info = deathInfo(d).map(([l, v, c]) => `<p class="al">- <span class="${c}">${l}:</span> ${fmtNames(v)}</p>`).join('');
-    const pending = (!d.funeral_place && !d.funeral_time && !d.men_condolence && !d.women_condolence) ? '<p class="al sub2">ℹ️ مواعيد التشييع وأماكن الفاتحة قيد التحديث وستُضاف فور توفرها.</p>' : '';
-    return `<div class="announce">${photo}<p class="ah">${deathHead(d, true)}</p>${lines}<div class="agap"></div>${info}${pending}${d.updated_at ? `<p class="al sub2">آخر تحديث: ${esc(d.updated_at)}</p>` : ''}</div>`;
-  }
-  function deathText(d) {
-    const lines = deathLines(d).map(([l, v]) => `- ${l}: ${v}`), info = deathInfo(d).map(([l, v]) => `- ${l}: ${v}`);
-    return ['﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾', deathHead(d, false), '', ...lines, '', ...info].join('\n').trim();
-  }
-  function copyDeathText() {
-    const t = deathText(window._curD || {});
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => alert('تم نسخ نص الإعلان. الصقه في أي محادثة.'), () => prompt('انسخ النص:', t)); else prompt('انسخ النص:', t);
-  }
-  function showDeathDetails(i) {
-    const d = viewDeaths[i]; if (!d) return;
-    window._curD = d;
-    document.getElementById('detBody').innerHTML = deathHtml(d)
-      + '<div class="act-row" style="margin-top:.8rem;">' + [['موقع التشييع', d.funeral_map, d.funeral_place], ['فاتحة الرجال', d.men_map, parseCond(d.men_condolence).place], ['فاتحة النساء', d.women_map, parseCond(d.women_condolence).place]].filter(x => x[1] || x[2]).map(x => mapBtn(x[0], x[1], x[2], d.town)).join('') + '</div>'
-      + '<div class="filters" style="margin-top:.8rem;"><button type="button" class="btn btn-outline" onclick="copyDeathText()">📋 نسخ الإعلان</button><button type="button" class="btn btn-outline" onclick="exportOneDeath()">🖼 تصدير كصورة</button></div>'
-      + shareBlock('d', d.rid, deathText(d), 'إعلان وفاة') + commentsBlock(d.rid, 'd');
-    openModal('detailsModal');
-    if (d.rid) loadComments('d', d.rid);
-  }
-  function rowOpenD(e, i) { if (e.target.closest && e.target.closest('button, a, input, select')) return; showDeathDetails(i); }
 
-  // ===== أوقات الفاتحة (اليوم + الفترة + الساعة) =====
-  const SLOT_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], SLOT_PERIODS = ['صباحاً', 'ظهراً', 'عصراً', 'مساءً'];
-  function addSlot(id, v) {
-    v = v || {};
-    const row = document.createElement('div'); row.className = 'slot-row';
-    row.innerHTML = `<select class="s-day"><option value="">كل الأيام</option>${SLOT_DAYS.map(x => `<option>${x}</option>`).join('')}</select>
-      <select class="s-per"><option value="">الفترة</option>${SLOT_PERIODS.map(x => `<option>${x}</option>`).join('')}</select>
-      <input type="time" class="s-time" aria-label="الساعة"><button type="button" class="btn btn-danger btn-sm" aria-label="حذف">×</button>`;
-    row.querySelector('.s-day').value = v.day || ''; row.querySelector('.s-per').value = v.per || ''; row.querySelector('.s-time').value = v.time || '';
-    row.querySelector('button').onclick = () => row.remove();
-    document.getElementById(id).appendChild(row);
-  }
-  function slotText(row) {
-    const day = row.querySelector('.s-day').value, per = row.querySelector('.s-per').value, t = row.querySelector('.s-time').value;
-    let tm = '', p = per;
-    if (t) { const [H, M] = t.split(':').map(Number); tm = `${H % 12 || 12}:${String(M).padStart(2, '0')}`; if (!p) p = H < 12 ? 'صباحاً' : H < 15 ? 'ظهراً' : H < 18 ? 'عصراً' : 'مساءً'; }
-    return [day, tm, p].filter(Boolean).join(' ');
-  }
-  const slotsOf = id => Array.from(document.querySelectorAll('#' + id + ' .slot-row')).map(slotText).filter(Boolean);
-  function parseSlot(str) {
-    str = (str || '').trim(); const o = { day: '', per: '', time: '' };
-    const legacy = { 'الصبح': 'صباحاً', 'العصر': 'عصراً', 'الليل': 'مساءً', 'المغرب': 'مساءً', 'الظهر': 'ظهراً' };
-    if (legacy[str]) { o.per = legacy[str]; return o; }
-    SLOT_DAYS.forEach(d => { if (str.indexOf(d) === 0) o.day = d; });
-    SLOT_PERIODS.forEach(p => { if (str.indexOf(p) > -1) o.per = p; });
-    const m = str.match(/(\d{1,2}):(\d{2})/);
-    if (m) { let H = +m[1]; if ((o.per === 'عصراً' || o.per === 'مساءً') && H < 12) H += 12; else if (o.per === 'ظهراً' && H < 11) H += 12; o.time = `${String(H).padStart(2, '0')}:${m[2]}`; }
-    return o;
-  }
 
   // ===== مشاركة (روابط متعددة) =====
   function shareBlock(kind, rid, text, subject) {
@@ -2051,7 +1520,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     const file = csvFileInput.files[0], type = importType.value;
     if (!file) return alert('يرجى اختيار ملف أولاً.');
     if (/\.xlsx?$/i.test(file.name)) {
-      if (type !== 'Weddings') return alert('رفع Excel متاح لمناسبات الزواج فقط. للوفيات استخدم ملف CSV.');
       importStatus.textContent = 'جاري قراءة الملف...';
       try {
         await loadXlsxLib();
@@ -2126,7 +1594,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   }
   function logoutAdmin() {
     adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {}; adminData = { users: [], media: [], msgs: [] };
-    ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'adminDeathsBody', 'alerts', 'queue', 'adminMailBody'].forEach(id => { $(id).innerHTML = ''; });
+    ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'alerts', 'queue', 'adminMailBody'].forEach(id => { $(id).innerHTML = ''; });
     document.querySelectorAll('#panel details').forEach(d => { d.open = false; });
     adminCache.Weddings = []; adminLoginBox.style.display = 'block'; adminPassInput.value = ''; adminUserInput.value = ''; showAdminAlt('');
     paintBadge();
@@ -2151,7 +1619,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     };
   }
   function paintBadge() {
-    const tab = document.querySelectorAll('.tab-btn')[2];
+    const tab = document.querySelectorAll('.tab-btn')[1];
     let b = tab.querySelector('.badge-n'); if (!b) { b = document.createElement('b'); b.className = 'badge-n'; tab.appendChild(b); }
     const c = adminSession ? queueParts() : null, n = c ? c.req.length + c.users.length + c.resets.length + c.media + c.msg : 0;
     b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
@@ -2315,12 +1783,6 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     return new Promise(res => { dscResolve = res; $('dscCheck').checked = false; $('dscOk').disabled = true; openModal('dscModal'); });
   }
   function answerDisclaimer(ok) { closeModal('dscModal'); if (dscResolve) dscResolve(ok); dscResolve = null; }
-  async function guardImage(input) {
-    input.dataset.ok = '';
-    if (!input.files.length) return;
-    if (await askDisclaimer()) input.dataset.ok = '1'; else input.value = '';
-  }
-  const imageAccepted = id => { const el = $(id); return !el.files.length || el.dataset.ok === '1'; };
 
   // ===== حساب المستخدم =====
   let account = { state: 'guest', name: '' };
@@ -2451,12 +1913,11 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     const known = new Set(seen), fresh = rows.filter(r => r.rid && !known.has(r.rid));
     const pref = notifyPref();
     if (!fresh.length || !(pref === 'both' || pref === type)) return;
-    const isW = type === 'Weddings';
-    const title = isW ? '💍 مناسبة زواج جديدة' : '🏴 إعلان وفاة جديد';
-    const body = fresh.length === 1 ? (isW ? `${fresh[0].groom} / ${fresh[0].bride_father}` : fresh[0].name) : `${fresh.length} ${isW ? 'مناسبات' : 'إعلانات'} جديدة`;
+    const title = '💍 مناسبة زواج جديدة';
+    const body = fresh.length === 1 ? `${fresh[0].groom} / ${fresh[0].bride_father}` : `${fresh.length} مناسبات جديدة`;
     const bar = document.createElement('button');
     bar.type = 'button'; bar.className = 'notice'; bar.textContent = `${title}: ${body}`;
-    bar.onclick = () => { bar.remove(); switchTab(isW ? 'weddings' : 'deaths', document.querySelectorAll('.tab-btn')[isW ? 0 : 1]); };
+    bar.onclick = () => { bar.remove(); switchTab('weddings', document.querySelector('.tab-btn')); };
     $('notices').appendChild(bar);
     systemNotify(title, body);
   }
@@ -2573,14 +2034,12 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
     say('me', text); $('botText').value = '';
     const n = xlNorm(text);
     // البحث عن اسم في المناسبات
-    const words = n.split(' ').map(x => x.replace(/[؟?!.،]/g, '')).filter(x => x.length > 2 && !['متي', 'زواج', 'وين', 'اين', 'فاتحه', 'عزاء', 'وفاه', 'مناسبه', 'ابحث', 'عن'].includes(x));
+    const words = n.split(' ').map(x => x.replace(/[؟?!.،]/g, '')).filter(x => x.length > 2 && !['متي', 'زواج', 'وين', 'اين', 'مناسبه', 'ابحث', 'عن'].includes(x));
     const hit = rec => words.length && words.every(x => xlNorm(rec).indexOf(x) > -1);
     const ws = weddingsData.filter(w => hit(w.groom + ' ' + w.bride_father)).slice(0, 4);
-    const ds = deathsData.filter(d => hit(d.name)).slice(0, 4);
-    if (ws.length || ds.length) {
+    if (ws.length) {
       const box = document.createElement('div'); box.className = 'chips';
       ws.forEach(w => box.appendChild(chipBtn(`💍 ${w.groom} — ${w.date}`, () => { closeModal('botModal'); openWeddingDetail(w); })));
-      ds.forEach(d => box.appendChild(chipBtn(`🏴 ${d.name}`, () => { closeModal('botModal'); viewDeaths = [d]; showDeathDetails(0); })));
       return say('bot', 'وجدت التالي:', box);
     }
     const found = HELP.filter(h => h.k.some(k => n.indexOf(xlNorm(k)) > -1))[0];
@@ -2656,7 +2115,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
       await loadEncryptLib();
       const res = await callApi('exportData', [adminSession.pass]);
       const wb = await XlsxPopulate.fromBlankAsync();
-      const names = { Weddings: 'الزواجات', Deaths: 'الوفيات', Users: 'المستخدمون', Messages: 'الرسائل' };
+      const names = { Weddings: 'الزواجات', Users: 'المستخدمون', Messages: 'الرسائل' };
       Object.keys(names).forEach((k, i) => {
         const ws = i ? wb.addSheet(names[k]) : wb.sheet(0).name(names[k]);
         ws.rightToLeft(true);
@@ -2741,9 +2200,7 @@ header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
   // ===== تشغيل الإضافات =====
   function initExtras() {
     $('wMapBox').innerHTML = mapField('wMap', 'موقع المناسبة على الخريطة (اختياري)');
-    $('dMapBox').innerHTML = mapField('dFuneralMap', 'موقع التشييع (اختياري)') + mapField('dMenMap', 'موقع فاتحة الرجال (اختياري)') + mapField('dWomenMap', 'موقع فاتحة النساء (اختياري)');
-    ['dPhoto'].forEach(id => $(id).addEventListener('change', e => guardImage(e.target)));
-    ['weddingForm', 'deathForm'].forEach(id => $(id).addEventListener('reset', () => $(id).querySelectorAll('input[type=file]').forEach(f => f.dataset.ok = '')));
+    ['weddingForm'].forEach(id => $(id).addEventListener('reset', () => $(id).querySelectorAll('input[type=file]').forEach(f => f.dataset.ok = '')));
     if (isStandalone() || (window.google.script.host)) $('installBtn').style.display = 'none';
     paintAccount(); refreshAccount();
   }
