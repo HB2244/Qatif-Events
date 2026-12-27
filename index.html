@@ -315,6 +315,8 @@ body.ui-no-num #tab-weddings .table-wrap thead th:first-child, body.ui-no-num #t
 .favbtn.on{color:#dc2626}
 @media (max-width:340px){ .sbar select{flex-basis:6.5rem} }
 #tab-weddings{max-width:680px;margin-inline:auto}
+.favseg{margin:0 0 .4rem}
+.favseg .seg-btn{padding:.35rem;min-height:38px}
   </style>
 </head>
 <body class="wedding-theme">
@@ -344,7 +346,7 @@ body.ui-no-num #tab-weddings .table-wrap thead th:first-child, body.ui-no-num #t
     <div id="more" hidden>
       <div class="toolbar">
         <div class="filters">
-          <label class="check-inline full"><input type="checkbox" id="favOnlyCheck" onchange="toggleMenu(false); renderWeddings()"> ❤ المفضلة فقط</label>
+          
           <div class="seg full"><button type="button" id="segUp" class="seg-btn active" onclick="toggleMenu(false); setWMode(false)">📅 القادمة</button><button type="button" id="segPast" class="seg-btn" onclick="toggleMenu(false); setWMode(true)">🗂 الأرشيف (السابقة)</button></div>
           <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
           <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
@@ -358,6 +360,11 @@ body.ui-no-num #tab-weddings .table-wrap thead th:first-child, body.ui-no-num #t
         <button type="button" class="btn btn-primary" id="uiBtn" onclick="openUi()">🎨 خصّص واجهتي</button>
       </div>
     </div>
+    <div class="seg favseg">
+      <button type="button" id="favAll" class="seg-btn active" onclick="setFavOnly(false)">كل المناسبات</button>
+      <button type="button" id="favMine" class="seg-btn" onclick="setFavOnly(true)">❤ المفضلة</button>
+    </div>
+    <input type="checkbox" id="favOnlyCheck" hidden>
     <div id="showing" hidden></div>
     <div class="table-wrap">
       <table>
@@ -3191,6 +3198,7 @@ var qrcode = function() {
       matchPlace(w, place) && (!favOnly || favorites.includes(w.id)) && (past ? isPast(w) : !isPast(w)) && (!q || xlNorm([w.groom, w.bride_father, w.place_name, w.town].join(' ')).indexOf(xlNorm(q)) > -1)
     ).sort(past ? (a, b) => evSort(b, a) : (a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); });
 
+    if (!list.length && favOnly && !q && !place) { window._viewWeddings = []; tbody.innerHTML = '<tr><td colspan="3" class="empty">لا توجد مناسبات في المفضلة هنا. ارجع إلى «كل المناسبات» واضغط ♡ بجنب المناسبة.</td></tr>'; return; }
     if (!list.length) { tbody.innerHTML = `<tr><td colspan="3" class="empty">${past ? 'لا توجد مناسبات منتهية في الأرشيف.' : 'لا توجد مناسبات قادمة مطابقة. تصفّح «الأرشيف» لرؤية المنتهية.'} (المحمّل من الخادم: ${weddingsData.length})</td></tr>`; return; }
 
     const sig = [place, past, favOnly, q].join('|'); if (sig !== window._wSig) { window._wSig = sig; window._wLimit = 80; }
@@ -3215,8 +3223,11 @@ var qrcode = function() {
     const t = dayHeader(date, time).replace(/\s*١٤[٤-٥][٠-٩]\s*هـ/, '');
     return past ? t : t.replace(/\s*٢٠[٠-٩]{2}(?=\s*م?\))/, '');
   }
+  function setFavOnly(v) { $('favOnlyCheck').checked = v; renderWeddings(); }
   function paintShowing() {
-    const on = [window._wPast && 'الأرشيف', $('placeFilter').value.slice(2), $('favOnlyCheck').checked && 'المفضلة'].filter(Boolean);
+    const fav = $('favOnlyCheck').checked;
+    $('favAll').classList.toggle('active', !fav); $('favMine').classList.toggle('active', fav);
+    const on = [window._wPast && 'الأرشيف', $('placeFilter').value.slice(2)].filter(Boolean);
     $('showing').hidden = !on.length;
     $('showing').innerHTML = on.length ? `تعرض: <strong>${on.map(esc).join(' • ')}</strong> <button type="button" class="linkbtn" onclick="showAll()">رجوع لكل المناسبات القادمة</button>` : '';
   }
@@ -3488,6 +3499,13 @@ var qrcode = function() {
     groups.forEach(g => { const d = new Date(g.date + 'T12:00:00'); const a = parts(d, 'islamic-umalqura').month, b = parts(d, 'gregory').month; if (a && hm.indexOf(a) < 0) hm.push(a); if (b && gm.indexOf(b) < 0) gm.push(b); });
     bar(0, TH, '#2e7d32', `مناسبات وأفراح القطيف - ${hy}هـ / ${gy}م`, 21);
     bar(TH, SH, '#6b8e23', `${hm.join(' - ')} / ${gm.join(' - ')}`, 17);
+    // شعار HB يسار الترويسة
+    const logo = document.querySelector('header .hb-logo');
+    if (logo && logo.complete && logo.naturalWidth) {
+      const lh = 62, lw = Math.round(lh * logo.naturalWidth / logo.naturalHeight), lx = 16, ly = (TH + SH - lh) / 2;
+      c.fillStyle = '#fff'; c.fillRect(lx - 6, ly - 4, lw + 12, lh + 8);
+      c.drawImage(logo, lx, ly, lw, lh);
+    }
     let y = TH + SH;
     c.fillStyle = '#a9d8a4'; c.fillRect(0, y, W, HH);
     ['م', 'صاحب المناسبة', 'المكان', 'البلد', 'اليوم', 'هـ', 'م'].forEach((t, k) => center(t, k, y, HH, { bold: true, size: 15, color: '#14401a' }));
