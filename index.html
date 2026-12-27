@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#059669">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="أفراح وأتراح">
+  <meta name="apple-mobile-web-app-title" content="أفراح القطيف">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" href="icons/icon-192.png">
-  <title>أفراح وأتراح القطيف</title>
+  <title>أفراح القطيف</title>
   <style>
     :root { --primary:#059669; --dark:#064e3b; --gray:#64748b; --border:#a7f3d0; --bg:#f0fdf4; --card:#fff; --success:#15803d; --danger:#b91c1c; --head:#d1fae5; --headtxt:#065f46; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -186,8 +186,8 @@
 
     .soc-sec { margin-top:1.1rem; padding-top:.9rem; border-top:1px solid var(--border); }
     .soc-sec h4 { margin-bottom:.6rem; }
-    .share-row { display:flex; flex-wrap:wrap; gap:.5rem; }
-    .share-row a.btn { text-decoration:none; }
+    .act-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .act-row a.btn { text-decoration:none; }
     .cm { padding:.65rem .8rem; border-radius:10px; background:rgba(127,127,127,.10); margin-bottom:.5rem; }
     .cm p { margin-top:.2rem; }
     .chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0; }
@@ -248,51 +248,130 @@
     .notice { display:block; width:100%; text-align:right; border:1px solid #e3cf8f; background:#fbf3d9; color:#3f2f05; border-radius:10px; padding:.7rem; margin-bottom:.5rem; font-size:.95rem; cursor:pointer; }
     .cm.me { margin-inline-start:2.5rem; border:1px solid var(--border); }
     .modal-box input[type=password], .modal-box input[type=tel] { width:100%; }
+
+    /* ===== الإصدار 16: التصميم البسيط ===== */
+.sbar{display:flex;gap:.4rem;margin:.4rem 0}
+.sbar input{flex:1;min-width:0;margin:0}
+.sbar .btn{flex:0 0 auto;white-space:nowrap;margin:0;padding:.4rem .8rem}
+#more .quick{margin:0 0 .5rem}
+#more{margin-bottom:.6rem}
+#showing{margin:.2rem 0 .4rem;font-size:.9rem;text-align:center}
+/* جدول حقيقي على كل المقاسات */
+#tab-weddings .table-wrap{background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+#tab-weddings .table-wrap table{display:table !important;width:100%;table-layout:fixed;border-collapse:collapse}
+#tab-weddings .table-wrap thead{display:table-header-group !important}
+#tab-weddings .table-wrap tbody{display:table-row-group !important}
+#tab-weddings .table-wrap tr{display:table-row !important;margin:0 !important;padding:0 !important}
+#tab-weddings .table-wrap th,#tab-weddings .table-wrap td{display:table-cell !important;padding:.45rem .4rem !important;text-align:right !important;vertical-align:middle;font-size:.9rem;line-height:1.45;overflow-wrap:break-word;width:auto}
+#tab-weddings .table-wrap td::before{display:none !important}
+#tab-weddings .table-wrap td[colspan]{text-align:center !important}
+#tab-weddings .table-wrap tr.day-row td{font-size:.85rem;font-weight:bold;padding:.35rem !important}
+#tab-weddings .table-wrap th:nth-child(1),#tab-weddings .table-wrap tr.ev td:nth-child(1){width:2rem;text-align:center !important;opacity:.7}
+#tab-weddings .table-wrap th:nth-child(3),#tab-weddings .table-wrap tr.ev td:nth-child(3){width:36%}
+#tab-weddings .table-wrap th:nth-child(1){opacity:1}
+#tab-weddings .table-wrap tr.ev td:nth-child(2) div{display:block !important;text-align:right !important;width:100% !important}
+#tab-weddings .table-wrap tr.ev td:nth-child(2) strong{display:block}
+#tab-weddings .table-wrap tr.ev td:nth-child(2) span{font-size:.8rem;opacity:.8}
+#tab-weddings .table-wrap tr.ev td:nth-child(3) small{display:block;opacity:.7}
+/* صفوف متباينة */
+body tr.ev.t0, body tr.ev.t2, body tr.ev.t4, body tr.ev.t0 td, body tr.ev.t2 td, body tr.ev.t4 td{background:#ffffff !important}
+body tr.ev.t1, body tr.ev.t3, body tr.ev.t5, body tr.ev.t1 td, body tr.ev.t3 td, body tr.ev.t5 td{background:#bfe3cf !important}
+body tr.ev{border-bottom:3px solid #0f5a43 !important}
+body.mourning-theme tr.ev.t0, body.mourning-theme tr.ev.t2, body.mourning-theme tr.ev.t4, body.mourning-theme tr.ev.t0 td, body.mourning-theme tr.ev.t2 td, body.mourning-theme tr.ev.t4 td{background:#121215 !important}
+body.mourning-theme tr.ev.t1, body.mourning-theme tr.ev.t3, body.mourning-theme tr.ev.t5, body.mourning-theme tr.ev.t1 td, body.mourning-theme tr.ev.t3 td, body.mourning-theme tr.ev.t5 td{background:#303038 !important}
+body.mourning-theme tr.ev{border-bottom:3px solid #71717a !important}
+.notice-send{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:8px;padding:.6rem .8rem;margin-bottom:.8rem;font-size:.9rem}
+.maplink{display:block;margin-top:.4rem;font-weight:bold;font-size:.9rem;color:#1d4ed8}
+.mourning-theme .maplink, #deathModal .maplink{color:#93c5fd}
+.hint{font-size:.8rem;opacity:.75;margin-top:.25rem}
+.pq{background:#fff;border:1px solid #cbd5e1;border-right:5px solid #f59e0b;border-radius:10px;padding:.8rem;margin-bottom:.6rem;color:#0f172a}
+.pq .acts{display:flex;gap:.4rem;margin-top:.6rem}.pq .acts button{flex:1}
+#panel details{background:#fff;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:.5rem;color:#0f172a}
+#panel summary{padding:.85rem;font-weight:bold;cursor:pointer}
+#panel details>.admin-card{display:block !important;border:0;box-shadow:none;margin:0}
+input[type=email]{width:100%;padding:.7rem .8rem;border:1px solid var(--border);border-radius:8px;font:inherit;text-align:right}
+/* بلا إطارات بين الصفوف */
+body tbody tr.ev, body tbody tr.ev td, body tbody tr.day-row, body tbody tr.day-row td{border:0 !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important}
+body.wedding-theme{--primary:#2a8463;--border:#dbeee3;--head:#e8f6ee;--headtxt:#1f6b50}
+body.wedding-theme header{background:linear-gradient(135deg,#247a5a,#3c9c78)}
+body.wedding-theme tr.ev.t1, body.wedding-theme tr.ev.t3, body.wedding-theme tr.ev.t5, body.wedding-theme tr.ev.t1 td, body.wedding-theme tr.ev.t3 td, body.wedding-theme tr.ev.t5 td{background:#e2f4e9 !important}
+.badge-n{display:inline-block;min-width:1.4rem;padding:0 .35rem;border-radius:999px;background:#dc2626;color:#fff;font-size:.75rem;line-height:1.4rem;text-align:center;margin-inline-start:.3rem}
+.alerts{background:#fff;color:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem}
+.al-row{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;border-top:1px solid #e2e8f0;padding:.55rem 0;font:inherit;color:inherit;cursor:pointer}
+.chips{display:flex;gap:.8rem;flex-wrap:wrap;margin:.4rem 0}
+.pq a.btn{flex:1;text-decoration:none;text-align:center}
+#panel .admin-card{color:#0f172a}
+.tab-btn{position:relative}
+.tab-btn .badge-n{position:absolute;top:2px;left:22%;margin:0}
+.modal-box .filters #cfYes{color:#fff}
+.linkbtn{background:none;border:0;color:#1d4ed8;text-decoration:underline;cursor:pointer;font:inherit;padding:.2rem}
+.pk-list{max-height:250px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;margin:.4rem 0;background:#fff;color:#111827}
+.pk-head{position:sticky;top:0;background:#e5e7eb;padding:.35rem .7rem;font-weight:bold;font-size:.85rem}
+.pk-head.mine{background:#cdeedb;color:#14532d}
+.pk-item{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #f1f5f9;padding:.55rem .7rem;font:inherit;color:inherit;cursor:pointer}
+.pk-empty{padding:.5rem .7rem}
+.pk-chosen{justify-content:space-between;align-items:center;gap:.5rem;border:2px solid var(--primary);border-radius:8px;padding:.5rem .7rem}
+@media (max-width:720px){ body .table-wrap{border-radius:10px;overflow:hidden} body tr.ev td{padding-top:.3rem;padding-bottom:.3rem} body tr.ev{padding:.45rem 0} }
+body.wedding-theme header{background:linear-gradient(135deg,#247a5a,#3c9c78)}
+header{padding-top:.4rem !important;padding-bottom:.4rem !important}
+header h1{font-size:1.05rem !important;margin:0}
+header .hb-logo{height:30px !important}
+#adminAlt form, #adminLoginForm{text-align:right}
+.pq .acts{flex-wrap:wrap}
+header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
+#tab-weddings{padding-bottom:4.5rem}
+.pq .acts .btn{flex:1 1 40%}
+#panel details[hidden]{display:none}
+#panel summary{list-style-position:inside}
+
   </style>
 </head>
 <body class="wedding-theme">
 
 <header>
   <button type="button" id="installBtn" class="install-btn" onclick="installApp()">📲 تثبيت</button>
-  <h1>أفراح وأتراح القطيف</h1>
+  <h1>أفراح القطيف</h1>
   <img class="hb-logo" alt="HB" src="data:image/png;base64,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">
 </header>
 
 <div class="container">
   <nav class="tabs">
     <button class="tab-btn active" onclick="switchTab('weddings', this)"><span class="ic">💍</span><span>مناسبات الزواج</span></button>
-    <button class="tab-btn" onclick="switchTab('deaths', this)"><span class="ic">🏴</span><span>الوفيات</span></button>
+    <button class="tab-btn" hidden style="display:none" onclick="switchTab('deaths', this)"><span class="ic">🏴</span><span>الوفيات</span></button>
     <button class="tab-btn" onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
   </nav>
 
   <div id="notices" aria-live="polite"></div>
-  <div class="quick">
-    <button type="button" class="btn btn-outline" onclick="openAccount()">👤 <span id="accountBtnText">دخول / تسجيل</span></button>
-    <button type="button" class="btn btn-outline" onclick="openNotify()">🔔 التنبيهات</button>
-    <button type="button" class="btn btn-outline" onclick="openContact()">✉️ تواصل معنا</button>
-  </div>
 
   <!-- ===== مناسبات الزواج ===== -->
   <div id="tab-weddings" class="tab-content active">
-    <div class="joy-banner">🌿 بارك الله لهما وبارك عليهما وجمع بينهما في خير 🌿</div>
-    <div class="toolbar">
-      <button class="btn btn-primary btn-block" onclick="openWeddingForm()">➕ إضافة مناسبة زواج جديدة</button>
-      <div class="filters">
-        <label class="check-inline full"><input type="checkbox" id="favOnlyCheck" onchange="renderWeddings()"> ❤ المفضلة فقط</label>
-        <div class="seg full"><button type="button" id="segUp" class="seg-btn active" onclick="setWMode(false)">📅 القادمة</button><button type="button" id="segPast" class="seg-btn" onclick="setWMode(true)">🗂 الأرشيف (السابقة)</button></div>
-        <input type="text" id="wSearch" class="full" placeholder="🔍 ابحث بالاسم أو المكان" oninput="renderWeddings()">
-        <select id="filterWeddingTown" class="full" onchange="renderWeddings()"><option value="">جميع البلدان</option></select>
-        <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
-        <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
-        <button type="button" class="btn btn-outline full" onclick="openMine()">📋 طلباتي (تعديل ما أرسلته)</button>
+    <div class="sbar">
+      <input type="text" id="wSearch" placeholder="🔍 ابحث" oninput="renderWeddings()">
+      <button type="button" class="btn btn-primary" onclick="openWeddingForm()">➕ إضافة</button>
+      <button type="button" id="menuBtn" class="btn btn-outline" aria-label="المزيد" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </div>
+    <div id="more" hidden>
+      <div class="toolbar">
+        <div class="filters">
+          <label class="check-inline full"><input type="checkbox" id="favOnlyCheck" onchange="toggleMenu(false); renderWeddings()"> ❤ المفضلة فقط</label>
+          <div class="seg full"><button type="button" id="segUp" class="seg-btn active" onclick="toggleMenu(false); setWMode(false)">📅 القادمة</button><button type="button" id="segPast" class="seg-btn" onclick="toggleMenu(false); setWMode(true)">🗂 الأرشيف (السابقة)</button></div>
+          <select id="filterWeddingTown" class="full" onchange="toggleMenu(false); renderWeddings()"><option value="">جميع البلدان</option></select>
+          <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
+          <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
+          <button type="button" class="btn btn-outline full" onclick="openMine()">📋 طلباتي (تعديل ما أرسلته)</button>
+        </div>
+      </div>
+      <div class="quick">
+        <button type="button" class="btn btn-outline" onclick="openAccount()">👤 <span id="accountBtnText">دخول / تسجيل</span></button>
+        <button type="button" class="btn btn-outline" onclick="openNotify()">🔔 التنبيهات</button>
+        <button type="button" class="btn btn-outline" onclick="openContact()">✉️ تواصل معنا</button>
       </div>
     </div>
+    <div id="showing" hidden></div>
     <div class="table-wrap">
       <table>
-        <thead><tr>
-          <th style="width:55px;">مفضلة</th><th style="width:40px;">م</th><th>صاحب المناسبة</th><th>المكان</th><th>البلد</th>
-        </tr></thead>
-        <tbody id="weddingsTableBody"><tr><td colspan="5" class="empty">جاري التحميل...</td></tr></tbody>
+        <thead><tr><th>م</th><th>صاحب المناسبة</th><th>المكان</th></tr></thead>
+        <tbody id="weddingsTableBody"><tr><td colspan="3" class="empty">جاري التحميل...</td></tr></tbody>
       </table>
     </div>
     <p class="sub" style="text-align:center;margin-top:.5rem;">اضغط على أي مناسبة لعرض تفاصيلها وبطاقتها وألبومها</p>
@@ -323,9 +402,14 @@
   <div id="tab-admin" class="tab-content">
     <div id="adminLoginBox" class="admin-card" style="max-width:420px;margin:1.5rem auto;text-align:center;">
       <h3 style="margin-bottom:1rem;">دخول الإدارة</h3>
-      <div class="form-group"><input type="password" id="adminPassInput" placeholder="كلمة مرور المدير العام أو الثانوي"></div>
-      <div class="form-group" id="adminCodeBox" style="display:none;"><input type="text" id="adminCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>
-      <button class="btn btn-primary btn-block" onclick="loginAdmin()">تسجيل الدخول</button>
+      <form id="adminLoginForm" onsubmit="event.preventDefault(); loginAdmin()">
+        <div class="form-group"><label>اسم المستخدم</label><input type="text" id="adminUserInput" autocomplete="username" dir="ltr" required></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPassInput" autocomplete="current-password" required></div>
+        <div class="form-group" id="adminCodeBox" style="display:none;"><input type="text" id="adminCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>
+        <button class="btn btn-primary btn-block">تسجيل الدخول</button>
+        <p style="margin-top:.6rem;"><button type="button" class="linkbtn" onclick="adminForgotStart()">نسيت كلمة المرور؟</button></p>
+      </form>
+      <div id="adminAlt"></div>
     </div>
 
     <div id="adminDashboard" style="display:none;">
@@ -334,30 +418,72 @@
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">خروج</button>
       </div>
 
+      <div id="alerts"></div>
+      <div id="queue"></div>
+      <h3 style="margin:1.2rem 0 .6rem;">⚙ لوحة تحكم المدير</h3>
+      <div id="panel">
+        <details id="dW">
+          <summary>💍 كل مناسبات الزواج (بحث وتعديل)</summary>
       <div class="admin-card">
-        <h4>🩺 فحص حالة البيانات</h4>
-        <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">يعرض عدد السجلات وقيم عمود الحالة في الشيت للتأكد من الاعتماد.</p>
-        <button class="btn btn-outline btn-block" onclick="runDiagnose()">تشغيل الفحص</button>
-        <button class="btn btn-outline btn-block" style="margin-top:.5rem;" onclick="runRepair()">🔧 إصلاح السجلات القديمة (تفعيل الألبوم والتعليقات والروابط لها)</button>
-        <pre id="diagOut" style="white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;margin-top:.6rem;"></pre>
+        <input type="text" id="adminSearchW" placeholder="🔍 ابحث بالاسم أو المكان في كل السجلات" oninput="renderAdminWeddings()" style="margin-bottom:.4rem;">
+        <p id="adminWMeta" class="sub" style="margin-bottom:.6rem;"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>الحالة</th><th>صاحب المناسبة</th><th>المكان والبلد</th><th>التاريخ</th><th>رافع الطلب (سرّي)</th><th>الإجراءات</th></tr></thead>
+          <tbody id="adminWeddingsBody"></tbody>
+        </table></div>
       </div>
-
-      <div id="superImportSection" class="admin-card" style="display:none;">
-        <h4>📥 رفع المعلومات عن طريق ملف (CSV)</h4>
-        <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">اختر نوع السجل ثم ارفع الملف ليُضاف ويُعتمد مباشرة.</p>
-        <div class="filters">
-          <select id="importType" class="full"><option value="Weddings">مناسبات الزواج (Excel أو CSV)</option><option value="Deaths">سجل الوفيات (CSV)</option></select>
-          <input type="file" id="csvFileInput" accept=".csv,.xlsx,.xls,text/csv" class="full">
-          <p id="importStatus" class="sub full"></p>
-          <button class="btn btn-success full" onclick="handleCSVUpload()">رفع واستيراد الملف</button>
-        </div>
+        </details>
+        <details id="dUsers">
+          <summary>🪪 المستخدمون المسجلون</summary>
+      <div id="adminUsersCard" class="admin-card" style="display:none;">
+        <p class="sub" style="margin:.4rem 0 .8rem;">تأكد من صاحب الرقم (باتصال أو واتساب) قبل التوثيق.</p>
+        <div id="adminUsersList"></div>
       </div>
-
+        </details>
+        <details id="dMedia">
+          <summary>📷 صور وفيديوهات الألبوم</summary>
+      <div id="adminMediaCard" class="admin-card" style="display:none;">
+        <p class="sub" style="margin:.4rem 0 .8rem;">ما يرفعه الزوار لا يظهر إلا بعد اعتماده هنا.</p>
+        <div id="adminMediaList"></div>
+      </div>
+        </details>
+        <details id="dMsg">
+          <summary>✉️ رسائل التواصل</summary>
+      <div id="adminMsgCard" class="admin-card" style="display:none;">
+        <div id="adminMsgList"></div>
+      </div>
+        </details>
+        <details id="dCm">
+          <summary>💬 التعليقات</summary>
+      <div id="adminCommentsCard" class="admin-card" style="display:none;">
+        <p class="sub" style="margin:.4rem 0 .8rem;">الإعداد يشمل كل المناسبات، ويمكنك قفل التعليقات على مناسبة واحدة من زر «🔒» في جدولها.</p>
+        <div class="filters"><select id="cmMode" class="full"><option value="open">مفتوحة (تظهر فوراً)</option><option value="moderated">تظهر بعد موافقة المدير</option><option value="off">مغلقة للجميع</option></select>
+        <button class="btn btn-primary full" onclick="saveCmMode()">حفظ الإعداد</button></div>
+        <div id="adminCmList" style="margin-top:.8rem;"></div>
+      </div>
+        </details>
+        <details id="dMail">
+          <summary>📧 بريد التنبيهات</summary>
+      <div class="admin-card">
+        <div id="adminMailBody"></div>
+      </div>
+        </details>
+        <details id="dPass">
+          <summary>🔑 تغيير كلمة المرور</summary>
+      <div class="admin-card">
+        <form onsubmit="changeAdminPass(event)">
+          <div class="form-group"><input type="password" id="acur" placeholder="كلمة المرور الحالية" autocomplete="current-password" required></div>
+          <div class="form-group"><input type="password" id="an1" placeholder="الجديدة (8 أحرف على الأقل، وللمدير العام 10)" autocomplete="new-password" required></div>
+          <div class="form-group"><input type="password" id="an2" placeholder="أعد الجديدة" autocomplete="new-password" required></div>
+          <button class="btn btn-primary btn-block">تغيير كلمة المرور</button></form>
+      </div>
+        </details>
+        <details id="dSubs">
+          <summary>👥 المديرون وصلاحياتهم</summary>
       <div id="superSubAdminsSection" class="admin-card" style="display:none;">
-        <h4>👥 إضافة مدير ثانوي بصلاحيات محددة</h4>
         <div class="form-grid" style="margin-top:.8rem;">
-          <input type="text" id="subAdminName" placeholder="اسم المدير الثانوي">
-          <input type="text" id="subAdminPass" placeholder="كلمة المرور الخاصة به">
+          <input type="text" id="subAdminName" placeholder="اسم المستخدم للمدير الجديد">
+          <input type="text" id="subAdminPass" placeholder="كلمة مروره (8 أحرف على الأقل)">
         </div>
         <div class="check-group" style="margin:.6rem 0;">
           <label><input type="checkbox" value="approve" class="sub-perm" checked> اعتماد المناسبات</label>
@@ -372,62 +498,53 @@
         <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير الثانوي</button>
         <div id="subAdminsList" style="margin-top:1rem;"></div>
       </div>
-
+        </details>
+        <details id="dTotp">
+          <summary>🔐 التحقق بخطوتين</summary>
       <div id="totpCard" class="admin-card" style="display:none;">
-        <h4>🔐 التحقق بخطوتين للمدير العام</h4>
         <div id="totpBody" style="margin-top:.6rem;"></div>
       </div>
-
-      <div id="adminUsersCard" class="admin-card" style="display:none;">
-        <h4>🪪 المستخدمون المسجلون</h4>
-        <p class="sub" style="margin:.4rem 0 .8rem;">تأكد من صاحب الرقم (باتصال أو واتساب) قبل التوثيق.</p>
-        <div id="adminUsersList"></div>
+        </details>
+        <details id="dImport">
+          <summary>📥 رفع ملف (Excel أو CSV)</summary>
+      <div id="superImportSection" class="admin-card" style="display:none;">
+        <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">اختر نوع السجل ثم ارفع الملف ليُضاف ويُعتمد مباشرة.</p>
+        <div class="filters">
+          <select id="importType" class="full"><option value="Weddings">مناسبات الزواج (Excel أو CSV)</option></select>
+          <input type="file" id="csvFileInput" accept=".csv,.xlsx,.xls,text/csv" class="full">
+          <p id="importStatus" class="sub full"></p>
+          <button class="btn btn-success full" onclick="handleCSVUpload()">رفع واستيراد الملف</button>
+        </div>
       </div>
-
-      <div id="adminMsgCard" class="admin-card" style="display:none;">
-        <h4 style="margin-bottom:.8rem;">✉️ رسائل التواصل</h4>
-        <div id="adminMsgList"></div>
-      </div>
-
+        </details>
+        <details id="dExport">
+          <summary>💾 نسخة احتياطية</summary>
       <div id="adminExportCard" class="admin-card" style="display:none;">
-        <h4>💾 نسخة احتياطية (Excel مشفر)</h4>
-        <p class="sub" style="margin:.4rem 0 .8rem;">تشمل الزواجات والوفيات والمستخدمين والرسائل (بدون الصور وكلمات المرور). يطلب Excel كلمة المرور عند فتح الملف.</p>
+        <p class="sub" style="margin:.4rem 0 .8rem;">تشمل الزواجات والمستخدمين والرسائل (بدون الصور وكلمات المرور). يطلب Excel كلمة المرور عند فتح الملف.</p>
         <div class="form-group"><label>كلمة مرور الملف (10 أحرف على الأقل)</label><input type="password" id="expPass" autocomplete="new-password"></div>
         <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" id="expPass2" autocomplete="new-password"></div>
         <button type="button" id="expBtn" class="btn btn-success btn-block" onclick="exportBackup()">تصدير وتنزيل</button>
         <p id="expStatus" class="sub"></p>
       </div>
-
-      <div id="adminMediaCard" class="admin-card" style="display:none;">
-        <h4>📷 إدارة صور وفيديوهات الألبوم</h4>
-        <p class="sub" style="margin:.4rem 0 .8rem;">ما يرفعه الزوار لا يظهر إلا بعد اعتماده هنا.</p>
-        <div id="adminMediaList"></div>
-      </div>
-
-      <div id="adminCommentsCard" class="admin-card" style="display:none;">
-        <h4>💬 إدارة التعليقات</h4>
-        <p class="sub" style="margin:.4rem 0 .8rem;">الإعداد يشمل كل المناسبات، ويمكنك قفل التعليقات على مناسبة واحدة من زر «🔒» في جدولها.</p>
-        <div class="filters"><select id="cmMode" class="full"><option value="open">مفتوحة (تظهر فوراً)</option><option value="moderated">تظهر بعد موافقة المدير</option><option value="off">مغلقة للجميع</option></select>
-        <button class="btn btn-primary full" onclick="saveCmMode()">حفظ الإعداد</button></div>
-        <div id="adminCmList" style="margin-top:.8rem;"></div>
-      </div>
-
+        </details>
+        <details id="dDiag">
+          <summary>🩺 فحص حالة البيانات</summary>
       <div class="admin-card">
-        <h4 style="margin-bottom:.8rem;">💍 إدارة طلبات مناسبات الزواج</h4>
-        <input type="text" id="adminSearchW" placeholder="🔍 ابحث بالاسم أو المكان في كل السجلات" oninput="renderAdminWeddings()" style="margin-bottom:.4rem;">
-        <p id="adminWMeta" class="sub" style="margin-bottom:.6rem;"></p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>الحالة</th><th>صاحب المناسبة</th><th>المكان والبلد</th><th>التاريخ</th><th>رافع الطلب (سرّي)</th><th>الإجراءات</th></tr></thead>
-          <tbody id="adminWeddingsBody"></tbody>
-        </table></div>
+        <p style="font-size:.88rem;color:var(--gray);margin:.4rem 0 .8rem;">يعرض عدد السجلات وقيم عمود الحالة في الشيت للتأكد من الاعتماد.</p>
+        <button class="btn btn-outline btn-block" onclick="runDiagnose()">تشغيل الفحص</button>
+        <button class="btn btn-outline btn-block" style="margin-top:.5rem;" onclick="runRepair()">🔧 إصلاح السجلات القديمة (تفعيل الألبوم والتعليقات والروابط لها)</button>
+        <pre id="diagOut" style="white-space:pre-wrap;direction:ltr;text-align:left;font-size:.8rem;margin-top:.6rem;"></pre>
       </div>
-
+        </details>
+      </div>
+      <div hidden>
       <div class="admin-card">
         <h4 style="margin-bottom:.8rem;">🏴 إدارة طلبات الوفيات</h4>
         <div class="table-wrap"><table>
           <thead><tr><th>الحالة</th><th>اسم المتوفى/ة</th><th>البلدة</th><th>تاريخ الوفاة</th><th>المُبلّغ (سرّي)</th><th>الإجراءات</th></tr></thead>
           <tbody id="adminDeathsBody"></tbody>
         </table></div>
+      </div>
       </div>
     </div>
   </div>
@@ -437,14 +554,22 @@
 <div id="weddingModal" class="modal"><div class="modal-box">
   <div class="modal-header"><h3 id="weddingModalTitle">💍 إضافة مناسبة زواج جديدة</h3><button class="close-btn" onclick="closeModal('weddingModal')">&times;</button></div>
   <form id="weddingForm" onsubmit="submitWedding(event)">
+    <div class="notice-send">📨 سيُرسل طلبك إلى الإدارة، ولن يُنشر إلا بعد اعتماده والموافقة عليه.</div>
     <div class="form-grid">
-      <div class="form-group"><label>اسم العريس الثلاثي *</label><input type="text" id="wGroom" required></div>
-      <div class="form-group"><label>اسم والد العروس الثلاثي *</label><input type="text" id="wBrideFather" required></div>
-      <div class="form-group"><label>البلد *</label><select id="wTown" required data-other="wTownOther" onchange="onCombo(this)"></select><input type="text" id="wTownOther" placeholder="اكتب اسم البلد" style="display:none;margin-top:.4rem;"></div>
+      <div class="form-group"><label>اسم العريس الثلاثي *</label><input type="text" id="wGroom" required placeholder="مثال: علي حسن أحمد آل فلان"></div>
+      <div class="form-group"><label>صفة العروس *</label><select id="wBridePrefix"><option>كريمة الحاج</option><option>كريمة الحاج المرحوم</option><option>كريمة السيد</option><option>كريمة السيد المرحوم</option><option value="">بدون (كما أكتبها)</option></select><p class="hint">اختر «المرحوم» إذا كان والد العروس متوفى</p></div>
+      <div class="form-group"><label>اسم والد العروس الثلاثي *</label><input type="text" id="wBrideFather" required placeholder="الاسم الثلاثي لوالد العروس"></div>
+      <div class="form-group"><label>البلد *</label><select id="wTown" required data-other="wTownOther" onchange="onCombo(this); townChanged()"></select><input type="text" id="wTownOther" placeholder="اكتب اسم البلد" style="display:none;margin-top:.4rem;" onchange="townChanged()"></div>
       
       <div class="form-group"><label>اسم المكان *</label>
-        <select id="wPlaceSelect" required data-other="wPlaceOther" onchange="onCombo(this)"></select>
-        <input type="text" id="wPlaceOther" placeholder="اكتب اسم المكان" style="display:none;margin-top:.4rem;">
+        <select id="wPlaceSelect" data-other="wPlaceOther" style="display:none"></select>
+        <div id="pkChosen" class="pk-chosen" style="display:none"><strong id="pkName"></strong><button type="button" class="linkbtn" onclick="pickVenue('')">تغيير</button></div>
+        <div id="pkBrowse"><input type="text" id="pkSearch" placeholder="🔍 ابحث عن المكان" autocomplete="off" oninput="drawVenues()" onkeydown="if (event.key === 'Enter') event.preventDefault()">
+          <div id="pkList" class="pk-list" onclick="pickClick(event)"></div>
+          <button type="button" class="btn btn-outline btn-block" onclick="pickVenue('__other')">➕ إضافة مكان جديد</button></div>
+        <input type="text" id="wPlaceOther" placeholder="اكتب اسم المكان الجديد" style="display:none;margin-top:.4rem;" onchange="paintMapLink()">
+        <button type="button" class="linkbtn" id="pkBack" style="display:none" onclick="pickVenue('')">↩ الرجوع للقائمة</button>
+        <a class="maplink" id="wMapLink" target="_blank" rel="noopener" style="display:none">📍 الوصول للمكان عبر خرائط جوجل</a>
       </div>
       <div id="wMapBox"></div>
       <div class="form-group"><label>تاريخ الزواج *</label><input type="date" id="wDate" required></div>
@@ -455,8 +580,9 @@
     <div class="form-section" style="background:#fffbeb;border-color:#fde68a;color:#451a03;">
       <h4 style="color:#92400e;">🔒 بيانات التواصل (تظهر للمدير فقط ولا تُنشر)</h4>
       <div class="form-grid">
-        <div class="form-group"><label>اسم رافع الطلب *</label><input type="text" id="wContactName" required></div>
-        <div class="form-group"><label>رقم التواصل (جوال / واتساب) *</label><input type="tel" inputmode="tel" id="wContactPhone" required placeholder="05xxxxxxxx"></div>
+        <div class="form-group"><label>اسم رافع الطلب *</label><input type="text" id="wContactName" required placeholder="اسمك الكامل"></div>
+        <div class="form-group"><label>البريد الإلكتروني للتواصل *</label><input type="email" id="wContactEmail" required placeholder="name@example.com" dir="ltr"></div>
+        <div class="form-group"><label>رقم الجوال / واتساب (اختياري)</label><input type="tel" inputmode="tel" id="wContactPhone" placeholder="05xxxxxxxx"></div>
       </div>
     </div>
     <button type="submit" id="weddingSubmitBtn" class="btn btn-primary btn-block">إرسال للاعتماد</button>
@@ -568,7 +694,7 @@
   <div class="modal-header"><h3>✅ تم الإرسال للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
   <p>رمز التعديل الخاص بطلبك:</p>
   <div id="resCode" style="font-size:1.4rem;font-weight:bold;letter-spacing:.05rem;word-break:break-all;text-align:center;padding:.8rem;margin:.6rem 0;border:2px dashed #a1a1aa;border-radius:10px;direction:ltr;"></div>
-  <p style="font-size:.92rem;">تم حفظ الطلب تلقائياً في هذا الجهاز تحت زر «طلباتي». ولتغيير أي معلومة أو استكمالها افتح «طلباتي». احتفظ بالرمز لتعديل الطلب من جهاز آخر.</p>
+  <p style="font-size:.92rem;">تم حفظ الطلب تلقائياً في هذا الجهاز تحت زر «طلباتي». ولتغيير أي معلومة أو استكمالها من ☰ افتح «طلباتي». احتفظ بالرمز لتعديل الطلب من جهاز آخر.</p>
   <div class="filters" style="margin-top:.8rem;">
     <button class="btn btn-outline" onclick="copyCode()">📋 نسخ الرمز</button>
     <a class="btn btn-outline" id="resWa" target="_blank" rel="noopener" style="text-decoration:none;">إرسال عبر واتساب</a>
@@ -591,7 +717,6 @@
   <div class="modal-header"><h3>تفاصيل المتوفى ومجلس الفاتحة</h3><button class="close-btn" onclick="closeModal('detailsModal')">&times;</button></div>
   <div id="detBody" style="line-height:1.9;"></div>
 </div></div>
-<p class="sub" style="text-align:center;margin:1.2rem 0 .5rem;">إصدار الواجهة 15</p>
 
 <!-- صفحة المناسبة -->
 <div id="weddingDetailModal" class="modal"><div class="modal-box">
@@ -647,9 +772,7 @@
   <div class="modal-header"><h3>🔔 التنبيهات</h3><button type="button" class="close-btn" onclick="closeModal('notifyModal')">&times;</button></div>
   <p class="sub">نبّهني عند إضافة:</p>
     <div class="check-group" style="flex-direction:column;margin:.6rem 0 1rem;">
-      <label><input type="radio" name="ntf" value="Weddings"> 💍 مناسبات الزواج</label>
-      <label><input type="radio" name="ntf" value="Deaths"> 🏴 الوفيات</label>
-      <label><input type="radio" name="ntf" value="both"> كلاهما</label>
+      <label><input type="radio" name="ntf" value="Weddings"> 🔔 تفعيل إشعارات الزواج</label>
       <label><input type="radio" name="ntf" value="off"> 🔕 كتم الإشعارات</label></div>
     <p class="sub" style="margin-bottom:.8rem;">تصل التنبيهات عند فتح التطبيق وأثناء بقائه مفتوحاً، ولا تصل وهو مغلق.</p>
     <button type="button" class="btn btn-primary btn-block" onclick="saveNotify()">حفظ</button>
@@ -679,7 +802,8 @@
     <button type="button" class="btn btn-primary" id="dscOk" disabled onclick="answerDisclaimer(true)">موافق ومتابعة</button>
   </div>
 </div></div>
-<button type="button" class="fab" onclick="openBot()" aria-label="المساعد">🤖</button>
+
+<button type="button" class="fab" onclick="openBot()" aria-label="المساعد الذكي">🤖</button>
 
 <script src="config.js" onerror="window.__noConfig = true"></script>
 <script>
@@ -717,9 +841,11 @@
   })();
 </script>
 <script>
-  const APP_VERSION = '15';
-  const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين"];
-  const VENUES = ["مجلس المبارك بحي البحر","حسينية السنان بحي البحر","حسينية الجشي بحي البحر","قصر النسيم بالمجيدية","حسينية الصادق","حسينية الإمام موسى بن جعفر","قاعة توليب 2","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية آل سعيد بالدويج","حسينية الإمام الحسن","مجلس الكوثر","صالة الأقمار الخمسة","صالة الحنابي","حسينية دار المصطفى","حسينية العسيف بالشويكه","قصر الغانم للمناسبات"];
+  const APP_VERSION = '16';
+  const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين","الجارودية"];
+  // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
+  const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
+  const VENUES = Array.from(new Set(Object.values(VENUES_BY_TOWN).flat()));
   const FUNERAL_PLACES = ["مغتسل الدبابية","من تقاطع شارع الملك فيصل بجوار مقبرة الخباقة","من حسينية الفاطمية","من مغتسل البستان"];
   let weddingsData = [], deathsData = [], viewDeaths = [], adminSession = null;
   let favorites = [];
@@ -771,7 +897,7 @@
     fillFilter('filterDeathTown', towns, 'جميع البلدان');
     fillCombo('wTown', towns, '-- اختر البلد --');
     fillCombo('dTown', towns, '-- اختر البلدة --');
-    fillCombo('wPlaceSelect', venues, '-- اختر المكان --');
+    fillCombo('wPlaceSelect', venues, '-- اختر المكان --'); drawVenues();
     fillCombo('dFuneralPlace', funerals, '-- اختر مكان التشييع --');
     fillCombo('dMenPlace', condol, '-- اختر المكان --');
     fillCombo('dWomenPlace', condol, '-- اختر المكان --');
@@ -797,6 +923,7 @@
     document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
     btnEl.classList.add('active');
     document.getElementById('tab-' + tab).classList.add('active');
+    if (tab === 'admin' && adminSession) refreshAdmin();
     document.body.classList.remove('mourning-theme', 'admin-theme', 'wedding-theme');
     document.body.classList.add(tab === 'deaths' ? 'mourning-theme' : tab === 'admin' ? 'admin-theme' : 'wedding-theme');
     window.scrollTo(0, 0);
@@ -864,7 +991,6 @@
       }).withFailureHandler(() => { meta.textContent = '⚠ تعذر الاتصال بالخادم لتحديث القائمة.'; }).getData(type, false, '');
     };
     load('Weddings', 'weddingsMeta', w => w.groom || w.bride_father, d => { checkNew('Weddings', d); weddingsData = d; refreshLists(); renderWeddings(); openFromHash(); });
-    load('Deaths', 'deathsMeta', x => x.name, d => { checkNew('Deaths', d); deathsData = d; refreshLists(); renderDeaths(); openFromHash(); });
   }
 
   function toggleFavorite(id) {
@@ -904,8 +1030,8 @@
     renderWeddings();
   }
   function renderWeddings() {
-    try { renderWeddingsCore(); }
-    catch (err) { document.getElementById('weddingsTableBody').innerHTML = '<tr><td colspan="5" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
+    try { paintShowing(); renderWeddingsCore(); }
+    catch (err) { document.getElementById('weddingsTableBody').innerHTML = '<tr><td colspan="3" class="empty">⚠ خطأ في عرض القائمة: ' + esc(err.message) + '</td></tr>'; }
   }
   function renderWeddingsCore() {
     const town = document.getElementById('filterWeddingTown').value;
@@ -913,14 +1039,14 @@
     const tbody = document.getElementById('weddingsTableBody');
 
     const past = !!window._wPast, q = document.getElementById('wSearch').value.trim();
-    const y = new Date(); y.setDate(y.getDate() - 1);
+    const y = new Date();
     const cutoff = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
     const isPast = w => { const d = normDate(w.date); return !!d && d < cutoff; };
     const list = weddingsData.filter(w =>
       (!town || w.town === town) && (!favOnly || favorites.includes(w.id)) && (past ? isPast(w) : !isPast(w)) && (!q || xlNorm([w.groom, w.bride_father, w.place_name, w.town].join(' ')).indexOf(xlNorm(q)) > -1)
     ).sort(past ? (a, b) => evSort(b, a) : (a, b) => { const da = normDate(a.date), db = normDate(b.date); if (!da !== !db) return da ? -1 : 1; return da.localeCompare(db) || (a.time === 'نهاراً' ? -1 : 1); });
 
-    if (!list.length) { tbody.innerHTML = `<tr><td colspan="5" class="empty">${past ? 'لا توجد مناسبات منتهية في الأرشيف.' : 'لا توجد مناسبات قادمة مطابقة. تصفّح «الأرشيف» لرؤية المنتهية.'} (المحمّل من الخادم: ${weddingsData.length})</td></tr>`; return; }
+    if (!list.length) { tbody.innerHTML = `<tr><td colspan="3" class="empty">${past ? 'لا توجد مناسبات منتهية في الأرشيف.' : 'لا توجد مناسبات قادمة مطابقة. تصفّح «الأرشيف» لرؤية المنتهية.'} (المحمّل من الخادم: ${weddingsData.length})</td></tr>`; return; }
 
     const sig = [town, past, favOnly, q].join('|'); if (sig !== window._wSig) { window._wSig = sig; window._wLimit = 80; }
     const shown = list.slice(0, window._wLimit || 80);
@@ -928,20 +1054,31 @@
     let html = '', lastKey = '', n = 0, k = 0;
     shown.forEach((w, idx) => {
       const key = normDate(w.date) + '|' + (w.time || '');
-      if (key !== lastKey) { html += `<tr class="day-row"><td colspan="5">${dayHeader(w.date, w.time)}</td></tr>`; lastKey = key; n = 0; }
+      if (key !== lastKey) { html += `<tr class="day-row"><td colspan="3">${shortDay(w.date, w.time, past)}</td></tr>`; lastKey = key; n = 0; }
       n++;
-      const fav = favorites.includes(w.id);
-      const card = cardSrc(w) ? ' 🖼' : '';
       html += `<tr class="ev t${(k++) % 6}" onclick="rowOpen(event, ${idx})" style="cursor:pointer">
-        <td data-label="مفضلة" class="nolabel favcell"><button class="fav-btn ${fav ? 'active' : ''}" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)" aria-label="مفضلة">${fav ? '❤' : '♡'}</button></td>
-        <td data-label="م">${n}</td>
-        <td data-label="صاحب المناسبة" class="wide"><div><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span>${card}</div></td>
-        <td data-label="المكان">${esc(w.place_name)}</td>
-        <td data-label="البلد">${esc(w.town)}</td>
+        <td>${n}</td>
+        <td><strong>${esc(w.groom)}</strong><span>${esc(w.bride_father)}</span>${cardSrc(w) ? ' 🖼' : ''}</td>
+        <td>${esc(w.place_name)}<small>${esc(w.town)}</small></td>
       </tr>`;
     });
-    if (list.length > shown.length) html += `<tr><td colspan="5" class="empty"><button type="button" class="btn btn-outline btn-block" onclick="moreW()">عرض المزيد (${list.length - shown.length} مناسبة)</button></td></tr>`;
+    if (list.length > shown.length) html += `<tr><td colspan="3" class="empty"><button type="button" class="btn btn-outline btn-block" onclick="moreW()">عرض المزيد (${list.length - shown.length} مناسبة)</button></td></tr>`;
     tbody.innerHTML = html;
+  }
+  // عنوان اليوم في الجدول: بلا سنة، إلا سنة الأرشيف
+  function shortDay(date, time, past) {
+    const t = dayHeader(date, time).replace(/\s*١٤[٤-٥][٠-٩]\s*هـ/, '');
+    return past ? t : t.replace(/\s*٢٠[٠-٩]{2}(?=\s*م?\))/, '');
+  }
+  function paintShowing() {
+    const on = [window._wPast && 'الأرشيف', $('filterWeddingTown').value, $('favOnlyCheck').checked && 'المفضلة'].filter(Boolean);
+    $('showing').hidden = !on.length;
+    $('showing').innerHTML = on.length ? `تعرض: <strong>${on.map(esc).join(' • ')}</strong> <button type="button" class="linkbtn" onclick="showAll()">رجوع لكل المناسبات القادمة</button>` : '';
+  }
+  function showAll() { $('filterWeddingTown').value = ''; $('favOnlyCheck').checked = false; $('wSearch').value = ''; setWMode(false); }
+  function toggleMenu(open) {
+    const m = $('more'), show = open === undefined ? m.hidden : open;
+    m.hidden = !show; $('menuBtn').textContent = show ? '✕' : '☰'; $('menuBtn').setAttribute('aria-expanded', show);
   }
 
   // ===== كشف التكرار =====
@@ -968,9 +1105,9 @@
   }
 
   const weddingFields = () => ({
-    groom: wGroom.value.trim(), bride_father: wBrideFather.value.trim(), town: getCombo('wTown'), place_name: getCombo('wPlaceSelect'),
+    groom: wGroom.value.trim(), bride_father: brideText(), town: getCombo('wTown'), place_name: getCombo('wPlaceSelect'),
     date: wDate.value, time: wTime.value, map_url: mapValue('wMap'),
-    contact_name: wContactName.value.trim(), contact_phone: wContactPhone.value.trim()
+    contact_name: wContactName.value.trim(), contact_email: $('wContactEmail').value.trim(), contact_phone: wContactPhone.value.trim()
   });
   async function sendCard(fn, args, what) {
     try { await callApi(fn, args(await resizeImage(document.getElementById('wCardImg').files[0], 1400, 0.82))); }
@@ -981,7 +1118,7 @@
     if (editingAdmin && editingAdmin.type === 'Weddings') return submitWeddingAdmin(e);
     const fields = weddingFields();
     if (!fields.place_name || !fields.town) return alert('يرجى تعبئة البلد واسم المكان.');
-    if (!imageAccepted('wCardImg')) return guardImage(document.getElementById('wCardImg'));
+    if (!confirm('سيُرسل طلبك إلى الإدارة، ويُنشر بعد اعتماده والموافقة عليه. إرسال؟')) return;
     const btn = weddingSubmitBtn, label = btn.textContent, token = editingWed;
     const cardFile = document.getElementById('wCardImg').files[0];
     const done = () => { btn.disabled = false; btn.textContent = label; };
@@ -990,7 +1127,7 @@
       btn.disabled = true;
       compressImage(cardFile, img => {
         const record = Object.assign({}, fields);
-        if (img) { record.card_img = img; record.disclaimer = '1'; }
+        if (img) record.card_img = img;
         run().withSuccessHandler(async res => {
           if (res.status !== 'success') { done(); return alert(res.message || 'تعذر الإرسال.'); }
           const tk = token || res.token;
@@ -1212,11 +1349,11 @@
   }
   function fillWeddingForm(r) {
     document.getElementById('weddingForm').reset(); resetCombos();
-    wGroom.value = r.groom || ''; wBrideFather.value = r.bride_father || '';
-    setCombo('wTown', r.town); setCombo('wPlaceSelect', r.place_name);
+    wGroom.value = r.groom || ''; fillBride(r.bride_father || '');
+    setCombo('wTown', r.town); setCombo('wPlaceSelect', r.place_name); resetPicker();
     wDate.value = normDate(r.date); wTime.value = r.time || 'ليلاً';
     wMap.value = r.map_url || '';
-    wContactName.value = r.contact_name || ''; wContactPhone.value = r.contact_phone || '';
+    wContactName.value = r.contact_name || ''; $('wContactEmail').value = r.contact_email || ''; wContactPhone.value = r.contact_phone || '';
   }
   function editMine(i) {
     const r = (window._mine || [])[i]; if (!r) return;
@@ -1298,7 +1435,7 @@
     wdBody.innerHTML = `<div class="wd-names"><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span></div>
       <p style="margin-top:.5rem;">📅 ${dayHeader(w.date, w.time)}</p>
       <p>📍 ${esc(w.place_name)} — ${esc(w.town)}</p>
-      <div class="share-row">${mapBtn('الموقع على الخريطة', w.map_url, w.place_name, w.town)}</div>${card}
+      <div class="act-row">${mapBtn('الموقع على الخريطة', w.map_url, w.place_name, w.town)}</div>${card}
       <div class="filters" style="margin-top:.6rem;">${w.rid ? `<button type="button" id="evLikeBtn" class="btn btn-outline full" data-r="${esc(w.rid)}" onclick="toggleEventLike(this.dataset.r)">♡ 0</button>` : ''}<button type="button" class="btn btn-outline" onclick="exportOne()">🖼 تصدير كصورة</button>
       <button type="button" class="btn btn-outline" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)">${favorites.includes(w.id) ? '❤ في المفضلة' : '♡ إضافة للمفضلة'}</button></div>
       ${calendarBlock(w)}${albumBlock(w.rid)}${shareBlock('w', w.rid, text)}${commentsBlock(w.rid, 'w')}`;
@@ -1412,7 +1549,7 @@
   let editingAdmin = null;
   const adminCache = { Weddings: [], Deaths: [] };
   function openWeddingForm() {
-    editingAdmin = null; editingWed = null; keepContacts(false); document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos();
+    editingAdmin = null; editingWed = null; keepContacts(false); document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos(); resetPicker();
     weddingModalTitle.textContent = '💍 إضافة مناسبة زواج جديدة'; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
     openModal('weddingModal');
   }
@@ -1433,7 +1570,6 @@
   function submitWeddingAdmin(e) {
     const ch = weddingFields();
     if (!ch.place_name || !ch.town) return alert('يرجى تعبئة البلد واسم المكان.');
-    if (!imageAccepted('wCardImg')) return guardImage(document.getElementById('wCardImg'));
     const btn = weddingSubmitBtn; btn.disabled = true;
     const cardFile = document.getElementById('wCardImg').files[0], editId = editingAdmin.id;
     run().withSuccessHandler(async res => {
@@ -1448,7 +1584,7 @@
       adminCmList.innerHTML = res.data.length ? res.data.map(c => `<div class="cm"><div class="sub-row"><strong>${esc(c.author)}</strong>
         <span class="badge ${c.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${c.status === 'approved' ? 'منشور' : 'بانتظار الموافقة'}</span></div>
         <p>${esc(c.text)}</p><p class="sub">${c.target_type === 'Weddings' ? 'زواج' : 'وفاة'} • ${esc(c.created_at)}</p>
-        <div class="share-row">${c.status !== 'approved' ? `<button class="btn btn-success btn-sm" data-id="${esc(c.id)}" data-a="approve" onclick="cmAct(this)">اعتماد</button>` : ''}
+        <div class="act-row">${c.status !== 'approved' ? `<button class="btn btn-success btn-sm" data-id="${esc(c.id)}" data-a="approve" onclick="cmAct(this)">اعتماد</button>` : ''}
         <button class="btn btn-danger btn-sm" data-id="${esc(c.id)}" data-a="delete" onclick="cmAct(this)">حذف</button></div></div>`).join('') : '<p class="sub">لا توجد تعليقات.</p>';
     }).adminComments(adminSession.pass);
   }
@@ -1492,26 +1628,26 @@
     return `<div class="soc-sec"><h4>📷 ألبوم المناسبة</h4>
       <div id="albumGrid" class="album-grid"><p class="sub">جاري التحميل...</p></div><div id="albumUpload"></div></div>`;
   }
-  const uploadBox = rid => `<div class="upload-box">
+  function uploadBox(rid, access) {
+    const note = adminSession ? '👑 أنت مدير: تُنشر ملفاتك مباشرة.' : 'تظهر الملفات بعد موافقة الإدارة.';
+    if (!adminSession && access === 'pending') return '<div class="upload-box"><p class="sub">⏳ يمكنك الرفع بعد أن توثق الإدارة حسابك.</p></div>';
+    if (!adminSession && access !== 'active') return '<div class="upload-box"><button type="button" class="btn btn-outline btn-block" onclick="openAccount()">🔐 سجّل لتضيف صوراً أو فيديو</button><p class="sub">مشاهدة الألبوم متاحة للجميع.</p></div>';
+    return `<div class="upload-box">
         <label class="btn btn-outline btn-block" for="upFiles">➕ إضافة صور أو فيديو</label>
         <input type="file" id="upFiles" accept="image/*,video/*" multiple style="display:none" data-r="${esc(rid)}" onchange="uploadFiles(this)">
-        <p class="sub">تظهر الملفات بعد موافقة الإدارة. الفيديو حتى 12 ميجا.</p><div id="upStatus" class="sub"></div>
+        <p class="sub">${note} الفيديو حتى 12 ميجا.</p><div id="upStatus" class="sub"></div>
       </div>`;
+  }
   function loadAlbum(rid) {
     if (!rid) return;
     callApi('getMedia', [rid, devId(), session()]).then(res => {
       window._album = res.items || []; window._albumRid = rid; window._evLike = res.event || { liked: false, likes: 0 };
       const btn = document.getElementById('evLikeBtn'); if (btn) btn.textContent = heart(_evLike.liked, _evLike.likes);
       const g = document.getElementById('albumGrid'); if (!g) return;
-      if (res.access !== 'active') {
-        g.innerHTML = `<div class="cm" style="grid-column:1/-1"><p>🔒 ${res.access === 'pending' ? 'حسابك بانتظار توثيق الإدارة.' : 'الصور متاحة للمسجلين الموثقين من الإدارة.'}</p>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openAccount()">${res.access === 'pending' ? 'حسابي' : 'دخول / تسجيل'}</button></div>`;
-        return;
-      }
       g.innerHTML = _album.length ? _album.map((it, i) => `<button type="button" class="al-item" onclick="openAlbum(${i})">
         ${thumbImg(it.id)}${it.kind === 'video' ? '<span class="play">▶</span>' : ''}<span class="al-likes">${heart(it.liked, it.likes)}</span></button>`).join('')
         : '<p class="sub" style="grid-column:1/-1">لا توجد صور بعد، كن أول من يشارك.</p>';
-      document.getElementById('albumUpload').innerHTML = uploadBox(rid);
+      document.getElementById('albumUpload').innerHTML = uploadBox(rid, res.access);
       loadThumbs(_album.map(x => x.id)).catch(() => {});
     }).catch(() => { const g = document.getElementById('albumGrid'); if (g) g.innerHTML = '<p class="sub">تعذر تحميل الألبوم.</p>'; });
   }
@@ -1549,7 +1685,8 @@
   }
   async function uploadFiles(input) {
     const rid = input.dataset.r, files = Array.from(input.files); input.value = '';
-    if (!files.length || !(await askDisclaimer())) return;
+    const pass = adminSession ? adminSession.pass : '';
+    if (!files.length || (!pass && !(await askDisclaimer()))) return;
     const st = document.getElementById('upStatus');
     let ok = 0, errs = [];
     for (let i = 0; i < files.length; i++) {
@@ -1557,10 +1694,12 @@
       try {
         const p = await prepareMedia(files[i]);
         const thumb = p.kind === 'image' ? await resizeImage(files[i], 360, 0.7) : '';
-        await callApi('uploadMedia', [rid, p.kind, p.mime, p.b64, thumb, session(), true]); ok++;
+        await callApi('uploadMedia', [rid, p.kind, p.mime, p.b64, thumb, pass ? '' : session(), true, pass]); ok++;
       } catch (e) { errs.push(e.message); }
     }
-    st.textContent = (ok ? `✅ تم رفع ${ok} ملف، وستظهر بعد موافقة الإدارة. ` : '') + (errs.length ? '⚠ ' + errs.join('، ') : '');
+    const msg = (ok ? `✅ تم رفع ${ok} ملف${pass ? ' ونشره.' : '، وستظهر بعد موافقة الإدارة.'} ` : '') + (errs.length ? '⚠ ' + errs.join('، ') : '');
+    st.textContent = msg;
+    if (pass && ok) { alert(msg); loadAlbum(rid); loadAdminMedia(); }
   }
 
   // العارض (مثل ألبوم فيسبوك)
@@ -1607,10 +1746,11 @@
         return `<div class="am-item">${thumbImg(m.id)}
           <div><div class="sub-row"><strong>${m.kind === 'video' ? '🎬 فيديو' : '🖼 صورة'}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
           <p class="sub">${esc(m.event)} ${m.uploader ? '• ' + esc(m.uploader) : ''}</p>
-          <div class="share-row">${ok ? '' : `<button class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="approve" onclick="mediaAct(this)">اعتماد</button>`}
+          <div class="act-row">${ok ? '' : `<button class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="approve" onclick="mediaAct(this)">اعتماد</button>`}
           <button class="btn btn-danger btn-sm" data-id="${esc(m.id)}" data-a="delete" onclick="mediaAct(this)">حذف</button>
           <button type="button" class="btn btn-outline btn-sm" data-id="${esc(m.id)}" onclick="adminView(this)">مشاهدة</button></div></div></div>`;
       }).join('') : '<p class="sub">لا توجد ملفات.</p>';
+      adminData.media = res.data; renderQueue();
       loadThumbs(res.data.map(m => m.id), adminSession.pass).catch(() => {});
     }).adminMedia(adminSession.pass);
   }
@@ -1624,7 +1764,7 @@
     }).catch(e => { btn.disabled = false; alert(e.message); });
   }
   function mediaAct(btn) {
-    if (btn.dataset.a === 'delete' && !confirm('حذف الملف نهائياً؟')) return;
+    if (!confirm(btn.dataset.a === 'delete' ? 'حذف الملف نهائياً؟' : 'اعتماد الملف ونشره؟')) return;
     run().withSuccessHandler(res => { alert(res.message); loadAdminMedia(); }).mediaAction(btn.dataset.id, btn.dataset.a, adminSession.pass);
   }
 
@@ -1812,7 +1952,7 @@
     const d = viewDeaths[i]; if (!d) return;
     window._curD = d;
     document.getElementById('detBody').innerHTML = deathHtml(d)
-      + '<div class="share-row" style="margin-top:.8rem;">' + [['موقع التشييع', d.funeral_map, d.funeral_place], ['فاتحة الرجال', d.men_map, parseCond(d.men_condolence).place], ['فاتحة النساء', d.women_map, parseCond(d.women_condolence).place]].filter(x => x[1] || x[2]).map(x => mapBtn(x[0], x[1], x[2], d.town)).join('') + '</div>'
+      + '<div class="act-row" style="margin-top:.8rem;">' + [['موقع التشييع', d.funeral_map, d.funeral_place], ['فاتحة الرجال', d.men_map, parseCond(d.men_condolence).place], ['فاتحة النساء', d.women_map, parseCond(d.women_condolence).place]].filter(x => x[1] || x[2]).map(x => mapBtn(x[0], x[1], x[2], d.town)).join('') + '</div>'
       + '<div class="filters" style="margin-top:.8rem;"><button type="button" class="btn btn-outline" onclick="copyDeathText()">📋 نسخ الإعلان</button><button type="button" class="btn btn-outline" onclick="exportOneDeath()">🖼 تصدير كصورة</button></div>'
       + shareBlock('d', d.rid, deathText(d), 'إعلان وفاة') + commentsBlock(d.rid, 'd');
     openModal('detailsModal');
@@ -1853,12 +1993,12 @@
   // ===== مشاركة (روابط متعددة) =====
   function shareBlock(kind, rid, text, subject) {
     const url = rid ? eventUrl(kind, rid) : location.origin + location.pathname;
-    window._share = { text, url, subject: subject || 'أفراح وأتراح القطيف' };
+    window._share = { text, url, subject: subject || 'أفراح القطيف' };
     const t = encodeURIComponent(text + '\n' + url), u = encodeURIComponent(url), tx = encodeURIComponent(text), sj = encodeURIComponent(window._share.subject);
     const links = [['واتساب', 'https://wa.me/?text=' + t], ['تيليجرام', `https://t.me/share/url?url=${u}&text=${tx}`], ['فيسبوك', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['X', `https://twitter.com/intent/tweet?text=${tx}&url=${u}`],
       ['✉ بريد إلكتروني', `mailto:?subject=${sj}&body=${t}`], ['💬 رسالة SMS', `sms:?&body=${t}`], ['لينكدإن', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`]]
       .map(([n, h]) => `<a class="btn btn-outline btn-sm" href="${h}" target="_blank" rel="noopener">${n}</a>`).join('');
-    return `<div class="soc-sec"><h4>📤 مشاركة</h4><div class="share-row">
+    return `<div class="soc-sec"><h4>📤 مشاركة</h4><div class="act-row">
       ${navigator.share ? '<button type="button" class="btn btn-primary btn-sm" onclick="nativeShare()">مشاركة...</button>' : ''}
       ${links}<button type="button" class="btn btn-outline btn-sm" onclick="copyLink()">🔗 نسخ الرابط</button></div></div>`;
   }
@@ -1876,12 +2016,12 @@
     openModal('exportModal');
   }
   function shareExport() {
-    _exp.cv.toBlob(b => { navigator.share({ files: [new File([b], _exp.filename + '.png', { type: 'image/png' })], title: 'أفراح وأتراح القطيف' }).catch(() => {}); });
+    _exp.cv.toBlob(b => { navigator.share({ files: [new File([b], _exp.filename + '.png', { type: 'image/png' })], title: 'أفراح القطيف' }).catch(() => {}); });
   }
   function copyExport() {
     _exp.cv.toBlob(b => { navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(() => alert('تم نسخ الصورة. افتح المحادثة والصقها (Ctrl+V أو لصق).'), () => alert('تعذر النسخ. استخدم «حفظ الصورة».')); });
   }
-  function waExport() { window.open('https://wa.me/?text=' + encodeURIComponent('أفراح وأتراح القطيف\n' + location.origin + location.pathname), '_blank'); }
+  function waExport() { window.open('https://wa.me/?text=' + encodeURIComponent('أفراح القطيف\n' + location.origin + location.pathname), '_blank'); }
   function exportCurrentSchedule() {
     let items = window._viewWeddings || [];
     if (items.length > 120) { if (!confirm(`المعروض ${items.length} مناسبة. سيُصدَّر أول 120 فقط. المتابعة؟`)) return; items = items.slice(0, 120); }
@@ -1951,7 +2091,7 @@
         <td data-label="صاحب المناسبة">${esc(w.groom)} / ${esc(w.bride_father)}</td>
         <td data-label="المكان">${esc(w.place_name)} - ${esc(w.town)}</td>
         <td data-label="التاريخ">${esc(w.date)} (${esc(w.time)})</td>
-        <td data-label="رافع الطلب"><strong>${esc(w.contact_name) || '-'}</strong> <a href="tel:${esc(w.contact_phone)}">${esc(w.contact_phone) || '-'}</a></td>
+        <td data-label="رافع الطلب"><strong>${esc(w.contact_name) || '-'}</strong> ${contactLinks(w)}</td>
         <td data-label="الإجراءات" class="nolabel">${actionBtns('Weddings', w)}</td></tr>`).join('');
     adminWMeta.textContent = q.trim() ? `نتائج البحث: ${list.length}${list.length === 100 ? '+' : ''} من ${all.length}` : `المعروض: كل الطلبات المعلّقة وآخر 60 معتمدة، من إجمالي ${all.length}. استخدم البحث للوصول لأي سجل.`;
   }
@@ -1964,33 +2104,125 @@
   setInterval(() => { if (!document.hidden && document.body.style.overflow !== 'hidden') loadPublicData(); }, 300000);
 
   // ===== الإدارة =====
+  let adminData = { users: [], media: [], msgs: [] };
+  const adminCan = x => !!adminSession && adminSession.permissions.indexOf(x) > -1;
   function loginAdmin() {
-    const pass = adminPassInput.value;
     run().withSuccessHandler(res => {
       if (res.status === '2fa') { adminCodeBox.style.display = 'flex'; adminCode.focus(); return; }
+      if (res.status === 'newpass') { adminPassInput.value = ''; return showAdminAlt('newpass', res.ticket); }
       if (res.status !== 'success') return alert(res.message);
       lsSet('qatif_admdev', res.device); adminPassInput.value = ''; adminCode.value = ''; adminCodeBox.style.display = 'none';
-      if (res.role === 'super') { totpCard.style.display = 'block'; paintTotp(res.twofa); }
       adminSession = { pass: res.token, role: res.role, permissions: res.permissions, name: res.name };
       adminLoginBox.style.display = 'none'; adminDashboard.style.display = 'block';
-      adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) أقدم من الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script ليعمل التعديل والتعليقات والألبوم.</span>`;
+      adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) لا تطابق الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script.</span>`;
       adminRoleLabel.textContent = `${res.name} (${res.role === 'super' ? 'صلاحيات كاملة' : 'مدير ثانوي'})`;
-      if (res.role === 'super') { superSubAdminsSection.style.display = 'block'; loadSubAdmins(); }
-      if (res.permissions.includes('import')) superImportSection.style.display = 'block';
-      if (res.permissions.includes('moderate')) { adminCommentsCard.style.display = 'block'; adminMediaCard.style.display = 'block'; loadAdminComments(); loadAdminMedia(); }
-      const can = x => res.permissions.includes(x);
-      if (can('users')) { adminUsersCard.style.display = 'block'; loadAdminUsers(); }
-      if (can('messages')) { adminMsgCard.style.display = 'block'; loadAdminMessages(); }
-      if (can('export')) adminExportCard.style.display = 'block';
-      loadAdminTables();
-    }).adminLogin(pass, adminCode.value, lsGet('qatif_admdev'));
+      const isSuper = res.role === 'super';
+      const show = { dUsers: adminCan('users'), dMedia: adminCan('moderate'), dMsg: adminCan('messages'), dCm: adminCan('moderate'), dSubs: isSuper, dTotp: isSuper, dImport: adminCan('import'), dExport: adminCan('export') };
+      Object.keys(show).forEach(id => { $(id).hidden = !show[id]; const c = $(id).querySelector('.admin-card'); c.style.display = show[id] ? 'block' : 'none'; });
+      if (isSuper) { paintTotp(res.twofa); loadSubAdmins(); }
+      if (adminCan('moderate')) loadAdminComments();
+      loadMailCard(); refreshAdmin();
+    }).adminLogin(adminUserInput.value, adminPassInput.value, adminCode.value, lsGet('qatif_admdev'));
   }
   function logoutAdmin() {
-    adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {};
-    ['totpCard', 'superImportSection', 'superSubAdminsSection', 'adminUsersCard', 'adminMsgCard', 'adminExportCard', 'adminMediaCard', 'adminCommentsCard'].forEach(id => { document.getElementById(id).style.display = 'none'; });
-    ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'adminDeathsBody'].forEach(id => { document.getElementById(id).innerHTML = ''; });
-    adminCache.Weddings = []; adminCache.Deaths = []; adminLoginBox.style.display = 'block'; adminPassInput.value = '';
+    adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {}; adminData = { users: [], media: [], msgs: [] };
+    ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'adminDeathsBody', 'alerts', 'queue', 'adminMailBody'].forEach(id => { $(id).innerHTML = ''; });
+    document.querySelectorAll('#panel details').forEach(d => { d.open = false; });
+    adminCache.Weddings = []; adminLoginBox.style.display = 'block'; adminPassInput.value = ''; adminUserInput.value = ''; showAdminAlt('');
+    paintBadge();
   }
+  function refreshAdmin(say) {
+    if (!adminSession) return;
+    loadAdminTables();
+    if (adminCan('users')) loadAdminUsers();
+    if (adminCan('messages')) loadAdminMessages();
+    if (adminCan('moderate')) loadAdminMedia();
+    if (say) alert('جاري التحديث…');
+  }
+
+  // ===== قائمة الانتظار والتنبيهات =====
+  const contactLinks = w => `<span dir="ltr">${w.contact_email ? `<a href="mailto:${esc(w.contact_email)}">${esc(w.contact_email)}</a> ` : ''}${w.contact_phone ? `<a href="tel:${esc(w.contact_phone)}">${esc(w.contact_phone)}</a>` : (w.contact_email ? '' : '-')}</span>`;
+  function queueParts() {
+    const notDone = x => String(x.status).trim() !== 'approved';
+    return {
+      req: adminCan('approve') || adminCan('edit') || adminCan('delete') ? (adminCache.Weddings || []).filter(notDone) : [],
+      users: adminData.users.filter(u => u.status === 'pending'), resets: adminData.users.filter(u => u.reset),
+      media: adminData.media.filter(notDone).length, msg: adminData.msgs.filter(m => m.status !== 'done').length
+    };
+  }
+  function paintBadge() {
+    const tab = document.querySelectorAll('.tab-btn')[2];
+    let b = tab.querySelector('.badge-n'); if (!b) { b = document.createElement('b'); b.className = 'badge-n'; tab.appendChild(b); }
+    const c = adminSession ? queueParts() : null, n = c ? c.req.length + c.users.length + c.resets.length + c.media + c.msg : 0;
+    b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
+  }
+  function openPanel(id) { const d = $(id); d.open = true; d.scrollIntoView({ behavior: 'smooth' }); }
+  function renderQueue() {
+    if (!adminSession) return;
+    const c = queueParts(), toQueue = "$('queue').scrollIntoView({behavior:'smooth'})";
+    const al = [[c.req.length, '💍 طلبات زواج', toQueue], [c.users.length, '🪪 مستخدمون ينتظرون التوثيق', toQueue], [c.resets.length, '🔑 طلبات كلمة مرور', toQueue],
+      [c.media, '📷 ملفات تنتظر الاعتماد', "openPanel('dMedia')"], [c.msg, '✉️ رسائل جديدة', "openPanel('dMsg')"]].filter(x => x[0]);
+    $('alerts').innerHTML = `<div class="alerts"><div class="sub-row"><strong>🔔 التنبيهات</strong><button type="button" class="btn btn-outline btn-sm" onclick="refreshAdmin(true)">🔄 تحديث</button></div>` +
+      (al.map(x => `<button type="button" class="al-row" onclick="${x[2]}"><span>${x[1]}</span><b class="badge-n">${x[0]}</b></button>`).join('') || '<p class="sub">لا توجد تنبيهات جديدة ✓</p>') + '</div>';
+    const act = (cls, a, label, id) => `<button type="button" class="btn ${cls}" data-t="Weddings" data-a="${a}" data-id="${esc(id)}" onclick="execAdmin(this)">${label}</button>`;
+    const reqs = c.req.map(w => `<div class="pq"><strong>💍 ${esc(w.groom)}</strong><div class="sub">${esc(w.bride_father)} • ${esc(w.place_name)} - ${esc(w.town)} • ${esc(w.date)} (${esc(w.time)})</div>
+      <div class="sub">المرسل: ${esc(w.contact_name) || '-'} ${contactLinks(w)}</div>
+      <div class="acts">${adminCan('approve') ? act('btn-success', 'approve', '✓ اعتماد', w.id) : ''}${adminCan('edit') ? act('btn-outline', 'edit', 'تعديل', w.id) : ''}${adminCan('delete') ? act('btn-danger', 'delete', 'رفض وحذف', w.id) : ''}${w.card_file && (adminCan('approve') || adminCan('edit')) ? act('btn-outline', 'card', '🖼 البطاقة', w.id) : ''}</div></div>`).join('');
+    const users = c.users.map(u => `<div class="pq"><strong>🪪 ${esc(u.name)}</strong><div class="sub">${userLine(u)} • ينتظر التوثيق</div>
+      <div class="acts">${userBtn(u, 'approve', '✓ توثيق', 'btn-success')}${userBtn(u, 'delete', 'رفض', 'btn-danger')}</div></div>`).join('');
+    const resets = c.resets.map(u => `<div class="pq"><strong>🔑 ${esc(u.name)}</strong><div class="sub">نسي كلمة المرور • ${userLine(u)}</div><div class="acts">${userBtn(u, 'reset', 'كلمة مرور مؤقتة', 'btn-success')}</div></div>`).join('');
+    const n = c.req.length + c.users.length + c.resets.length;
+    $('queue').innerHTML = `<h3 style="margin:.8rem 0 .6rem;">⏳ بانتظار الاعتماد (${n})</h3>` + (reqs + users + resets || '<p class="sub">لا توجد طلبات معلّقة ✓</p>');
+    paintBadge();
+  }
+
+  // ===== كلمة مرور المدير =====
+  function showAdminAlt(view, data) {
+    $('adminLoginForm').style.display = view ? 'none' : 'block';
+    const box = $('adminAlt');
+    if (!view) { box.innerHTML = ''; return; }
+    const pw = '<div class="form-group"><input type="password" id="ap1" placeholder="كلمة المرور الجديدة" minlength="8" required autocomplete="new-password"></div><div class="form-group"><input type="password" id="ap2" placeholder="أعدها للتأكيد" required autocomplete="new-password"></div>';
+    box.innerHTML = `<form onsubmit="event.preventDefault(); saveAdminAlt()">
+      ${view === 'code' ? '<p class="sub" style="margin-bottom:.6rem;">اكتب الرمز الذي وصل على بريدك وكلمة المرور الجديدة.</p><div class="form-group"><input type="text" id="aotp" inputmode="numeric" maxlength="6" placeholder="الرمز (6 أرقام)" required></div>' : '<p class="sub" style="margin-bottom:.6rem;">كلمة المرور الحالية مؤقتة، اختر كلمة جديدة.</p>'}
+      ${pw}<button class="btn btn-primary btn-block">حفظ</button>
+      <button type="button" class="btn btn-outline btn-block" style="margin-top:.5rem;" onclick="showAdminAlt('')">رجوع</button></form>`;
+    window._adminAlt = { view, data };
+  }
+  function adminForgotStart() {
+    const user = adminUserInput.value.trim();
+    if (!user) return alert('اكتب اسم المستخدم أولاً');
+    callApi('adminForgot', [user]).then(r => { alert(r.message); showAdminAlt('code', user); }).catch(onlyErr);
+  }
+  function saveAdminAlt() {
+    if ($('ap1').value !== $('ap2').value) return alert('كلمتا المرور غير متطابقتين');
+    const { view, data } = window._adminAlt;
+    const call = view === 'code' ? callApi('adminResetByCode', [data, $('aotp').value, $('ap1').value]) : callApi('adminSetPassword', [data, $('ap1').value]);
+    call.then(r => { alert(r.message); showAdminAlt(''); }).catch(onlyErr);
+  }
+  function changeAdminPass(e) {
+    e.preventDefault();
+    if ($('an1').value !== $('an2').value) return alert('كلمتا المرور غير متطابقتين');
+    callApi('adminChangePassword', [$('acur').value, $('an1').value, adminSession.pass]).then(r => {
+      adminSession.pass = r.token; lsSet('qatif_admdev', r.device); $('acur').value = $('an1').value = $('an2').value = ''; alert(r.message);
+    }).catch(onlyErr);
+  }
+
+  // ===== بريد التنبيهات =====
+  const MAIL_KINDS = [['requests', 'الطلبات والصور', ['approve', 'moderate']], ['messages', 'الرسائل', ['messages']], ['users', 'المستخدمين', ['users']]];
+  function loadMailCard() {
+    callApi('adminMail', ['list', {}, adminSession.pass]).then(res => {
+      $('adminMailBody').innerHTML = `<p class="sub">يصل كل مدير بريد بما تحدده، بعد اعتماد بريده برمز. المتبقي اليوم من حصة Google: ${res.quota} رسالة.</p>` +
+        res.data.map(m => `<div class="cm"><strong>${esc(m.name)}</strong> <span class="badge ${m.verified ? 'badge-approved' : 'badge-pending'}">${m.verified ? '✓ معتمد' : (m.email ? 'غير معتمد' : 'بلا بريد')}</span>
+          <div class="form-group" style="margin:.4rem 0;"><input type="email" id="am${m.row}" value="${esc(m.email)}" placeholder="البريد الإلكتروني" dir="ltr"></div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="mailSave(${m.row})">${m.verified ? 'تغيير البريد' : 'أرسل رمز الاعتماد'}</button>
+          ${m.email && !m.verified ? `<div class="dyn-row" style="margin-top:.4rem;"><input type="text" id="ac${m.row}" inputmode="numeric" maxlength="6" placeholder="الرمز"><button type="button" class="btn btn-success btn-sm" onclick="mailVerify(${m.row})">اعتماد</button></div>` : ''}
+          <div class="chips">${MAIL_KINDS.map(k => `<label><input type="checkbox" data-row="${m.row}" value="${k[0]}" ${m.notify.indexOf(k[0]) > -1 ? 'checked' : ''} onchange="mailPrefs(${m.row})"> ${k[1]}</label>`).join('')}</div></div>`).join('');
+    }).catch(() => { $('adminMailBody').innerHTML = '<p class="sub">تعذر تحميل إعدادات البريد.</p>'; });
+  }
+  const mailCall = (action, data) => callApi('adminMail', [action, data, adminSession.pass]).then(r => { alert(r.message); loadMailCard(); }).catch(e => { alert(e.message); loadMailCard(); });
+  function mailSave(row) { mailCall('email', { row, email: $('am' + row).value.trim() }); }
+  function mailVerify(row) { mailCall('verify', { row, code: $('ac' + row).value }); }
+  function mailPrefs(row) { mailCall('prefs', { row, notify: Array.from(document.querySelectorAll(`#adminMailBody input[data-row="${row}"]:checked`)).map(c => c.value) }); }
   function actionBtns(type, o) {
     const p = adminSession.permissions, id = esc(o.id);
     const btn = (cls, a, label, extra) => `<button class="btn ${cls} btn-sm" data-t="${type}" data-a="${a}" data-id="${id}" ${extra || ''} onclick="execAdmin(this)">${label}</button> `;
@@ -2008,17 +2240,8 @@
     run().withSuccessHandler(res => {
       if (res.status !== 'success') return;
       adminCache.Weddings = res.data;
-      renderAdminWeddings();
+      renderAdminWeddings(); renderQueue();
     }).getData('Weddings', true, adminSession.pass);
-    run().withSuccessHandler(res => {
-      if (res.status !== 'success') return;
-      adminCache.Deaths = res.data;
-      adminDeathsBody.innerHTML = res.data.map(d => `<tr>
-        <td data-label="الحالة">${statusBadge(d)}</td>
-        <td data-label="الاسم">${esc(d.name)}</td><td data-label="البلدة">${esc(d.town)}</td><td data-label="تاريخ الوفاة">${esc(d.death_date)}</td>
-        <td data-label="المُبلّغ"><strong>${esc(d.contact_name) || '-'}</strong> <a href="tel:${esc(d.contact_phone)}">${esc(d.contact_phone) || '-'}</a></td>
-        <td data-label="الإجراءات" class="nolabel">${actionBtns('Deaths', d)}</td></tr>`).join('');
-    }).getData('Deaths', true, adminSession.pass);
   }
   function runDiagnose() {
     diagOut.textContent = '...';
@@ -2036,8 +2259,10 @@
       cardImgView.src = dataUri(f); cardCaption.textContent = 'بطاقة الدعوة (تُنشر عند الاعتماد)'; openModal('cardModal');
     }).catch(onlyErr);
     if (a === 'lock') return run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).setEventLock(t, id, btn.dataset.v === '1', adminSession.pass);
-    if (a === 'delete' && !confirm('هل أنت متأكد من حذف هذا السجل نهائياً؟')) return;
-    run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).adminAction(t, a, id, adminSession.pass);
+    const names = { approve: 'اعتماد', unapprove: 'إلغاء اعتماد', delete: 'حذف' };
+    const rec = (adminCache[t] || []).filter(x => x.id === id)[0] || {};
+    if (names[a] && !confirm(`${names[a]}: ${rec.groom || rec.name || ''}؟`)) return;
+    run().withSuccessHandler(res => { alert(res.message); loadAdminTables(); loadPublicData(); }).adminAction(t, a, id, adminSession.pass, rec.rid || '');
   }
 
   function addSubAdmin() {
@@ -2050,14 +2275,18 @@
   function loadSubAdmins() {
     run().withSuccessHandler(res => {
       if (res.status !== 'success') return;
-      subAdminsList.innerHTML = res.data.map(s => `<div class="sub-row">
-        <span><strong>${esc(s.name)}</strong> — الصلاحيات: ${esc(s.permissions)}</span>
-        <button class="btn btn-danger btn-sm" data-row="${s.row}" onclick="deleteSubAdmin(this.dataset.row)">حذف</button></div>`).join('');
+      subAdminsList.innerHTML = res.data.map(x => `<div class="cm"><strong>${esc(x.name)}</strong><div class="sub">${esc(x.permissions)}</div>
+        <div class="act-row"><button type="button" class="btn btn-outline btn-sm" data-row="${x.row}" data-n="${esc(x.name)}" onclick="resetSub(this)">🔑 إعادة تعيين كلمة المرور</button>
+        <button type="button" class="btn btn-danger btn-sm" data-row="${x.row}" data-n="${esc(x.name)}" onclick="deleteSubAdmin(this)">حذف</button></div></div>`).join('') || '<p class="sub">لا يوجد مديرون ثانويون.</p>';
     }).manageSubAdmins('list', {}, adminSession.pass);
   }
-  function deleteSubAdmin(row) {
-    if (!confirm('حذف هذا المدير الثانوي؟')) return;
-    run().withSuccessHandler(res => { alert(res.message); loadSubAdmins(); }).manageSubAdmins('delete', { row: parseInt(row, 10) }, adminSession.pass);
+  function resetSub(b) {
+    if (!confirm('إعادة تعيين كلمة مرور ' + b.dataset.n + '؟')) return;
+    callApi('manageSubAdmins', ['reset', { row: +b.dataset.row }, adminSession.pass]).then(r => prompt('كلمة المرور المؤقتة (سيُطلب منه تغييرها عند أول دخول):', r.temp)).catch(onlyErr);
+  }
+  function deleteSubAdmin(b) {
+    if (!confirm('حذف المدير ' + b.dataset.n + '؟')) return;
+    run().withSuccessHandler(res => { alert(res.message); loadSubAdmins(); }).manageSubAdmins('delete', { row: +b.dataset.row }, adminSession.pass);
   }
 
   // قارئ CSV يدعم الفواصل داخل علامات الاقتباس
@@ -2108,43 +2337,80 @@
       paintAccount();
     }).catch(() => {});
   }
-  function openAccount() { renderAccount(); openModal('accountModal'); }
+  let accView = 'login', accPending = null;
+  function openAccount() { if (account.state === 'guest') { accView = 'login'; accPending = null; } renderAccount(); openModal('accountModal'); }
+  function accGo(v) { accView = v; renderAccount(); }
+  const accField = (id, label, type, extra) => `<div class="form-group"><label>${label}</label><input type="${type}" id="${id}" required ${extra || ''}></div>`;
+  const accNewPass = () => accField('np1', 'كلمة المرور (8 أحرف على الأقل)', 'password', 'minlength="8" autocomplete="new-password"') + accField('np2', 'أعد كلمة المرور', 'password', 'minlength="8" autocomplete="new-password"');
+  const accForm = (fn, inner, button) => `<form onsubmit="event.preventDefault(); ${fn}()">${inner}<button class="btn btn-primary btn-block">${button}</button></form>`;
+  const accBack = `<button type="button" class="btn btn-outline btn-block" style="margin-top:.5rem;" onclick="accGo('login')">رجوع</button>`;
+  function samePass() { if ($('np1').value === $('np2').value) return true; alert('كلمتا المرور غير متطابقتين'); return false; }
   function renderAccount() {
     const box = $('accountBody');
+    if (accView === 'newpass') { box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">اختر كلمة مرور جديدة.</p>' + accForm('saveForcedPass', accNewPass(), 'حفظ كلمة المرور') + accBack; return; }
     if (account.state !== 'guest') {
       box.innerHTML = `<p><strong>${esc(account.name)}</strong></p>
-        <p class="sub">${account.state === 'active' ? '✓ حسابك موثق: يمكنك مشاهدة الصور ورفعها.' : 'حسابك بانتظار توثيق الإدارة. بعد التوثيق تظهر لك الصور.'}</p>
-        <form onsubmit="doChangePass(event)" style="margin-top:1rem;">
-          <div class="form-group"><label>كلمة المرور الحالية</label><input type="password" id="accOld" required autocomplete="current-password"></div>
-          <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" id="accNew" required minlength="8" autocomplete="new-password"></div>
-          <button class="btn btn-outline btn-block">تغيير كلمة المرور</button></form>
-        <button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutUser()">تسجيل الخروج</button>`;
+        <p class="sub" style="margin-bottom:.8rem;">${account.state === 'active' ? '✓ حسابك موثق: يمكنك رفع الصور والفيديوهات.' : '⏳ حسابك بانتظار توثيق الإدارة.'}</p>` +
+        accForm('doChangePass', accField('accOld', 'كلمة المرور الحالية', 'password', 'autocomplete="current-password"') + accNewPass(), 'تغيير كلمة المرور') +
+        `<button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutUser()">تسجيل الخروج</button>`;
       return;
     }
-    box.innerHTML = `<form onsubmit="doLogin(event)">
-        <div class="form-group"><label>رقم الجوال</label><input type="tel" id="accPhone" required placeholder="05xxxxxxxx" autocomplete="username"></div>
-        <div class="form-group"><label>كلمة المرور (8 أحرف على الأقل)</label><input type="password" id="accPass" required minlength="8" autocomplete="current-password"></div>
-        <button class="btn btn-primary btn-block">تسجيل الدخول</button></form>
-      <div class="soc-sec"><h4>حساب جديد</h4>
-        <div class="form-group"><label>الاسم الكامل</label><input type="text" id="regName" autocomplete="name"></div>
-        <p class="sub" style="margin-bottom:.6rem;">اكتب رقم الجوال وكلمة المرور في الأعلى، ثم اضغط «إنشاء حساب». اسمك ورقمك يُخزنان مشفّرين ولا يظهر رقمك لغير الإدارة.</p>
-        <button type="button" class="btn btn-outline btn-block" onclick="doRegister()">إنشاء حساب</button></div>`;
+    if (accView === 'code') {
+      const reset = accPending.kind === 'reset';
+      box.innerHTML = `<p style="margin-bottom:.6rem;">${reset ? 'إن كان البريد مسجلاً فسيصلك رمز على' : 'أرسلنا رمزاً إلى'} <strong dir="ltr">${esc(accPending.email)}</strong></p>` +
+        accForm('doCode', accField('otp', 'الرمز (6 أرقام)', 'text', 'inputmode="numeric" maxlength="6" autocomplete="one-time-code"') + (reset ? accNewPass() : ''), 'تأكيد') + accBack;
+      return;
+    }
+    if (accView === 'forgot') {
+      box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">البريد يصلك عليه رمز. ورقم الجوال تتأكد منه الإدارة وترسل لك كلمة مرور مؤقتة.</p>' +
+        accForm('doForgot', accField('accId', 'البريد أو رقم الجوال', 'text', 'dir="ltr"'), 'استعادة كلمة المرور') + accBack;
+      return;
+    }
+    if (accView === 'register') {
+      box.innerHTML = accForm('doRegister', accField('regName', 'الاسم الكامل', 'text', 'autocomplete="name"') + accField('accId', 'البريد أو رقم الجوال 05xxxxxxxx', 'text', 'dir="ltr" autocomplete="username"') + accNewPass(), 'إنشاء الحساب') +
+        '<p class="hint">البريد يوثق برمز يصلك، ورقم الجوال توثقه الإدارة. بياناتك تخزن مشفرة.</p>' + accBack;
+      return;
+    }
+    box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">التصفح وإضافة المناسبات متاحة للجميع. الحساب مطلوب فقط لرفع الصور والفيديوهات.</p>' +
+      accForm('doLogin', accField('accId', 'البريد أو رقم الجوال', 'text', 'dir="ltr" autocomplete="username"') + accField('accPass', 'كلمة المرور', 'password', 'autocomplete="current-password"'), 'دخول') +
+      `<p style="text-align:center;margin:.4rem 0;"><button type="button" class="linkbtn" onclick="accGo('forgot')">نسيت كلمة المرور؟</button></p>
+       <button type="button" class="btn btn-outline btn-block" onclick="accGo('register')">➕ إنشاء حساب جديد</button>`;
   }
   function signedIn(r) {
+    if (r.status === 'newpass') { accPending = { ticket: r.ticket }; return accGo('newpass'); }
     lsSet('qatif_session', r.session);
-    account = { state: r.state, name: r.name };
+    account = { state: r.state, name: r.name }; accView = 'login'; accPending = null;
     paintAccount(); renderAccount();
     if (window._curW && $('weddingDetailModal').style.display === 'block') openWeddingDetail(window._curW);
   }
-  function doLogin(e) { e.preventDefault(); callApi('loginUser', [$('accPhone').value, $('accPass').value]).then(signedIn).catch(onlyErr); }
+  const accSaid = r => { if (r.message) alert(r.message); signedIn(r); };
+  function doLogin() { callApi('loginUser', [$('accId').value, $('accPass').value]).then(signedIn).catch(onlyErr); }
   function doRegister() {
-    callApi('registerUser', [$('regName').value, $('accPhone').value, $('accPass').value]).then(r => { alert(r.message); signedIn(r); }).catch(onlyErr);
+    if (!samePass()) return;
+    const login = $('accId').value.trim();
+    callApi('registerUser', [$('regName').value, login, $('np1').value]).then(r => {
+      if (r.status === 'code') { accPending = { kind: 'reg', email: login }; alert(r.message); return accGo('code'); }
+      accSaid(r);
+    }).catch(onlyErr);
   }
-  function doChangePass(e) {
-    e.preventDefault();
-    callApi('changePassword', [session(), $('accOld').value, $('accNew').value]).then(r => { lsSet('qatif_session', r.session); alert(r.message); renderAccount(); }).catch(onlyErr);
+  function doForgot() {
+    const login = $('accId').value.trim();
+    callApi('forgotUser', [login]).then(r => {
+      if (r.email) { accPending = { kind: 'reset', email: login }; return accGo('code'); }
+      alert(r.message); accGo('login');
+    }).catch(onlyErr);
   }
-  function logoutUser() { lsSet('qatif_session', ''); account = { state: 'guest', name: '' }; window._thumbs = {}; paintAccount(); renderAccount(); }
+  function doCode() {
+    if (accPending.kind === 'reset' && !samePass()) return;
+    const args = accPending.kind === 'reset' ? ['resetByCode', [accPending.email, $('otp').value, $('np1').value]] : ['verifyRegister', [accPending.email, $('otp').value]];
+    callApi(args[0], args[1]).then(accSaid).catch(onlyErr);
+  }
+  function saveForcedPass() { if (samePass()) callApi('setNewPassword', [accPending.ticket, $('np1').value]).then(accSaid).catch(onlyErr); }
+  function doChangePass() {
+    if (!samePass()) return;
+    callApi('changePassword', [session(), $('accOld').value, $('np1').value]).then(r => { lsSet('qatif_session', r.session); alert(r.message); renderAccount(); }).catch(onlyErr);
+  }
+  function logoutUser() { lsSet('qatif_session', ''); account = { state: 'guest', name: '' }; accView = 'login'; window._thumbs = {}; paintAccount(); renderAccount(); }
 
   // ===== التواصل مع الإدارة =====
   function openContact() { $('ctName').value = $('ctName').value || account.name; openModal('contactModal'); }
@@ -2159,7 +2425,7 @@
   // ===== التنبيهات =====
   const notifyPref = () => lsGet('qatif_notify') || 'off';
   function openNotify() {
-    document.querySelectorAll('input[name=ntf]').forEach(r => { r.checked = r.value === notifyPref(); });
+    document.querySelectorAll('input[name=ntf]').forEach(r => { r.checked = r.value === (notifyPref() === 'both' ? 'Weddings' : notifyPref()); });
     openModal('notifyModal');
   }
   async function saveNotify() {
@@ -2204,7 +2470,7 @@
   function mapField(id, label) {
     return `<div class="form-group"><label>${label}</label>
       <input type="text" id="${id}" inputmode="url" placeholder="الصق رابط خرائط جوجل" style="direction:ltr;">
-      <div class="share-row"><button type="button" class="btn btn-outline btn-sm" onclick="useMyLocation('${id}')">📍 موقعي الحالي</button>
+      <div class="act-row"><button type="button" class="btn btn-outline btn-sm" onclick="useMyLocation('${id}')">📍 موقعي الحالي</button>
       <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" style="text-decoration:none;" href="https://www.google.com/maps">فتح خرائط جوجل</a></div></div>`;
   }
   function useMyLocation(id) {
@@ -2246,7 +2512,7 @@
       + '&details=' + encodeURIComponent(`${w.groom} / ${w.bride_father}`);
     return `<div class="soc-sec"><h4>🗓 التقويم والتذكير</h4>
       <div class="form-group"><label>ذكّرني قبل المناسبة</label><select id="calRemind"><option value="1440">بيوم</option><option value="180">بثلاث ساعات</option><option value="60">بساعة</option><option value="0">بدون تذكير</option></select></div>
-      <div class="share-row"><button type="button" class="btn btn-primary btn-sm" onclick="addToCalendar()">أضف لتقويم الجوال</button>
+      <div class="act-row"><button type="button" class="btn btn-primary btn-sm" onclick="addToCalendar()">أضف لتقويم الجوال</button>
       <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" style="text-decoration:none;" href="${esc(g)}">تقويم جوجل</a></div>
       <p class="sub">الوقت المسجل تقريبي (${w.time === 'نهاراً' ? '12 ظهراً' : '8 مساءً'}). التذكير المختار يعمل مع «تقويم الجوال»؛ وفي تقويم جوجل اضبطه من التطبيق نفسه.</p></div>`;
   }
@@ -2283,16 +2549,15 @@
 
   // ===== المساعد (يعمل داخل الجهاز، ولا يرسل أي بيانات) =====
   const HELP = [
-    { q: 'إضافة زواج', k: ['اضيف زواج', 'اضافه زواج', 'اضافه مناسبه', 'اضيف مناسبه', 'دعوه'], a: 'في تبويب «مناسبات الزواج» اضغط «إضافة مناسبة زواج جديدة»، عبّئ الحقول ثم أرسلها. تظهر بعد اعتماد الإدارة.', act: ['فتح النموذج', () => openWeddingForm()] },
-    { q: 'إضافة وفاة', k: ['وفاه', 'متوفي', 'توفي', 'نعي'], a: 'يكفي الاسم والبلدة والجنس، ثم أضف التشييع والفاتحة لاحقاً من «طلباتي».', act: ['فتح الاستمارة', () => openDeathForm()] },
-    { q: 'تعديل طلبي', k: ['تعديل', 'اعدل', 'تحديث', 'طلباتي', 'رمز'], a: 'افتح «طلباتي». إذا كنت على جهاز آخر أدخل رمز التعديل الذي ظهر لك بعد الإرسال.', act: ['فتح طلباتي', () => openMine()] },
-    { q: 'الحساب والتوثيق', k: ['حساب', 'تسجيل', 'دخول', 'توثيق', 'كلمه المرور', 'الرقم السري'], a: 'التسجيل برقم الجوال وكلمة مرور. بعدها توثقك الإدارة. إذا نسيت كلمة المرور راسل الإدارة.', act: ['فتح حسابي', () => openAccount()] },
-    { q: 'الصور', k: ['صور', 'صوره', 'البوم', 'فيديو'], a: 'ألبوم المناسبة داخل صفحة تفاصيلها. المشاهدة والرفع للمسجلين الموثقين، وكل ملف يُراجع قبل ظهوره.' },
+    { q: 'إضافة زواج', k: ['اضيف زواج', 'اضافه زواج', 'اضافه مناسبه', 'اضيف مناسبه', 'دعوه'], a: 'اضغط «➕ إضافة» أعلى الجدول. يُنشر طلبك بعد اعتماد الإدارة.', act: ['فتح النموذج', () => openWeddingForm()] },
+    { q: 'تعديل طلبي', k: ['تعديل', 'اعدل', 'تحديث', 'طلباتي', 'رمز'], a: 'من ☰ افتح «طلباتي». إذا كنت على جهاز آخر أدخل رمز التعديل الذي ظهر لك بعد الإرسال.', act: ['فتح طلباتي', () => openMine()] },
+    { q: 'الحساب والتوثيق', k: ['حساب', 'تسجيل', 'دخول', 'توثيق', 'كلمه المرور', 'الرقم السري'], a: 'التسجيل مطلوب لرفع الصور والفيديوهات فقط: بالبريد (يصلك رمز) أو برقم الجوال وتوثقه الإدارة. ونسيان كلمة المرور من نفس النافذة.', act: ['فتح حسابي', () => openAccount()] },
+    { q: 'الصور', k: ['صور', 'صوره', 'البوم', 'فيديو'], a: 'ألبوم المناسبة داخل صفحة تفاصيلها. المشاهدة للجميع، والرفع للمسجلين الموثقين، وكل ملف يُراجع قبل ظهوره.' },
     { q: 'تثبيت التطبيق', k: ['تثبيت', 'تنزيل', 'تحميل التطبيق', 'ايفون', 'اندرويد'], a: 'اضغط زر «تثبيت» أعلى الصفحة واتبع الخطوات. لا يحتاج إلى المتجر.', act: ['تثبيت', () => installApp()] },
-    { q: 'التنبيهات', k: ['تنبيه', 'اشعار', 'كتم'], a: 'من زر «التنبيهات» اختر: زواج، وفيات، كلاهما، أو كتم. يفحص التطبيق الجديد عند فتحه وأثناء بقائه مفتوحاً.', act: ['فتح التنبيهات', () => openNotify()] },
+    { q: 'التنبيهات', k: ['تنبيه', 'اشعار', 'كتم'], a: 'من ☰ ثم «التنبيهات» فعّل إشعارات الزواج أو اكتمها.', act: ['فتح التنبيهات', () => openNotify()] },
     { q: 'التقويم', k: ['تقويم', 'تذكير', 'ذكرني'], a: 'افتح تفاصيل المناسبة، واختر وقت التذكير ثم «أضف لتقويم الجوال».' },
     { q: 'الموقع', k: ['موقع', 'خريطه', 'لوكيشن', 'وين', 'اين'], a: 'في تفاصيل المناسبة زر «الموقع». وعند الإضافة الصق رابط خرائط جوجل أو اضغط «موقعي الحالي» إذا كنت في المكان.' },
-    { q: 'تواصل مع الإدارة', k: ['تواصل', 'اداره', 'شكوي', 'مشكله', 'اقتراح', 'حذف'], a: 'اكتب رسالتك من زر «تواصل معنا».', act: ['كتابة رسالة', () => openContact()] },
+    { q: 'تواصل مع الإدارة', k: ['تواصل', 'اداره', 'شكوي', 'مشكله', 'اقتراح', 'حذف'], a: 'اكتب رسالتك من ☰ ثم «تواصل معنا».', act: ['كتابة رسالة', () => openContact()] },
     { q: 'الخصوصية', k: ['خصوصيه', 'تشفير', 'رقمي', 'بياناتي'], a: 'اسم رافع الطلب ورقمه وبيانات الحساب تُخزن مشفرة، ولا يراها الزوار.' }
   ];
   function say(who, text, extra) {
@@ -2307,7 +2572,7 @@
     text = String(text || '').trim(); if (!text) return;
     say('me', text); $('botText').value = '';
     const n = xlNorm(text);
-    // البحث عن اسم في المناسبات والوفيات
+    // البحث عن اسم في المناسبات
     const words = n.split(' ').map(x => x.replace(/[؟?!.،]/g, '')).filter(x => x.length > 2 && !['متي', 'زواج', 'وين', 'اين', 'فاتحه', 'عزاء', 'وفاه', 'مناسبه', 'ابحث', 'عن'].includes(x));
     const hit = rec => words.length && words.every(x => xlNorm(rec).indexOf(x) > -1);
     const ws = weddingsData.filter(w => hit(w.groom + ' ' + w.bride_father)).slice(0, 4);
@@ -2332,28 +2597,36 @@
   }
 
   // ===== المدير: المستخدمون والرسائل =====
+  const USER_LABEL = { pending: 'بانتظار التوثيق', active: 'موثق', blocked: 'موقوف' };
+  const userLine = u => u.phone ? `<a href="https://wa.me/${esc(u.phone)}" target="_blank" rel="noopener" dir="ltr">+${esc(u.phone)}</a>` : `<span dir="ltr">${esc(u.email)}</span>`;
+  const userBtn = (u, a, t, c) => `<button type="button" class="btn ${c} btn-sm" data-id="${esc(u.id)}" data-a="${a}" onclick="userAct(this)">${t}</button>`;
   function loadAdminUsers() {
     callApi('adminUsers', [adminSession.pass]).then(res => {
-      const label = { pending: 'بانتظار التوثيق', active: 'موثق', blocked: 'موقوف' };
-      $('adminUsersList').innerHTML = res.data.length ? res.data.map(u => {
-        const b = (a, t, c) => `<button type="button" class="btn ${c} btn-sm" data-id="${esc(u.id)}" data-a="${a}" onclick="userAct(this)">${t}</button>`;
-        return `<div class="cm"><div class="sub-row"><strong>${esc(u.name)}</strong><span class="badge ${u.status === 'active' ? 'badge-approved' : 'badge-pending'}">${label[u.status] || esc(u.status)}</span></div>
-          <p><a href="tel:+${esc(u.phone)}" dir="ltr">+${esc(u.phone)}</a> <span class="sub">• ${esc(u.created_at)}</span></p>
-          <div class="share-row">${u.status !== 'active' ? b('approve', 'توثيق', 'btn-success') : b('block', 'إيقاف', 'btn-outline')}${b('reset', 'كلمة مرور مؤقتة', 'btn-outline')}${b('delete', 'حذف', 'btn-danger')}</div></div>`;
-      }).join('') : '<p class="sub">لا يوجد مسجلون بعد.</p>';
+      adminData.users = res.data;
+      $('adminUsersList').innerHTML = res.data.length ? res.data.map(u => `<div class="cm"><div class="sub-row"><strong>${esc(u.name)}</strong><span class="badge ${u.status === 'active' ? 'badge-approved' : 'badge-pending'}">${USER_LABEL[u.status] || esc(u.status)}</span></div>
+          <p>${userLine(u)} <span class="sub">• ${esc(u.created_at)}</span></p>
+          <div class="act-row">${u.status !== 'active' ? userBtn(u, 'approve', 'توثيق', 'btn-success') : userBtn(u, 'block', 'إيقاف', 'btn-outline')}${userBtn(u, 'reset', 'كلمة مرور مؤقتة', 'btn-outline')}${userBtn(u, 'delete', 'حذف', 'btn-danger')}</div></div>`).join('') : '<p class="sub">لا يوجد مسجلون بعد.</p>';
+      renderQueue();
     }).catch(onlyErr);
   }
   function userAct(btn) {
-    const a = btn.dataset.a;
-    if (a === 'delete' && !confirm('حذف الحساب نهائياً؟')) return;
-    if (a === 'reset' && !confirm('هل تأكدت من هوية صاحب الحساب؟')) return;
-    callApi('userAction', [btn.dataset.id, a, adminSession.pass]).then(r => { if (r.temp) prompt(r.message, r.temp); else alert(r.message); loadAdminUsers(); }).catch(onlyErr);
+    const a = btn.dataset.a, u = adminData.users.filter(x => x.id === btn.dataset.id)[0] || {};
+    const ask = { approve: 'توثيق', block: 'إيقاف', delete: 'حذف نهائياً', reset: 'هل تأكدت من هوية صاحب الحساب؟ كلمة مرور مؤقتة لـ' };
+    if (!confirm(`${ask[a]} ${u.name || ''}؟`)) return;
+    callApi('userAction', [btn.dataset.id, a, adminSession.pass]).then(r => {
+      if (r.temp) {
+        prompt('كلمة المرور المؤقتة (سيُطلب منه تغييرها عند الدخول):', r.temp);
+        if (u.phone && confirm('فتح واتساب لإرسالها له؟')) window.open(`https://wa.me/${u.phone}?text=${encodeURIComponent('كلمة المرور المؤقتة: ' + r.temp)}`);
+      } else alert(r.message);
+      loadAdminUsers();
+    }).catch(onlyErr);
   }
   function loadAdminMessages() {
     callApi('adminMessages', [adminSession.pass]).then(res => {
+      adminData.msgs = res.data; setTimeout(renderQueue);
       $('adminMsgList').innerHTML = res.data.length ? res.data.map(m => `<div class="cm"><div class="sub-row"><strong>${esc(m.name)}</strong><span class="badge ${m.status === 'done' ? 'badge-approved' : 'badge-pending'}">${m.status === 'done' ? 'منجزة' : 'جديدة'}</span></div>
         <p style="white-space:pre-wrap;">${esc(m.text)}</p><p class="sub">${esc(m.phone)} • ${esc(m.created_at)}</p>
-        <div class="share-row">${m.status === 'done' ? '' : `<button type="button" class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="done" onclick="msgAct(this)">تمت</button>`}
+        <div class="act-row">${m.status === 'done' ? '' : `<button type="button" class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="done" onclick="msgAct(this)">تمت</button>`}
         <button type="button" class="btn btn-danger btn-sm" data-id="${esc(m.id)}" data-a="delete" onclick="msgAct(this)">حذف</button></div></div>`).join('') : '<p class="sub">لا توجد رسائل.</p>';
     }).catch(onlyErr);
   }
@@ -2401,9 +2674,47 @@
   }
 
   function keepContacts(keep) {
-    ['wContactName', 'wContactPhone'].forEach(id => { $(id).required = !keep; });
-    $('wContactName').placeholder = keep ? 'اتركه فارغاً للإبقاء على المسجل' : '';
-    $('wContactPhone').placeholder = keep ? 'اتركه فارغاً للإبقاء على المسجل' : '05xxxxxxxx';
+    ['wContactName', 'wContactEmail'].forEach(id => { $(id).required = !keep; });
+    const hint = 'اتركه فارغاً للإبقاء على المسجل';
+    $('wContactName').placeholder = keep ? hint : 'اسمك الكامل';
+    $('wContactEmail').placeholder = keep ? hint : 'name@example.com';
+    $('wContactPhone').placeholder = keep ? hint : '05xxxxxxxx';
+  }
+
+  // ===== والد العروس والمكان =====
+  function brideText() { const n = $('wBrideFather').value.trim(), p = $('wBridePrefix').value; return n && p && n.indexOf('كريمة') !== 0 ? p + ' ' + n : n; }
+  function fillBride(v) {
+    const found = ['كريمة الحاج المرحوم', 'كريمة السيد المرحوم', 'كريمة الحاج', 'كريمة السيد'].filter(p => v.indexOf(p + ' ') === 0)[0] || '';
+    $('wBridePrefix').value = found; $('wBrideFather').value = v.slice(found.length).trim();
+  }
+  function venueTowns() {
+    const map = new Map();
+    const put = (n, t) => { if (!n) return; if (!map.has(n)) map.set(n, new Set()); if (t) map.get(n).add(t); };
+    Object.keys(VENUES_BY_TOWN).forEach(t => VENUES_BY_TOWN[t].forEach(n => put(n, t)));
+    weddingsData.forEach(w => put(w.place_name, w.town));
+    return map;
+  }
+  function drawVenues() {
+    const el = $('wPlaceSelect'); if (!el || !$('pkList')) return;
+    const town = getCombo('wTown'), v = el.value, term = xlNorm($('pkSearch').value.trim());
+    const mine = [], rest = [];
+    venueTowns().forEach((towns, n) => { if (!term || xlNorm(n).indexOf(term) > -1) (town && towns.has(town) ? mine : rest).push([n, Array.from(towns).join('، ')]); });
+    const list = (title, a, cls, showTown) => `<div class="pk-head ${cls}">${esc(title)} (${a.length})</div>` + (a.sort((x, y) => x[0].localeCompare(y[0], 'ar')).map(x => `<button type="button" class="pk-item" data-v="${esc(x[0])}">${esc(x[0])}${showTown && x[1] ? `<small> — ${esc(x[1])}</small>` : ''}</button>`).join('') || '<p class="hint pk-empty">لا توجد نتائج</p>');
+    $('pkList').innerHTML = town ? list('📍 أماكن في ' + town, mine, 'mine') + list('أماكن خارج ' + town, rest, '', true) : '<p class="hint pk-empty">👆 اختر البلد أولاً لتظهر أماكنه في الأعلى.</p>' + list('كل الأماكن', rest, '', true);
+    const chosen = v && v !== '__other';
+    $('pkChosen').style.display = chosen ? 'flex' : 'none'; $('pkName').textContent = chosen ? '✓ ' + v : '';
+    $('pkBrowse').style.display = v ? 'none' : 'block';
+    $('pkBack').style.display = v === '__other' ? 'inline' : 'none';
+    paintMapLink();
+  }
+  function pickVenue(v) { const el = $('wPlaceSelect'); el.value = v; onCombo(el); $('wPlaceOther').required = v === '__other'; drawVenues(); if (v === '__other') $('wPlaceOther').focus(); }
+  function pickClick(e) { const b = e.target.closest('.pk-item'); if (b) pickVenue(b.dataset.v); }
+  function resetPicker() { $('pkSearch').value = ''; drawVenues(); }
+  function townChanged() { $('wPlaceSelect').value = ''; onCombo($('wPlaceSelect')); resetPicker(); }
+  function paintMapLink() {
+    const a = $('wMapLink'), v = getCombo('wPlaceSelect');
+    a.style.display = v ? 'block' : 'none';
+    if (v) a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v + ' ' + getCombo('wTown') + ' القطيف');
   }
 
   // ===== التحقق بخطوتين =====
@@ -2431,7 +2742,7 @@
   function initExtras() {
     $('wMapBox').innerHTML = mapField('wMap', 'موقع المناسبة على الخريطة (اختياري)');
     $('dMapBox').innerHTML = mapField('dFuneralMap', 'موقع التشييع (اختياري)') + mapField('dMenMap', 'موقع فاتحة الرجال (اختياري)') + mapField('dWomenMap', 'موقع فاتحة النساء (اختياري)');
-    ['wCardImg', 'dPhoto'].forEach(id => $(id).addEventListener('change', e => guardImage(e.target)));
+    ['dPhoto'].forEach(id => $(id).addEventListener('change', e => guardImage(e.target)));
     ['weddingForm', 'deathForm'].forEach(id => $(id).addEventListener('reset', () => $(id).querySelectorAll('input[type=file]').forEach(f => f.dataset.ok = '')));
     if (isStandalone() || (window.google.script.host)) $('installBtn').style.display = 'none';
     paintAccount(); refreshAccount();
