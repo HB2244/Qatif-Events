@@ -348,6 +348,24 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
 #monthGrid button.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
 #monthGrid button.sel small{color:#fff}
 #monthGrid em{position:absolute;top:-3px;left:-2px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#dc2626;color:#fff;font-style:normal;font-size:.72rem;font-weight:bold;line-height:18px}
+.inv-add,.inv-manual{display:flex;gap:.4rem;flex-wrap:wrap}
+.inv-add .btn{flex:1 1 45%;margin:0;text-align:center}
+.inv-add .btn[hidden]{display:none}
+#invSearch{width:100%}
+.inv-manual{margin-top:.5rem;flex-wrap:nowrap}
+.inv-manual input{min-width:0;flex:1;margin:0}
+.inv-manual .btn{width:auto;margin:0}
+.inv-tools{display:flex;gap:1rem;margin:.3rem 0}
+#invList{max-height:240px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.inv-row{display:flex;align-items:center;gap:.5rem;padding:.35rem .5rem;border-bottom:1px solid var(--border)}
+.inv-row input{width:20px;height:20px;margin:0;flex:none}
+.inv-row label{flex:1;min-width:0;cursor:pointer}
+.inv-row small{display:block;color:var(--gray);direction:ltr;text-align:right}
+.inv-row .btn{width:auto;margin:0;padding:.3rem .6rem;flex:none}
+#invText{width:100%}
+#invGuideVideo{display:block;width:100%;max-width:260px;aspect-ratio:9/16;margin:.6rem auto;border-radius:12px;background:#0f5a43}
+#invGuideVideo[hidden]{display:none}
+#invGuideSteps{padding-inline-start:1.4rem;line-height:1.9}
   </style>
 </head>
 <body class="wedding-theme">
@@ -627,6 +645,40 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
   </div>
 </div>
 
+<div id="inviteModal" class="modal" role="dialog" aria-label="إرسال الدعوة">
+  <div class="modal-box">
+    <div class="modal-header"><h3>📨 إرسال الدعوة</h3><span class="close-btn" onclick="closeModal('inviteModal')">&times;</span></div>
+    <p class="hint">🔒 الأسماء والأرقام تبقى في جهازك فقط، ولا تُرسل إلى التطبيق.</p>
+    <button type="button" class="btn btn-outline btn-block" onclick="openInvGuide()">❓ كيف أرسل دعوتي؟ (فيديو قصير)</button>
+    <b class="ui-h">1. أضف الأشخاص</b>
+    <div class="inv-add">
+      <button type="button" class="btn btn-primary" id="invPick" onclick="pickContacts()">👥 من جهات الاتصال</button>
+      <label class="btn btn-outline">📁 ملف جهات اتصال (vcf)<input type="file" accept=".vcf,text/vcard,text/x-vcard" hidden onchange="importVcf(this)"></label>
+    </div>
+    <p class="hint" id="invNoPick" hidden>متصفحك لا يسمح بفتح جهات الاتصال مباشرة (مثل الآيفون والكمبيوتر). استخدم ملف vcf أو أضف يدوياً.</p>
+    <div class="inv-manual"><input id="invName" placeholder="الاسم"><input id="invTel" placeholder="05xxxxxxxx" inputmode="tel" dir="ltr"><button type="button" class="btn btn-outline" onclick="addManual()">＋</button></div>
+    <b class="ui-h">2. اختر المدعوين <span id="invCount"></span></b>
+    <input id="invSearch" placeholder="🔍 ابحث في الأسماء" oninput="drawInvite()">
+    <div class="inv-tools"><button type="button" class="linkbtn" onclick="selectAll(true)">تحديد الكل</button><button type="button" class="linkbtn" onclick="selectAll(false)">إلغاء التحديد</button><button type="button" class="linkbtn" onclick="clearContacts()">مسح القائمة</button></div>
+    <div id="invList"></div>
+    <b class="ui-h">3. نص الدعوة (عدّله كما تحب)</b>
+    <textarea id="invText" rows="7"></textarea>
+    <p class="hint">كلمة {الاسم} يحل محلها اسم كل مدعو.</p>
+    <button type="button" class="btn btn-success btn-block" id="invNext" onclick="sendNext()"></button>
+    <button type="button" class="btn btn-outline btn-block" id="invMany" onclick="shareMany()">📤 إرسال لعدة محادثات دفعة واحدة (بلا أسماء)</button>
+  </div>
+</div>
+<div id="invGuideModal" class="modal" role="dialog" aria-label="طريقة إرسال الدعوة" style="z-index:1100">
+  <div class="modal-box">
+    <div class="modal-header"><h3>❓ طريقة إرسال الدعوة</h3><span class="close-btn" onclick="closeInvGuide()">&times;</span></div>
+    <p class="hint">اختر جهازك (اخترنا لك تلقائياً):</p>
+    <div class="seg" id="invGuideTabs"><button type="button" class="seg-btn" data-v="android">أندرويد</button><button type="button" class="seg-btn" data-v="iphone">آيفون</button><button type="button" class="seg-btn" data-v="pc">كمبيوتر</button></div>
+    <video id="invGuideVideo" controls muted playsinline preload="metadata"></video>
+    <ol id="invGuideSteps"></ol>
+    <p class="hint">الفيديو رسوم توضيحية، وقد يختلف شكل جهازك قليلاً.</p>
+    <button type="button" class="btn btn-success btn-block" onclick="closeInvGuide()">فهمت، ابدأ ✓</button>
+  </div>
+</div>
 <div id="resultModal" class="modal"><div class="modal-box">
   <div class="modal-header"><h3>✅ تم الإرسال للاعتماد</h3><button class="close-btn" onclick="closeModal('resultModal')">&times;</button></div>
   <p>رمز التعديل الخاص بطلبك:</p>
@@ -3555,7 +3607,8 @@ var qrcode = function() {
     wdBody.innerHTML = `<div class="wd-names"><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span></div>
       <p style="margin-top:.5rem;">📅 ${dayHeader(w.date, w.time)}</p>
       <p>📍 ${esc(w.place_name)} — ${esc(w.town)}</p>
-      <div class="act-row">${mapBtn('الموقع على الخريطة', w.map_url, w.place_name, w.town)}</div>${card}
+      <div class="act-row">${mapBtn('الموقع على الخريطة', w.map_url, w.place_name, w.town)}</div>
+      <button type="button" class="btn btn-success btn-block" onclick="openInvite()">📨 أرسل الدعوة لمن تختارهم</button>${card}
       <div class="filters" style="margin-top:.6rem;">${w.rid ? `<button type="button" id="evLikeBtn" class="btn btn-outline full" data-r="${esc(w.rid)}" onclick="toggleEventLike(this.dataset.r)">♡ 0</button>` : ''}<button type="button" class="btn btn-outline" onclick="exportOne()">🖼 تصدير كصورة</button>
       <button type="button" class="btn btn-outline" data-id="${esc(w.id)}" onclick="toggleFavorite(this.dataset.id)">${favorites.includes(w.id) ? '❤ في المفضلة' : '♡ إضافة للمفضلة'}</button></div>
       ${calendarBlock(w)}${albumBlock(w.rid)}${shareBlock('w', w.rid, text)}${commentsBlock(w.rid, 'w')}`;
@@ -4815,6 +4868,126 @@ var qrcode = function() {
   $('uiChecks').onchange = () => { UI.off = [...document.querySelectorAll('#uiChecks input')].filter(x => !x.checked).map(x => x.value); if (UI.off.indexOf('filter') > -1) $('placeFilter').value = UI.place; saveUi(); };
   UI.off = UI.off.filter(k => UI_ITEMS.some(i => i[0] === k));
   applyUi();
+
+  // ===== إرسال الدعوة لأشخاص مختارين (كل شيء في جهاز المستخدم) =====
+  let contacts = [], invSent = {}, invW = null;
+  try { contacts = JSON.parse(localStorage.getItem('qatif_contacts') || '[]'); invSent = JSON.parse(localStorage.getItem('qatif_sent') || '{}'); } catch (e) {}
+  function saveInv() { try { localStorage.setItem('qatif_contacts', JSON.stringify(contacts)); localStorage.setItem('qatif_sent', JSON.stringify(invSent)); } catch (e) {} }
+  function waNumber(raw) {
+    let t = String(raw || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d+]/g, '');
+    if (t[0] === '+') t = t.slice(1).replace(/\+/g, '');
+    else if (t.startsWith('00')) t = t.slice(2);
+    else if (/^05\d{8}$/.test(t)) t = '966' + t.slice(1);
+    else if (/^5\d{8}$/.test(t)) t = '966' + t;
+    if (t.startsWith('96605')) t = '966' + t.slice(4);
+    return /^[1-9]\d{8,14}$/.test(t) ? t : '';
+  }
+  function addContact(name, tel) {
+    const n = waNumber(tel); if (!n) return false;
+    if (contacts.some(c => c.tel === n)) return false;
+    contacts.push({ name: String(name || '').trim().slice(0, 60) || n, tel: n, on: true }); return true;
+  }
+  function afterAdd(added, total) { contacts.sort((a, b) => a.name.localeCompare(b.name, 'ar')); saveInv(); drawInvite(); if (total > 1 || !added) alert(added ? `تمت إضافة ${added} من ${total}.` : 'لم يُضف أحد: الأرقام مكررة أو غير صالحة.'); }
+  function openInvite() {
+    invW = window._curW; if (!invW) return;
+    const i = calInfo(invW);
+    $('invText').value = [`💍 دعوة زواج`, `السلام عليكم {الاسم}`, `يسرنا دعوتكم لحضور زواج ${invW.groom} / ${invW.bride_father}`, `📅 ${dayHeader(invW.date, invW.time)}`, `📍 ${i.where}`,
+      `🗺 ${mapHref(invW.map_url, invW.place_name, invW.town)}`, i.card && `🖼 بطاقة الدعوة: ${i.card}`, i.url && `🔗 ${i.url}`].filter(Boolean).join('\n');
+    const can = 'contacts' in navigator && 'ContactsManager' in window;
+    $('invPick').hidden = !can; $('invNoPick').hidden = can;
+    $('invSearch').value = ''; drawInvite(); openModal('inviteModal');
+    if (!lsGet('qatif_invhelp')) openInvGuide(); // أول مرة تظهر الإرشادات
+  }
+  const INVG_END = ['اضغط «▶ إرسال للتالي».', 'يفتح واتساب والرسالة جاهزة، اضغط زر الإرسال.', 'ارجع إلى التطبيق وكرر حتى تنتهي.'];
+  const INVG = {
+    android: ['افتح مناسبتك واضغط «📨 أرسل الدعوة».', 'اضغط «👥 من جهات الاتصال» (في متصفح Chrome).', 'علّم على من تريد دعوتهم ثم «تم».', ...INVG_END],
+    iphone: ['افتح «جهات الاتصال» في الآيفون واضغط «القوائم».', 'اضغط مطولاً على «كل جهات الاتصال» ثم «تصدير».', 'اختر «حفظ في الملفات» ثم «حفظ».', 'ارجع للتطبيق، وافتح مناسبتك واضغط «📨 أرسل الدعوة».', 'اضغط «📁 ملف جهات اتصال» واختر الملف.', 'علّم على المدعوين.', ...INVG_END],
+    pc: ['افتح contacts.google.com وحدد الأشخاص.', 'اضغط «تصدير» واختر vCard.', 'افتح مناسبتك واضغط «📨 أرسل الدعوة».', 'اضغط «📁 ملف جهات اتصال» واختر الملف.', 'علّم على المدعوين.', ...INVG_END]
+  };
+  function deviceKind() {
+    const u = navigator.userAgent;
+    if (/android/i.test(u)) return 'android';
+    if (/iphone|ipad|ipod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'iphone';
+    return 'pc';
+  }
+  function showInvGuide(k) {
+    document.querySelectorAll('#invGuideTabs button').forEach(b => b.classList.toggle('active', b.dataset.v === k));
+    const v = $('invGuideVideo'); v.hidden = false; v.onerror = () => { v.hidden = true; }; v.src = `help-${k}.mp4`;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    $('invGuideSteps').innerHTML = INVG[k].map(x => `<li>${x}</li>`).join('');
+  }
+  function openInvGuide() { openModal('invGuideModal'); showInvGuide(deviceKind()); }
+  function closeInvGuide() {
+    $('invGuideVideo').pause(); closeModal('invGuideModal'); document.body.style.overflow = 'hidden';
+    try { localStorage.setItem('qatif_invhelp', '1'); } catch (e) {}
+  }
+  $('invGuideTabs').onclick = e => { const b = e.target.closest('button'); if (b) showInvGuide(b.dataset.v); };
+  async function pickContacts() {
+    try {
+      const list = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+      let added = 0; list.forEach(c => { if (addContact((c.name || [])[0], (c.tel || [])[0])) added++; });
+      if (list.length) afterAdd(added, list.length);
+    } catch (e) { alert('تعذر فتح جهات الاتصال. استخدم ملف vcf أو أضف يدوياً.'); }
+  }
+  function parseVcf(text) {
+    const qp = v => { try { return decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi, '%$1')); } catch (e) { return v; } };
+    const lines = text.replace(/=\r?\n(?!(BEGIN|END|TEL|FN|N|EMAIL)[:;])/g, '').replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+    const out = []; let cur = null;
+    lines.forEach(l => {
+      if (/^BEGIN:VCARD/i.test(l)) cur = { name: '', tel: '' };
+      else if (/^END:VCARD/i.test(l)) { if (cur && cur.tel) out.push(cur); cur = null; }
+      else if (cur) {
+        const i = l.indexOf(':'); if (i < 0) return;
+        const key = l.slice(0, i).toUpperCase().replace(/^ITEM\d+\./, ''), val = l.slice(i + 1);
+        if (key === 'FN' || key.startsWith('FN;')) cur.name = /QUOTED-PRINTABLE/.test(key) ? qp(val) : val.replace(/\\([,;])/g, '$1');
+        else if ((key === 'TEL' || key.startsWith('TEL;')) && (!cur.tel || /CELL|MOBILE|IPHONE/.test(key))) cur.tel = val.replace(/^tel:/i, '');
+      }
+    });
+    return out;
+  }
+  function importVcf(input) {
+    const f = input.files[0]; input.value = ''; if (!f) return;
+    if (f.size > 8e6) return alert('الملف كبير جداً.');
+    f.text().then(t => { const list = parseVcf(t); let added = 0; list.forEach(c => { if (addContact(c.name, c.tel)) added++; }); afterAdd(added, list.length); });
+  }
+  function addManual() {
+    if (!waNumber($('invTel').value)) return alert('اكتب رقم جوال صحيحاً، مثل 05xxxxxxxx');
+    if (!addContact($('invName').value, $('invTel').value)) return alert('الرقم مضاف من قبل.');
+    $('invName').value = $('invTel').value = ''; afterAdd(1, 1);
+  }
+  const invKey = () => invW.rid || invW.id;
+  const wasSent = c => (invSent[invKey()] || []).indexOf(c.tel) > -1;
+  const waLink = c => `https://wa.me/${c.tel}?text=` + encodeURIComponent($('invText').value.replace(/\{الاسم\}/g, c.name === c.tel ? '' : c.name));
+  function drawInvite() {
+    const q = xlNorm($('invSearch').value);
+    $('invList').innerHTML = contacts.map((c, i) => (q && xlNorm(c.name + ' ' + c.tel).indexOf(q) < 0) ? '' :
+      `<div class="inv-row"><input type="checkbox" id="inv${i}" ${c.on ? 'checked' : ''} onchange="toggleContact(${i}, this.checked)"><label for="inv${i}">${esc(c.name)}<small>+${c.tel}</small></label>
+       <button type="button" class="btn ${wasSent(c) ? 'btn-outline' : 'btn-success'} btn-sm" onclick="sendTo(${i})">${wasSent(c) ? '✓ أُرسلت' : 'إرسال'}</button></div>`).join('') || '<p class="empty">لا توجد أسماء بعد. أضف من الأعلى.</p>';
+    const chosen = contacts.filter(c => c.on), left = chosen.filter(c => !wasSent(c));
+    $('invCount').textContent = chosen.length ? `(${chosen.length})` : '';
+    $('invNext').disabled = !left.length;
+    $('invNext').textContent = !chosen.length ? 'اختر المدعوين أولاً' : left.length ? `▶ إرسال للتالي: ${left[0].name} (بقي ${left.length})` : '✓ أُرسلت لكل المختارين';
+  }
+  function toggleContact(i, on) { contacts[i].on = on; saveInv(); drawInvite(); }
+  function selectAll(on) { contacts.forEach(c => { c.on = on; }); saveInv(); drawInvite(); }
+  function clearContacts() { if (!contacts.length || !confirm('مسح كل الأسماء من هذا الجهاز؟')) return; contacts = []; invSent = {}; saveInv(); drawInvite(); }
+  function sendTo(i) {
+    const c = contacts[i];
+    window.open(waLink(c), '_blank', 'noopener');
+    if (!wasSent(c)) (invSent[invKey()] = invSent[invKey()] || []).push(c.tel);
+    saveInv(); drawInvite();
+  }
+  function sendNext() { const i = contacts.findIndex(c => c.on && !wasSent(c)); if (i > -1) sendTo(i); }
+  function shareMany() {
+    const text = $('invText').value.replace(/ ?\{الاسم\}/g, ''), data = { text };
+    const m = /^data:(image\/\w+);base64,(.+)$/.exec(invW.card_img || '');
+    if (m && navigator.canShare) {
+      const file = new File([Uint8Array.from(atob(m[2]), x => x.charCodeAt(0))], 'دعوة.' + m[1].split('/')[1], { type: m[1] });
+      if (navigator.canShare({ files: [file] })) data.files = [file];
+    }
+    if (navigator.share) navigator.share(data).catch(() => {});
+    else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
 </script>
 </body>
 </html>
