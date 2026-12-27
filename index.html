@@ -2239,15 +2239,15 @@ body.wedding-theme.ui-purple tr.ev:nth-of-type(even) td{background:#f1edfb !impo
     $('totpBody').innerHTML = on
       ? `<p class="sub">✓ مفعّل.</p><div class="form-group"><input type="text" id="totpCode" inputmode="numeric" maxlength="6" placeholder="رمز التطبيق لإيقافه"></div>
          <button type="button" class="btn btn-outline btn-block" onclick="totpOff()">إيقاف</button>`
-      : `<p class="sub">يطلب رمزاً من تطبيق في جوالك (مثل Google Authenticator) مع كلمة المرور.</p>
+      : `<p class="sub">يطلب رمزاً من تطبيق في جوالك (Microsoft Authenticator) مع كلمة المرور.</p>
          <button type="button" class="btn btn-primary btn-block" onclick="totpStart()">تفعيل</button>`;
   }
   function totpStart() {
     callApi('totpSetup', [adminSession.pass]).then(r => {
-      $('totpBody').innerHTML = `<p>1. في تطبيق المصادقة اختر «إدخال مفتاح إعداد» وأضف هذا المفتاح (لا تصوره ولا ترسله):</p>
+      $('totpBody').innerHTML = `<p>1. في Microsoft Authenticator اضغط + ثم «حساب آخر» ثم «إدخال الرمز يدوياً»، واكتب اسم الحساب وهذا المفتاح (لا تصوره ولا ترسله):</p>
         <p dir="ltr" style="word-break:break-all;font-weight:bold;text-align:center;margin:.5rem 0;">${esc(r.secret)}</p>
-        <a class="btn btn-outline btn-block" style="text-decoration:none;margin-bottom:.6rem;" href="otpauth://totp/Qatif%20Admin?secret=${esc(r.secret)}&issuer=HB">فتح في تطبيق المصادقة (من الجوال)</a>
-        <p>2. اكتب الرمز الظاهر في التطبيق:</p>
+        <a class="btn btn-outline btn-block" style="text-decoration:none;margin-bottom:.6rem;" href="otpauth://totp/Qatif%20Admin?secret=${esc(r.secret)}&issuer=HB">إضافة تلقائية (إذا فتح Microsoft Authenticator)</a>
+        <p>2. اكتب الرمز المكون من 6 أرقام الظاهر في Microsoft Authenticator:</p>
         <div class="form-group"><input type="text" id="totpCode" inputmode="numeric" maxlength="6"></div>
         <button type="button" class="btn btn-success btn-block" onclick="totpOn()">تأكيد التفعيل</button>`;
     }).catch(onlyErr);
