@@ -378,7 +378,8 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
 
 <div class="container">
   <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('weddings', this)"><span class="ic">💍</span><span>مناسبات الزواج</span></button>
+    <button class="tab-btn active" onclick="switchKind('', this)"><span class="ic">💍</span><span>مناسبات الزواج</span></button>
+    <button class="tab-btn" onclick="switchKind('k', this)"><span class="ic">💞</span><span>مناسبات الخطوبة</span></button>
     <button class="tab-btn" onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
   </nav>
 
@@ -460,7 +461,7 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
           <div class="admin-card"><button type="button" class="btn btn-outline btn-sm" onclick="loadStats()">🔄 تحديث</button><div id="statsBody"></div></div>
         </details>
         <details id="dW">
-          <summary>💍 كل مناسبات الزواج (بحث وتعديل)</summary>
+          <summary>💍 كل المناسبات: الزواج والخطوبة (بحث وتعديل)</summary>
       <div class="admin-card">
         <input type="text" id="adminSearchW" placeholder="🔍 ابحث بالاسم أو المكان في كل السجلات" oninput="renderAdminWeddings()" style="margin-bottom:.4rem;">
         <p id="adminWMeta" class="sub" style="margin-bottom:.6rem;"></p>
@@ -755,7 +756,7 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
   <div class="modal-header"><h3>🔔 التنبيهات</h3><button type="button" class="close-btn" onclick="closeModal('notifyModal')">&times;</button></div>
   <p class="sub">نبّهني عند إضافة:</p>
     <div class="check-group" style="flex-direction:column;margin:.6rem 0 1rem;">
-      <label><input type="radio" name="ntf" value="Weddings"> 🔔 تفعيل إشعارات الزواج</label>
+      <label><input type="radio" name="ntf" value="Weddings"> 🔔 تفعيل إشعارات المناسبات</label>
       <label><input type="radio" name="ntf" value="off"> 🔕 كتم الإشعارات</label></div>
     <p class="sub" style="margin-bottom:.8rem;">تصل التنبيهات عند فتح التطبيق وأثناء بقائه مفتوحاً، ولا تصل وهو مغلق.</p>
     <button type="button" class="btn btn-primary btn-block" onclick="saveNotify()">حفظ</button>
@@ -3125,12 +3126,36 @@ var qrcode = function() {
 
 </script>
 <script>
-  const APP_VERSION = '18';
+  const APP_VERSION = '19';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين","الجارودية"];
   // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
   const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
   const VENUES = Array.from(new Set(Object.values(VENUES_BY_TOWN).flat()));
   let weddingsData = [], adminSession = null;
+  // ===== الخطوبة (عقد القران): نفس قسم الزواج ونفرّق بينهما بالحقل kind =====
+  let allEvents = [], curKind = '';
+  const isK = w => (w ? w.kind || '' : curKind) === 'k';
+  const kw = w => isK(w) ? 'عقد قران' : 'زواج';
+  const kwIcon = w => isK(w) ? '💞' : '💍';
+  let formKind = ''; // نوع المناسبة المفتوحة في النموذج
+  const ofKind = d => d.filter(w => (w.kind || '') === curKind);
+  function switchKind(k, btn) {
+    curKind = k; weddingsData = ofKind(allEvents); selDay = '';
+    $('wSearch').value = ''; refreshLists(); $('placeFilter').value = '';
+    switchTab('weddings', btn); renderWeddings();
+  }
+  function paintKindForm() {
+    const curKind = formKind;
+    const set = (id, t) => { const l = $(id).closest('.form-group').querySelector('label'); l.textContent = t; };
+    set('wGroom', curKind ? 'اسم الخاطب الثلاثي *' : 'اسم العريس الثلاثي *');
+    set('wBridePrefix', curKind ? 'صفة المخطوبة *' : 'صفة العروس *');
+    set('wBrideFather', curKind ? 'اسم والد المخطوبة الثلاثي *' : 'اسم والد العروس الثلاثي *');
+    set('wDate', curKind ? 'تاريخ عقد القران *' : 'تاريخ الزواج *');
+    set('wTime', curKind ? 'توقيت عقد القران *' : 'توقيت الزواج *');
+    const who = curKind ? 'المخطوبة' : 'العروس', f = $('wBrideFather'), h = f.closest('.form-group').previousElementSibling.querySelector('.hint, small');
+    f.placeholder = 'الاسم الثلاثي لوالد ' + who;
+    if (h) h.textContent = `اختر «المرحوم» إذا كان والد ${who} متوفى`;
+  }
   let favorites = [];
   try { favorites = JSON.parse(localStorage.getItem('qatif_favs') || '[]'); } catch (e) {}
 
@@ -3239,7 +3264,7 @@ var qrcode = function() {
         } catch (err) { meta.textContent = '⚠ خطأ في عرض القائمة: ' + err.message; }
       }).withFailureHandler(() => { meta.textContent = '⚠ تعذر الاتصال بالخادم لتحديث القائمة.'; }).getData(type, false, '');
     };
-    load('Weddings', 'weddingsMeta', w => w.groom || w.bride_father, d => { checkNew('Weddings', d); weddingsData = d; refreshLists(); renderWeddings(); openFromHash(); });
+    load('Weddings', 'weddingsMeta', w => w.groom || w.bride_father, d => { checkNew('Weddings', d); allEvents = d; weddingsData = ofKind(d); refreshLists(); renderWeddings(); openFromHash(); });
   }
 
   function toggleFavorite(id) {
@@ -3413,7 +3438,7 @@ var qrcode = function() {
   }
 
   const weddingFields = () => ({
-    groom: wGroom.value.trim(), bride_father: brideText(), town: getCombo('wTown'), place_name: getCombo('wPlaceSelect'),
+    kind: formKind, groom: wGroom.value.trim(), bride_father: brideText(), town: getCombo('wTown'), place_name: getCombo('wPlaceSelect'),
     date: wDate.value, time: wTime.value, map_url: mapValue('wMap'),
     contact_name: wContactName.value.trim(), contact_email: $('wContactEmail').value.trim(), contact_phone: wContactPhone.value.trim()
   });
@@ -3505,7 +3530,7 @@ var qrcode = function() {
       if (!r.map_url) missing.push('الموقع على الخريطة'); if (!cardSrc(r)) missing.push('بطاقة الدعوة');
       const ok = String(r.status).trim().toLowerCase() === 'approved';
       return `<div class="admin-card">
-        <div class="sub-row"><strong>💍 ${esc(r.groom)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
+        <div class="sub-row"><strong>${kwIcon(r)} ${esc(r.groom)}</strong><span class="badge ${ok ? 'badge-approved' : 'badge-pending'}">${ok ? 'منشور' : 'بانتظار الاعتماد'}</span></div>
         <p style="margin:.5rem 0;">${missing.length ? '➕ يمكنك إضافة: ' + esc(missing.join('، ')) : '✔ المعلومات مكتملة'}</p>
         <p style="font-size:.8rem;color:var(--gray);" dir="ltr">${esc(tk)}</p>
         <div class="filters" style="margin-top:.5rem;">
@@ -3527,6 +3552,7 @@ var qrcode = function() {
   }
   function fillWeddingForm(r) {
     document.getElementById('weddingForm').reset(); resetCombos();
+    formKind = r.kind || ''; paintKindForm();
     wGroom.value = r.groom || ''; fillBride(r.bride_father || '');
     setCombo('wTown', r.town); setCombo('wPlaceSelect', r.place_name); resetPicker();
     wDate.value = normDate(r.date); wTime.value = r.time || 'ليلاً';
@@ -3602,7 +3628,7 @@ var qrcode = function() {
   function openWeddingDetail(w) {
     window._curW = w;
     if (w.rid) track('view', w.rid);
-    const text = `💍 دعوة زواج\n${w.groom} / ${w.bride_father}\n${dayHeader(w.date, w.time)}\n${w.place_name} - ${w.town}`;
+    const text = `${kwIcon(w)} دعوة ${kw(w)}\n${w.groom} / ${w.bride_father}\n${dayHeader(w.date, w.time)}\n${w.place_name} - ${w.town}`;
     const card = cardSrc(w) ? `<img class="wd-card" src="${esc(cardSrc(w))}" alt="بطاقة الدعوة" onclick="showCardCur()" style="cursor:zoom-in" onerror="this.style.display='none'">` : '';
     wdBody.innerHTML = `<div class="wd-names"><strong>${esc(w.groom)}</strong> <span>/ ${esc(w.bride_father)}</span></div>
       <p style="margin-top:.5rem;">📅 ${dayHeader(w.date, w.time)}</p>
@@ -3622,8 +3648,8 @@ var qrcode = function() {
   function openFromHash() {
     if (hashDone) return;
     const m = location.hash.match(/^#w=(.+)$/); if (!m) { hashDone = true; return; }
-    const w = weddingsData.find(x => x.rid === decodeURIComponent(m[1]));
-    if (w) { hashDone = true; openWeddingDetail(w); }
+    const w = allEvents.find(x => x.rid === decodeURIComponent(m[1]));
+    if (w) { hashDone = true; if ((w.kind || '') !== curKind) switchKind(w.kind || '', document.querySelectorAll('.tab-btn')[w.kind ? 1 : 0]); openWeddingDetail(w); }
   }
 
   // ===== تصدير الجدول كصورة (بتنسيق جدول المناسبات) =====
@@ -3653,7 +3679,7 @@ var qrcode = function() {
     const hy = parts(d0, 'islamic-umalqura').year || '', gy = parts(d0, 'gregory').year || '';
     const hm = [], gm = [];
     groups.forEach(g => { const d = new Date(g.date + 'T12:00:00'); const a = parts(d, 'islamic-umalqura').month, b = parts(d, 'gregory').month; if (a && hm.indexOf(a) < 0) hm.push(a); if (b && gm.indexOf(b) < 0) gm.push(b); });
-    bar(0, TH, '#2e7d32', `مناسبات وأفراح القطيف - ${hy}هـ / ${gy}م`, 21);
+    bar(0, TH, '#2e7d32', `${items[0].kind === 'k' ? 'مناسبات الخطوبة (عقد القران) - القطيف' : 'مناسبات وأفراح القطيف'} - ${hy}هـ / ${gy}م`, 21);
     bar(TH, SH, '#6b8e23', `${hm.join(' - ')} / ${gm.join(' - ')}`, 17);
     // شعار HB يسار الترويسة
     const logo = document.querySelector('header .hb-logo');
@@ -3712,7 +3738,7 @@ var qrcode = function() {
     c.textAlign = 'center'; c.fillText(`تحديث بتاريخ يوم ${wdn} ${dp.day || ''} ${dp.month || ''} ${dp.year || ''} م الساعة ${tm}`, W / 2, y + FH / 2);
     return cv;
   }
-  const exportOne = () => openExport([window._curW], 'مناسبة-زواج');
+  const exportOne = () => openExport([window._curW], 'مناسبة-' + kw(window._curW).replace(' ', '-'));
   function saveExport() {
     _exp.cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = _exp.filename + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); });
   }
@@ -3721,7 +3747,7 @@ var qrcode = function() {
   const adminCache = { Weddings: [] };
   function openWeddingForm() {
     editingAdmin = null; editingWed = null; keepContacts(false); document.getElementById('weddingForm').noValidate = false; document.getElementById('weddingForm').reset(); resetCombos(); resetPicker();
-    weddingModalTitle.textContent = '💍 إضافة مناسبة زواج جديدة'; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
+    formKind = curKind; paintKindForm(); weddingModalTitle.textContent = `${kwIcon()} إضافة مناسبة ${kw()} جديدة`; weddingSubmitBtn.textContent = 'إرسال للاعتماد';
     openModal('weddingModal');
   }
   function adminEdit(type, id) {
@@ -3729,7 +3755,7 @@ var qrcode = function() {
     editingAdmin = { type, id };
     document.getElementById('weddingForm').noValidate = true; // المدير غير مقيّد بالحقول الإلزامية
     editingWed = null; fillWeddingForm(rec);
-    weddingModalTitle.textContent = '✏️ تعديل مناسبة زواج (المدير)'; weddingSubmitBtn.textContent = 'حفظ التعديل';
+    weddingModalTitle.textContent = `✏️ تعديل مناسبة ${kw(rec)} (المدير)`; weddingSubmitBtn.textContent = 'حفظ التعديل';
     openModal('weddingModal');
   }
   function submitWeddingAdmin(e) {
@@ -3793,7 +3819,7 @@ var qrcode = function() {
       tiles('👥 الزوار', [['اليوم', d.visits.today], ['آخر 7 أيام', d.visits.week], ['آخر 30 يوماً', d.visits.month], ['الإجمالي', d.visits.total], ['جدد خلال 30 يوماً', d.visits.newMonth]]) +
       `<h4>الزيارات خلال 14 يوماً</h4><div class="cols">${d.series.map(x => `<div title="${x.date}: ${x.visits}"><small>${x.visits || ''}</small><u style="height:${Math.round(x.visits / max * 70)}px"></u><span>${+x.date.slice(8)}</span></div>`).join('')}</div>` +
       tiles('🔔 تحتاج إجراءً', [['مناسبات بانتظار الاعتماد', d.events.pending, 1], ['مستخدمون بانتظار التوثيق', d.users.pending, 1], ['صور بانتظار الاعتماد', d.media.pending, 1]]) +
-      tiles('💍 المحتوى', [['مناسبات قادمة', d.events.upcoming], ['في الأرشيف', d.events.past], ['المستخدمون', d.users.total], ['صور وفيديوهات', d.media.total], ['التعليقات', d.comments], ['رسائل التواصل', d.messages.total]]) +
+      tiles('💍 المحتوى', [['مناسبات قادمة', d.events.upcoming], ['منها خطوبة', d.events.engagement], ['في الأرشيف', d.events.past], ['المستخدمون', d.users.total], ['صور وفيديوهات', d.media.total], ['التعليقات', d.comments], ['رسائل التواصل', d.messages.total]]) +
       tiles('📈 التفاعل', [['فتح المناسبات', d.actions.views], ['إضافة للتقويم', d.actions.calendar], ['تثبيت التطبيق', d.actions.install], ['الإعجابات', d.likes]]) +
       bars('⭐ أكثر المناسبات فتحاً', d.viewed) + bars('🏘 أكثر البلدان مناسبات', d.towns) + bars('🏛 أكثر الأماكن استخداماً', d.places) +
       bars('🗓 المناسبات حسب الشهر', d.months.map(m => [monthName(m[0]), m[1]])) +
@@ -4133,7 +4159,7 @@ var qrcode = function() {
     else { const pend = all.filter(w => String(w.status).trim() !== 'approved'), ok = all.filter(w => String(w.status).trim() === 'approved'); list = pend.concat(ok.slice(0, 60)); }
     adminWeddingsBody.innerHTML = list.map(w => `<tr>
         <td data-label="الحالة">${statusBadge(w)}</td>
-        <td data-label="صاحب المناسبة">${esc(w.groom)} / ${esc(w.bride_father)}</td>
+        <td data-label="صاحب المناسبة">${isK(w) ? '<b>💞 خطوبة</b> • ' : ''}${esc(w.groom)} / ${esc(w.bride_father)}</td>
         <td data-label="المكان">${esc(w.place_name)} - ${esc(w.town)}</td>
         <td data-label="التاريخ">${esc(w.date)} (${esc(w.time)})</td>
         <td data-label="رافع الطلب"><strong>${esc(w.contact_name) || '-'}</strong> ${contactLinks(w)}</td>
@@ -4196,7 +4222,7 @@ var qrcode = function() {
     };
   }
   function paintBadge() {
-    const tab = document.querySelectorAll('.tab-btn')[1];
+    const tab = document.querySelectorAll('.tab-btn')[2];
     let b = tab.querySelector('.badge-n'); if (!b) { b = document.createElement('b'); b.className = 'badge-n'; tab.appendChild(b); }
     const c = adminSession ? queueParts() : null, n = c ? c.req.length + c.users.length + c.resets.length + c.media + c.msg : 0;
     b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
@@ -4205,12 +4231,12 @@ var qrcode = function() {
   function renderQueue() {
     if (!adminSession) return;
     const c = queueParts(), toQueue = "$('queue').scrollIntoView({behavior:'smooth'})";
-    const al = [[c.req.length, '💍 طلبات زواج', toQueue], [c.users.length, '🪪 مستخدمون ينتظرون التوثيق', toQueue], [c.resets.length, '🔑 طلبات كلمة مرور', toQueue],
+    const al = [[c.req.length, '💍 طلبات مناسبات', toQueue], [c.users.length, '🪪 مستخدمون ينتظرون التوثيق', toQueue], [c.resets.length, '🔑 طلبات كلمة مرور', toQueue],
       [c.media, '📷 ملفات تنتظر الاعتماد', "openPanel('dMedia')"], [c.msg, '✉️ رسائل جديدة', "openPanel('dMsg')"]].filter(x => x[0]);
     $('alerts').innerHTML = `<div class="alerts"><div class="sub-row"><strong>🔔 التنبيهات</strong><button type="button" class="btn btn-outline btn-sm" onclick="refreshAdmin(true)">🔄 تحديث</button></div>` +
       (al.map(x => `<button type="button" class="al-row" onclick="${x[2]}"><span>${x[1]}</span><b class="badge-n">${x[0]}</b></button>`).join('') || '<p class="sub">لا توجد تنبيهات جديدة ✓</p>') + '</div>';
     const act = (cls, a, label, id) => `<button type="button" class="btn ${cls}" data-t="Weddings" data-a="${a}" data-id="${esc(id)}" onclick="execAdmin(this)">${label}</button>`;
-    const reqs = c.req.map(w => `<div class="pq"><strong>💍 ${esc(w.groom)}</strong><div class="sub">${esc(w.bride_father)} • ${esc(w.place_name)} - ${esc(w.town)} • ${esc(w.date)} (${esc(w.time)})</div>
+    const reqs = c.req.map(w => `<div class="pq"><strong>${kwIcon(w)} ${isK(w) ? 'خطوبة' : 'زواج'}: ${esc(w.groom)}</strong><div class="sub">${esc(w.bride_father)} • ${esc(w.place_name)} - ${esc(w.town)} • ${esc(w.date)} (${esc(w.time)})</div>
       <div class="sub">المرسل: ${esc(w.contact_name) || '-'} ${contactLinks(w)}</div>
       <div class="acts">${adminCan('approve') ? act('btn-success', 'approve', '✓ اعتماد', w.id) : ''}${adminCan('edit') ? act('btn-outline', 'edit', 'تعديل', w.id) : ''}${adminCan('delete') ? act('btn-danger', 'delete', 'رفض وحذف', w.id) : ''}${w.card_file && (adminCan('approve') || adminCan('edit')) ? act('btn-outline', 'card', '🖼 البطاقة', w.id) : ''}</div></div>`).join('');
     const users = c.users.map(u => `<div class="pq"><strong>🪪 ${esc(u.name)}</strong><div class="sub">${userLine(u)} • ينتظر التوثيق</div>
@@ -4491,11 +4517,12 @@ var qrcode = function() {
     const known = new Set(seen), fresh = rows.filter(r => r.rid && !known.has(r.rid));
     const pref = notifyPref();
     if (!fresh.length || !(pref === 'both' || pref === type)) return;
-    const title = '💍 مناسبة زواج جديدة';
+    const k0 = fresh[0].kind || '', mixed = fresh.some(r => (r.kind || '') !== k0);
+    const title = mixed ? '💍 مناسبات جديدة' : `${kwIcon(fresh[0])} مناسبة ${kw(fresh[0])} جديدة`;
     const body = fresh.length === 1 ? `${fresh[0].groom} / ${fresh[0].bride_father}` : `${fresh.length} مناسبات جديدة`;
     const bar = document.createElement('button');
     bar.type = 'button'; bar.className = 'notice'; bar.textContent = `${title}: ${body}`;
-    bar.onclick = () => { bar.remove(); switchTab('weddings', document.querySelector('.tab-btn')); };
+    bar.onclick = () => { bar.remove(); switchKind(k0, document.querySelectorAll('.tab-btn')[k0 ? 1 : 0]); };
     $('notices').appendChild(bar);
     systemNotify(title, body);
   }
@@ -4538,13 +4565,13 @@ var qrcode = function() {
     const card = w.card_file ? `https://drive.google.com/file/d/${encodeURIComponent(w.card_file)}/view` : (/^https:/.test(w.card_img || '') ? w.card_img : '');
     const url = w.rid ? eventUrl('w', w.rid) : '';
     const where = [w.place_name, w.town].filter(Boolean).join(' - ');
-    const text = [`💍 دعوة زواج`, `${w.groom} / ${w.bride_father}`, dayHeader(w.date, w.time), `📍 ${where}`,
+    const text = [`${kwIcon(w)} دعوة ${kw(w)}`, `${w.groom} / ${w.bride_father}`, dayHeader(w.date, w.time), `📍 ${where}`,
       `🗺 الموقع: ${mapHref(w.map_url, w.place_name, w.town)}`, card && `🖼 صورة الدعوة: ${card}`, url && `🔗 صفحة المناسبة: ${url}`].filter(Boolean).join('\n');
     return { card, url, where, text };
   }
   function foldIcs(line) { const out = []; let cur = '', size = 0; for (const ch of line) { const n = new Blob([ch]).size; if (size + n > 73) { out.push(cur); cur = ' '; size = 1; } cur += ch; size += n; } out.push(cur); return out.join('\r\n'); }
   function icsFor(w, minutes, full) {
-    const t = eventTimes(w), title = `زواج ${w.groom}`, info = calInfo(w);
+    const t = eventTimes(w), title = `${kw(w)} ${w.groom}`, info = calInfo(w);
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HB//Qatif Events//AR', 'BEGIN:VEVENT',
       `UID:${w.rid || w.id}${full ? '' : '-r'}@qatif-events`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(t.start)}`, `DTEND:${icsStamp(t.end)}`,
       `SUMMARY:${icsText(full ? title : 'تذكير: ' + title)}`];
@@ -4561,7 +4588,7 @@ var qrcode = function() {
   }
   function googleCalUrl(w, full) {
     const t = eventTimes(w), info = calInfo(w);
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent((full ? '' : 'تذكير: ') + 'زواج ' + w.groom)
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent((full ? '' : 'تذكير: ') + kw(w) + ' ' + w.groom)
       + `&dates=${icsStamp(t.start)}/${icsStamp(t.end)}` + (full ? '&location=' + encodeURIComponent(info.where) + '&details=' + encodeURIComponent(info.text) : '');
   }
   function setCalKind() { const w = window._curW; if (w) $('calGoogle').href = googleCalUrl(w, $('calKind').value === 'full'); }
@@ -4613,7 +4640,7 @@ var qrcode = function() {
     { q: 'الحساب والتوثيق', k: ['حساب', 'تسجيل', 'دخول', 'توثيق', 'كلمه المرور', 'الرقم السري'], a: 'التسجيل مطلوب لرفع الصور والفيديوهات فقط: بالبريد (يصلك رمز) أو برقم الجوال وتوثقه الإدارة. ونسيان كلمة المرور من نفس النافذة.', act: ['فتح حسابي', () => openAccount()] },
     { q: 'الصور', k: ['صور', 'صوره', 'البوم', 'فيديو'], a: 'ألبوم المناسبة داخل صفحة تفاصيلها. المشاهدة للجميع، والرفع للمسجلين الموثقين، وكل ملف يُراجع قبل ظهوره.' },
     { q: 'تثبيت التطبيق', k: ['تثبيت', 'تنزيل', 'تحميل التطبيق', 'ايفون', 'اندرويد'], a: 'اضغط زر «تثبيت» أعلى الصفحة واتبع الخطوات. لا يحتاج إلى المتجر.', act: ['تثبيت', () => installApp()] },
-    { q: 'التنبيهات', k: ['تنبيه', 'اشعار', 'كتم'], a: 'من ☰ ثم «التنبيهات» فعّل إشعارات الزواج أو اكتمها.', act: ['فتح التنبيهات', () => openNotify()] },
+    { q: 'التنبيهات', k: ['تنبيه', 'اشعار', 'كتم'], a: 'من ☰ ثم «التنبيهات» فعّل إشعارات المناسبات أو اكتمها.', act: ['فتح التنبيهات', () => openNotify()] },
     { q: 'التقويم', k: ['تقويم', 'تذكير', 'ذكرني'], a: 'افتح تفاصيل المناسبة، واختر وقت التذكير ثم «أضف لتقويم الجوال».' },
     { q: 'الموقع', k: ['موقع', 'خريطه', 'لوكيشن', 'وين', 'اين'], a: 'في تفاصيل المناسبة زر «الموقع». وعند الإضافة الصق رابط خرائط جوجل أو اضغط «موقعي الحالي» إذا كنت في المكان.' },
     { q: 'تواصل مع الإدارة', k: ['تواصل', 'اداره', 'شكوي', 'مشكله', 'اقتراح', 'حذف'], a: 'اكتب رسالتك من ☰ ثم «تواصل معنا».', act: ['كتابة رسالة', () => openContact()] },
@@ -4634,10 +4661,10 @@ var qrcode = function() {
     // البحث عن اسم في المناسبات
     const words = n.split(' ').map(x => x.replace(/[؟?!.،]/g, '')).filter(x => x.length > 2 && !['متي', 'زواج', 'وين', 'اين', 'مناسبه', 'ابحث', 'عن'].includes(x));
     const hit = rec => words.length && words.every(x => xlNorm(rec).indexOf(x) > -1);
-    const ws = weddingsData.filter(w => hit(w.groom + ' ' + w.bride_father)).slice(0, 4);
+    const ws = allEvents.filter(w => hit(w.groom + ' ' + w.bride_father)).slice(0, 4);
     if (ws.length) {
       const box = document.createElement('div'); box.className = 'chips';
-      ws.forEach(w => box.appendChild(chipBtn(`💍 ${w.groom} — ${w.date}`, () => { closeModal('botModal'); openWeddingDetail(w); })));
+      ws.forEach(w => box.appendChild(chipBtn(`${kwIcon(w)} ${w.groom} — ${w.date}`, () => { closeModal('botModal'); openWeddingDetail(w); })));
       return say('bot', 'وجدت التالي:', box);
     }
     const found = HELP.filter(h => h.k.some(k => n.indexOf(xlNorm(k)) > -1))[0];
@@ -4875,7 +4902,7 @@ var qrcode = function() {
   function openInvite() {
     invW = window._curW; if (!invW) return;
     const i = calInfo(invW);
-    $('invText').value = [`💍 دعوة زواج`, `السلام عليكم {الاسم}`, `يسرنا دعوتكم لحضور زواج ${invW.groom} / ${invW.bride_father}`, `📅 ${dayHeader(invW.date, invW.time)}`, `📍 ${i.where}`,
+    $('invText').value = [`${kwIcon(invW)} دعوة ${kw(invW)}`, `السلام عليكم {الاسم}`, `يسرنا دعوتكم لحضور ${kw(invW)} ${invW.groom} / ${invW.bride_father}`, `📅 ${dayHeader(invW.date, invW.time)}`, `📍 ${i.where}`,
       `🗺 ${mapHref(invW.map_url, invW.place_name, invW.town)}`, i.card && `🖼 بطاقة الدعوة: ${i.card}`, i.url && `🔗 ${i.url}`].filter(Boolean).join('\n');
     const can = 'contacts' in navigator && 'ContactsManager' in window;
     $('invPick').hidden = !can; $('invNoPick').hidden = can;
