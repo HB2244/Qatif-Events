@@ -614,6 +614,8 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
         <div class="form-group"><label>رقم الجوال / واتساب (اختياري)</label><input type="tel" inputmode="tel" id="wContactPhone" placeholder="05xxxxxxxx"></div>
       </div>
     </div>
+    <div class="notice-send" id="wPublicBox">📢 ينشر التطبيق <strong>دعوات المناسبات العامة فقط</strong>، وتظهر لكل من يفتحه. الدعوات الخاصة لا تُعتمد.
+      <label style="display:flex;gap:.5rem;align-items:center;margin:.5rem 0 0;font-weight:bold;"><input type="checkbox" id="wPublic" required style="width:1.2rem;height:1.2rem;flex:none;"> أؤكد أن هذه دعوة لمناسبة عامة</label></div>
     <button type="submit" id="weddingSubmitBtn" class="btn btn-primary btn-block">إرسال للاعتماد</button>
   </form>
 </div></div>
@@ -3146,6 +3148,7 @@ var qrcode = function() {
   }
   function paintKindForm() {
     const curKind = formKind;
+    $('wPublicBox').hidden = !!(editingAdmin && editingAdmin.type === 'Weddings'); // التأكيد لا يخص المدير
     const set = (id, t) => { const l = $(id).closest('.form-group').querySelector('label'); l.textContent = t; };
     set('wGroom', curKind ? 'اسم الخاطب الثلاثي *' : 'اسم العريس الثلاثي *');
     set('wBridePrefix', curKind ? 'صفة المخطوبة *' : 'صفة العروس *');
@@ -3451,6 +3454,7 @@ var qrcode = function() {
     if (editingAdmin && editingAdmin.type === 'Weddings') return submitWeddingAdmin(e);
     const fields = weddingFields();
     if (!fields.place_name || !fields.town) return alert('يرجى تعبئة البلد واسم المكان.');
+    if (!$('wPublic').checked) { $('wPublic').focus(); return alert('ينشر التطبيق المناسبات العامة فقط. فضلاً أكّد أن هذه دعوة عامة قبل الإرسال.'); }
     if (!confirm('سيُرسل طلبك إلى الإدارة، ويُنشر بعد اعتماده والموافقة عليه. إرسال؟')) return;
     const btn = weddingSubmitBtn, label = btn.textContent, token = editingWed;
     const cardFile = document.getElementById('wCardImg').files[0];
