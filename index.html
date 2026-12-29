@@ -272,7 +272,14 @@ header h1{font-size:1.05rem !important;margin:0}
 header .hb-logo{height:30px !important}
 #adminAlt form, #adminLoginForm{text-align:right}
 .pq .acts{flex-wrap:wrap}
-header .install-btn{top:calc(.55rem + env(safe-area-inset-top));min-height:36px}
+header .install-btn{top:calc(.3rem + env(safe-area-inset-top));min-height:28px;font-size:.75rem;padding:0 .2rem;white-space:nowrap;overflow:hidden}
+header .login-btn{top:calc(2.25rem + env(safe-area-inset-top))}
+header{min-height:calc(4.3rem + env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:center}
+header .hb-logo{top:calc(1.2rem + env(safe-area-inset-top)) !important}
+.login-btn #accountBtnText{max-width:3.4rem}
+.tab-btn[hidden]{display:none}
+#panel .perms{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .4rem;font-size:.85rem}
+#panel .perms label{margin:0;min-height:0}
 #tab-weddings{padding-bottom:4.5rem}
 .pq .acts .btn{flex:1 1 40%}
 #panel details[hidden]{display:none}
@@ -376,6 +383,7 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
 
 <header>
   <button type="button" id="installBtn" class="install-btn" onclick="installApp()">📲 تثبيت</button>
+  <button type="button" id="loginBtn" class="install-btn login-btn" onclick="openAccount()">👤 <span id="accountBtnText">دخول</span></button>
   <h1>أفراح القطيف</h1>
   <img class="hb-logo" alt="HB" src="data:image/png;base64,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">
 </header>
@@ -384,7 +392,7 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
   <nav class="tabs">
     <button class="tab-btn active" onclick="switchKind('', this)"><span class="ic">💍</span><span>مناسبات الزواج</span></button>
     <button class="tab-btn" onclick="switchKind('k', this)"><span class="ic">💞</span><span>مناسبات الخطوبة</span></button>
-    <button class="tab-btn" onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
+    <button class="tab-btn" id="adminTab" hidden onclick="switchTab('admin', this)"><span class="ic">⚙</span><span>الإدارة</span></button>
   </nav>
 
   <div id="notices" aria-live="polite"></div>
@@ -409,7 +417,6 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
         </div>
       </div>
       <div class="quick">
-        <button type="button" class="btn btn-outline" onclick="openAccount()">👤 <span id="accountBtnText">دخول / تسجيل</span></button>
         <button type="button" class="btn btn-outline" onclick="openNotify()">🔔 التنبيهات</button>
         <button type="button" class="btn btn-outline" onclick="openContact()">✉️ تواصل معنا</button>
         <button type="button" class="btn btn-primary" id="uiBtn" onclick="openUi()">🎨 خصّص واجهتي</button>
@@ -439,18 +446,6 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
 
   <!-- ===== الإدارة ===== -->
   <div id="tab-admin" class="tab-content">
-    <div id="adminLoginBox" class="admin-card" style="max-width:420px;margin:1.5rem auto;text-align:center;">
-      <h3 style="margin-bottom:1rem;">دخول الإدارة</h3>
-      <form id="adminLoginForm" onsubmit="event.preventDefault(); loginAdmin()">
-        <div class="form-group"><label>اسم المستخدم</label><input type="text" id="adminUserInput" autocomplete="username" dir="ltr" required></div>
-        <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPassInput" autocomplete="current-password" required></div>
-        <div class="form-group" id="adminCodeBox" style="display:none;"><input type="text" id="adminCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>
-        <button class="btn btn-primary btn-block">تسجيل الدخول</button>
-        <p style="margin-top:.6rem;"><button type="button" class="linkbtn" onclick="adminForgotStart()">نسيت كلمة المرور؟</button></p>
-      </form>
-      <div id="adminAlt"></div>
-    </div>
-
     <div id="adminDashboard" style="display:none;">
       <div class="toolbar">
         <div>مرحباً: <strong id="adminRoleLabel"></strong><div id="adminVersionNote" class="sub"></div></div>
@@ -459,7 +454,7 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
 
       <div id="alerts"></div>
       <div id="queue"></div>
-      <h3 style="margin:1.2rem 0 .6rem;">⚙ لوحة تحكم المدير</h3>
+      <h3 style="margin:1.2rem 0 .6rem;">⚙ لوحة التحكم</h3>
       <div id="panel">
         <details id="dStats" open>
           <summary>📊 الإحصاءات</summary>
@@ -538,7 +533,7 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
           <label><input type="checkbox" value="users" class="sub-perm"> توثيق المستخدمين</label>
           <label><input type="checkbox" value="messages" class="sub-perm"> رسائل التواصل</label>
         </div>
-        <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير الثانوي</button>
+        <button class="btn btn-primary btn-block" onclick="addSubAdmin()">إضافة المدير</button>
         <div id="subAdminsList" style="margin-top:1rem;"></div>
       </div>
         </details>
@@ -773,7 +768,9 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
   <div class="modal-header"><h3>✉️ تواصل مع الإدارة</h3><button type="button" class="close-btn" onclick="closeModal('contactModal')">&times;</button></div>
   <form onsubmit="sendContact(event)">
     <div class="form-group"><label>الاسم *</label><input type="text" id="ctName" required maxlength="60"></div>
-    <div class="form-group"><label>رقم الجوال (للرد عليك)</label><input type="tel" id="ctPhone" maxlength="20"></div>
+    <p class="sub" id="ctHint" style="margin-bottom:.5rem;">اكتب الجوال أو البريد لنرد عليك.</p>
+    <div class="form-group"><label>رقم الجوال (واتساب)</label><input type="tel" id="ctPhone" maxlength="20" dir="ltr" placeholder="05xxxxxxxx"></div>
+    <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="ctEmail" maxlength="120" dir="ltr" placeholder="name@example.com"></div>
     <div class="form-group"><label>الرسالة *</label><textarea id="ctText" required maxlength="1000"></textarea></div>
     <button class="btn btn-primary btn-block" id="ctSend">إرسال</button></form>
 </div></div>
@@ -3151,7 +3148,7 @@ var qrcode = function() {
 
 </script>
 <script>
-  const APP_VERSION = '20';
+  const APP_VERSION = '21';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين","الجارودية"];
   // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
   const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
@@ -3868,7 +3865,7 @@ var qrcode = function() {
   }
   // ===== لوحة الإحصاءات =====
   function loadStats() {
-    const box = $('statsBody'); if (!box || !adminSession) return;
+    const box = $('statsBody'); if (!box || !adminSession || adminSession.role !== 'super') return;
     box.innerHTML = '<p class="sub">جاري التحميل...</p>';
     callApi('adminStats', [adminSession.pass]).then(r => {
       if (r.status !== 'success') { box.innerHTML = `<p class="sub">${esc(r.message || 'تعذر تحميل الإحصاءات')}</p>`; return; }
@@ -4250,30 +4247,29 @@ var qrcode = function() {
   // ===== الإدارة =====
   let adminData = { users: [], media: [], msgs: [] };
   const adminCan = x => !!adminSession && adminSession.permissions.indexOf(x) > -1;
-  function loginAdmin() {
-    run().withSuccessHandler(res => {
-      if (res.status === '2fa') { adminCodeBox.style.display = 'flex'; adminCode.focus(); return; }
-      if (res.status === 'newpass') { adminPassInput.value = ''; return showAdminAlt('newpass', res.ticket); }
-      if (res.status !== 'success') return alert(res.message);
-      lsSet('qatif_admdev', res.device); adminPassInput.value = ''; adminCode.value = ''; adminCodeBox.style.display = 'none';
-      adminSession = { pass: res.token, role: res.role, permissions: res.permissions, name: res.name };
-      adminLoginBox.style.display = 'none'; adminDashboard.style.display = 'block';
-      adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) لا تطابق الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script.</span>`;
-      adminRoleLabel.textContent = `${res.name} (${res.role === 'super' ? 'صلاحيات كاملة' : 'مدير ثانوي'})`;
-      const isSuper = res.role === 'super';
-      const show = { dUsers: adminCan('users'), dMedia: adminCan('moderate'), dMsg: adminCan('messages'), dCm: adminCan('moderate'), dSubs: isSuper, dTotp: isSuper, dImport: adminCan('import'), dExport: isSuper };
-      Object.keys(show).forEach(id => { $(id).hidden = !show[id]; const c = $(id).querySelector('.admin-card'); c.style.display = show[id] ? 'block' : 'none'; });
-      if (isSuper) { paintTotp(res.twofa); loadSubAdmins(); }
-      if (adminCan('moderate')) loadAdminComments();
-      loadMailCard(); refreshAdmin();
-    }).adminLogin(adminUserInput.value, adminPassInput.value, adminCode.value, lsGet('qatif_admdev'));
+  function adminSignedIn(res) {
+    lsSet('qatif_admdev', res.device); lsSet('qatif_session', '');
+    adminSession = { pass: res.token, role: res.role, permissions: res.permissions, name: res.name };
+    account = { state: 'admin', name: res.name }; accView = 'login'; accPending = null;
+    adminDashboard.style.display = 'block';
+    adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) لا تطابق الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script.</span>`;
+    const isSuper = res.role === 'super';
+    adminRoleLabel.textContent = isSuper ? 'المدير العام' : `${res.name} (مدير)`;
+    const show = { dStats: isSuper, dUsers: adminCan('users'), dMedia: adminCan('moderate'), dMsg: adminCan('messages'), dCm: adminCan('moderate'), dSubs: isSuper, dTotp: isSuper, dImport: adminCan('import'), dExport: isSuper };
+    Object.keys(show).forEach(id => { $(id).hidden = !show[id]; const c = $(id).querySelector('.admin-card'); c.style.display = show[id] ? 'block' : 'none'; });
+    paintAccount(); closeModal('accountModal');
+    $('adminTab').hidden = false; switchTab('admin', $('adminTab'));
+    if (isSuper) { paintTotp(res.twofa); loadSubAdmins(); }
+    if (adminCan('moderate')) loadAdminComments();
+    loadMailCard();
   }
   function logoutAdmin() {
     adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {}; adminData = { users: [], media: [], msgs: [] };
     ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'alerts', 'queue', 'adminMailBody'].forEach(id => { $(id).innerHTML = ''; });
     document.querySelectorAll('#panel details').forEach(d => { d.open = false; });
-    adminCache.Weddings = []; adminLoginBox.style.display = 'block'; adminPassInput.value = ''; adminUserInput.value = ''; showAdminAlt('');
-    paintBadge();
+    adminCache.Weddings = []; paintBadge();
+    account = { state: 'guest', name: '' }; accView = 'login'; paintAccount(); closeModal('accountModal');
+    $('adminTab').hidden = true; switchKind(curKind, document.querySelectorAll('.tab-btn')[curKind ? 1 : 0]);
   }
   function refreshAdmin(say) {
     if (!adminSession) return;
@@ -4322,28 +4318,6 @@ var qrcode = function() {
   }
 
   // ===== كلمة مرور المدير =====
-  function showAdminAlt(view, data) {
-    $('adminLoginForm').style.display = view ? 'none' : 'block';
-    const box = $('adminAlt');
-    if (!view) { box.innerHTML = ''; return; }
-    const pw = '<div class="form-group"><input type="password" id="ap1" placeholder="كلمة المرور الجديدة" minlength="8" required autocomplete="new-password"></div><div class="form-group"><input type="password" id="ap2" placeholder="أعدها للتأكيد" required autocomplete="new-password"></div>';
-    box.innerHTML = `<form onsubmit="event.preventDefault(); saveAdminAlt()">
-      ${view === 'code' ? '<p class="sub" style="margin-bottom:.6rem;">اكتب الرمز الذي وصل على بريدك وكلمة المرور الجديدة.</p><div class="form-group"><input type="text" id="aotp" inputmode="numeric" maxlength="6" placeholder="الرمز (6 أرقام)" required></div>' : '<p class="sub" style="margin-bottom:.6rem;">كلمة المرور الحالية مؤقتة، اختر كلمة جديدة.</p>'}
-      ${pw}<button class="btn btn-primary btn-block">حفظ</button>
-      <button type="button" class="btn btn-outline btn-block" style="margin-top:.5rem;" onclick="showAdminAlt('')">رجوع</button></form>`;
-    window._adminAlt = { view, data };
-  }
-  function adminForgotStart() {
-    const user = adminUserInput.value.trim();
-    if (!user) return alert('اكتب اسم المستخدم أولاً');
-    callApi('adminForgot', [user]).then(r => { alert(r.message); showAdminAlt('code', user); }).catch(onlyErr);
-  }
-  function saveAdminAlt() {
-    if ($('ap1').value !== $('ap2').value) return alert('كلمتا المرور غير متطابقتين');
-    const { view, data } = window._adminAlt;
-    const call = view === 'code' ? callApi('adminResetByCode', [data, $('aotp').value, $('ap1').value]) : callApi('adminSetPassword', [data, $('ap1').value]);
-    call.then(r => { alert(r.message); showAdminAlt(''); }).catch(onlyErr);
-  }
   function changeAdminPass(e) {
     e.preventDefault();
     if ($('an1').value !== $('an2').value) return alert('كلمتا المرور غير متطابقتين');
@@ -4452,17 +4426,30 @@ var qrcode = function() {
     run().withSuccessHandler(res => { alert(res.message); subAdminName.value = ''; subAdminPass.value = ''; loadSubAdmins(); })
       .manageSubAdmins('add', { name, password, permissions }, adminSession.pass);
   }
+  const PERM_NAMES = [['approve', 'اعتماد المناسبات'], ['edit', 'تعديل السجلات'], ['delete', 'حذف السجلات'], ['import', 'رفع ملفات'], ['moderate', 'إدارة التعليقات والصور'], ['contacts', 'رؤية أرقام التواصل'], ['users', 'توثيق المستخدمين'], ['messages', 'رسائل التواصل']];
   function loadSubAdmins() {
     run().withSuccessHandler(res => {
       if (res.status !== 'success') return;
-      subAdminsList.innerHTML = res.data.map(x => `<div class="cm"><strong>${esc(x.name)}</strong><div class="sub">${esc(x.permissions)}</div>
-        <div class="act-row"><button type="button" class="btn btn-outline btn-sm" data-row="${x.row}" data-n="${esc(x.name)}" onclick="resetSub(this)">🔑 إعادة تعيين كلمة المرور</button>
-        <button type="button" class="btn btn-danger btn-sm" data-row="${x.row}" data-n="${esc(x.name)}" onclick="deleteSubAdmin(this)">حذف</button></div></div>`).join('') || '<p class="sub">لا يوجد مديرون ثانويون.</p>';
+      subAdminsList.innerHTML = res.data.map(x => { const has = String(x.permissions).split(','), at = `data-row="${x.row}" data-n="${esc(x.name)}"`; return `<div class="cm sub-card"><strong>👤 ${esc(x.name)}</strong>
+        <div class="check-group perms">${PERM_NAMES.map(p => `<label><input type="checkbox" value="${p[0]}" ${at} ${has.indexOf(p[0]) > -1 ? 'checked' : ''} onchange="savePerms(this)"> ${p[1]}</label>`).join('')}</div>
+        <input type="text" class="sub-newpass" placeholder="كلمة مرور جديدة (8 أحرف على الأقل)" autocomplete="off">
+        <div class="act-row"><button type="button" class="btn btn-outline btn-sm" ${at} onclick="setSubPass(this)">🔑 تغيير كلمة المرور</button>
+        <button type="button" class="btn btn-danger btn-sm" ${at} onclick="deleteSubAdmin(this)">حذف</button></div></div>`; }).join('') || '<p class="sub">لا يوجد مديرون.</p>';
     }).manageSubAdmins('list', {}, adminSession.pass);
   }
-  function resetSub(b) {
-    if (!confirm('إعادة تعيين كلمة مرور ' + b.dataset.n + '؟')) return;
-    callApi('manageSubAdmins', ['reset', { row: +b.dataset.row }, adminSession.pass]).then(r => prompt('كلمة المرور المؤقتة (سيُطلب منه تغييرها عند أول دخول):', r.temp)).catch(onlyErr);
+  function toast(text) {
+    const d = document.createElement('div'); d.textContent = text;
+    d.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;padding:.5rem .9rem;border-radius:8px;z-index:2000;font-size:.85rem';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2200);
+  }
+  function savePerms(c) {
+    const permissions = Array.from(c.closest('.sub-card').querySelectorAll('.perms input:checked')).map(i => i.value);
+    callApi('manageSubAdmins', ['update', { row: +c.dataset.row, name: c.dataset.n, permissions }, adminSession.pass]).then(r => toast(r.message)).catch(e => { onlyErr(e); loadSubAdmins(); });
+  }
+  function setSubPass(b) {
+    const box = b.closest('.sub-card').querySelector('.sub-newpass');
+    if (box.value.length < 8) return alert('كلمة المرور 8 أحرف على الأقل.');
+    callApi('manageSubAdmins', ['update', { row: +b.dataset.row, name: b.dataset.n, password: box.value }, adminSession.pass]).then(r => { box.value = ''; alert(r.message); }).catch(onlyErr);
   }
   function deleteSubAdmin(b) {
     if (!confirm('حذف المدير ' + b.dataset.n + '؟')) return;
@@ -4500,8 +4487,10 @@ var qrcode = function() {
   let account = { state: 'guest', name: '' };
   const session = () => lsGet('qatif_session');
   function paintAccount() {
-    const tail = { pending: ' (قيد التوثيق)', active: ' ✓', blocked: ' (موقوف)' };
-    $('accountBtnText').textContent = account.state === 'guest' ? 'دخول / تسجيل' : (account.name || 'حسابي') + (tail[account.state] || '');
+    const tail = { pending: ' ⏳', active: ' ✓', blocked: ' ⛔', admin: ' ✓' };
+    const name = account.state === 'guest' ? 'دخول' : (account.name || 'حسابي').split(' ')[0];
+    $('accountBtnText').textContent = name + (tail[account.state] || '');
+    $('loginBtn').title = account.name || 'دخول';
   }
   function refreshAccount() {
     if (!session()) { paintAccount(); return; }
@@ -4522,6 +4511,12 @@ var qrcode = function() {
   function renderAccount() {
     const box = $('accountBody');
     if (accView === 'newpass') { box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">اختر كلمة مرور جديدة.</p>' + accForm('saveForcedPass', accNewPass(), 'حفظ كلمة المرور') + accBack; return; }
+    if (account.state === 'admin') {
+      box.innerHTML = `<p style="margin-bottom:.8rem;"><strong>${esc(account.name)}</strong> — ${adminSession.role === 'super' ? 'المدير العام' : 'مدير'}</p>
+        <button type="button" class="btn btn-primary btn-block" onclick="closeModal('accountModal'); switchTab('admin', $('adminTab'))">⚙ لوحة التحكم</button>
+        <button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutAdmin()">تسجيل الخروج</button>`;
+      return;
+    }
     if (account.state !== 'guest') {
       box.innerHTML = `<p><strong>${esc(account.name)}</strong></p>
         <p class="sub" style="margin-bottom:.8rem;">${account.state === 'active' ? '✓ حسابك موثق: يمكنك رفع الصور والفيديوهات.' : '⏳ حسابك بانتظار توثيق الإدارة.'}</p>` +
@@ -4530,14 +4525,14 @@ var qrcode = function() {
       return;
     }
     if (accView === 'code') {
-      const reset = accPending.kind === 'reset';
-      box.innerHTML = `<p style="margin-bottom:.6rem;">${reset ? 'إن كان البريد مسجلاً فسيصلك رمز على' : 'أرسلنا رمزاً إلى'} <strong dir="ltr">${esc(accPending.email)}</strong></p>` +
+      const reset = accPending.kind !== 'reg';
+      box.innerHTML = `<p style="margin-bottom:.6rem;">${reset ? 'إن كان البريد مسجلاً فسيصلك رمز على' : 'أرسلنا رمزاً إلى'} <strong dir="ltr">${esc(accPending.email || accPending.user)}</strong></p>` +
         accForm('doCode', accField('otp', 'الرمز (6 أرقام)', 'text', 'inputmode="numeric" maxlength="6" autocomplete="one-time-code"') + (reset ? accNewPass() : ''), 'تأكيد') + accBack;
       return;
     }
     if (accView === 'forgot') {
-      box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">البريد يصلك عليه رمز. ورقم الجوال تتأكد منه الإدارة وترسل لك كلمة مرور مؤقتة.</p>' +
-        accForm('doForgot', accField('accId', 'البريد أو رقم الجوال', 'text', 'dir="ltr"'), 'استعادة كلمة المرور') + accBack;
+      box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">البريد يصلك عليه رمز. ورقم الجوال تتأكد منه الإدارة وترسل لك كلمة مرور مؤقتة. والمدير يكتب اسم المستخدم.</p>' +
+        accForm('doForgot', accField('accId', 'البريد أو رقم الجوال أو اسم المستخدم', 'text', 'dir="auto"'), 'استعادة كلمة المرور') + accBack;
       return;
     }
     if (accView === 'register') {
@@ -4546,7 +4541,7 @@ var qrcode = function() {
       return;
     }
     box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">التصفح وإضافة المناسبات متاحة للجميع. الحساب مطلوب فقط لرفع الصور والفيديوهات.</p>' +
-      accForm('doLogin', accField('accId', 'البريد أو رقم الجوال', 'text', 'dir="ltr" autocomplete="username"') + accField('accPass', 'كلمة المرور', 'password', 'autocomplete="current-password"'), 'دخول') +
+      accForm('doLogin', accField('accId', 'البريد أو رقم الجوال أو اسم المستخدم', 'text', 'dir="auto" autocomplete="username"') + accField('accPass', 'كلمة المرور', 'password', 'autocomplete="current-password"') + '<div class="form-group" id="accCodeBox" style="display:none;"><input type="text" id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>', 'دخول') +
       `<p style="text-align:center;margin:.4rem 0;"><button type="button" class="linkbtn" onclick="accGo('forgot')">نسيت كلمة المرور؟</button></p>
        <button type="button" class="btn btn-outline btn-block" onclick="accGo('register')">➕ إنشاء حساب جديد</button>`;
   }
@@ -4558,7 +4553,16 @@ var qrcode = function() {
     if (window._curW && $('weddingDetailModal').style.display === 'block') openWeddingDetail(window._curW);
   }
   const accSaid = r => { if (r.message) alert(r.message); signedIn(r); };
-  function doLogin() { callApi('loginUser', [$('accId').value, $('accPass').value]).then(signedIn).catch(onlyErr); }
+  function doLogin() {
+    const login = $('accId').value.trim();
+    run().withSuccessHandler(r => {
+      if (r.status === '2fa') { $('accCodeBox').style.display = 'flex'; $('accCode').focus(); return; }
+      if (r.token) return adminSignedIn(r);
+      if (r.status === 'newpass') { accPending = { ticket: r.ticket, admin: !/@|^[+0-9٠-٩ ]+$/.test(login) }; return accGo('newpass'); }
+      if (r.status !== 'success') return alert(r.message);
+      signedIn(r);
+    }).signIn(login, $('accPass').value, $('accCode').value, lsGet('qatif_admdev'));
+  }
   function doRegister() {
     if (!samePass()) return;
     const login = $('accId').value.trim();
@@ -4569,17 +4573,23 @@ var qrcode = function() {
   }
   function doForgot() {
     const login = $('accId').value.trim();
+    if (!/@|^[+0-9٠-٩ ]+$/.test(login)) return callApi('adminForgot', [login]).then(r => { alert(r.message); accPending = { kind: 'adm', user: login }; accGo('code'); }).catch(onlyErr);
     callApi('forgotUser', [login]).then(r => {
       if (r.email) { accPending = { kind: 'reset', email: login }; return accGo('code'); }
       alert(r.message); accGo('login');
     }).catch(onlyErr);
   }
   function doCode() {
-    if (accPending.kind === 'reset' && !samePass()) return;
+    if (accPending.kind !== 'reg' && !samePass()) return;
+    if (accPending.kind === 'adm') return callApi('adminResetByCode', [accPending.user, $('otp').value, $('np1').value]).then(r => { alert(r.message); accGo('login'); }).catch(onlyErr);
     const args = accPending.kind === 'reset' ? ['resetByCode', [accPending.email, $('otp').value, $('np1').value]] : ['verifyRegister', [accPending.email, $('otp').value]];
     callApi(args[0], args[1]).then(accSaid).catch(onlyErr);
   }
-  function saveForcedPass() { if (samePass()) callApi('setNewPassword', [accPending.ticket, $('np1').value]).then(accSaid).catch(onlyErr); }
+  function saveForcedPass() {
+    if (!samePass()) return;
+    if (accPending.admin) return callApi('adminSetPassword', [accPending.ticket, $('np1').value]).then(r => { alert(r.message); accPending = null; accGo('login'); }).catch(onlyErr);
+    callApi('setNewPassword', [accPending.ticket, $('np1').value]).then(accSaid).catch(onlyErr);
+  }
   function doChangePass() {
     if (!samePass()) return;
     callApi('changePassword', [session(), $('accOld').value, $('np1').value]).then(r => { lsSet('qatif_session', r.session); alert(r.message); renderAccount(); }).catch(onlyErr);
@@ -4587,11 +4597,15 @@ var qrcode = function() {
   function logoutUser() { lsSet('qatif_session', ''); account = { state: 'guest', name: '' }; accView = 'login'; window._thumbs = {}; paintAccount(); renderAccount(); }
 
   // ===== التواصل مع الإدارة =====
-  function openContact() { $('ctName').value = $('ctName').value || account.name; openModal('contactModal'); }
+  function openContact() {
+    $('ctName').value = $('ctName').value || account.name;
+    $('ctHint').textContent = session() ? 'إذا تركت الجوال والبريد فارغين نرد على بيانات حسابك.' : 'اكتب الجوال أو البريد لنرد عليك.';
+    openModal('contactModal');
+  }
   function sendContact(e) {
     e.preventDefault();
     const btn = $('ctSend'); btn.disabled = true;
-    callApi('sendMessage', [$('ctName').value, $('ctPhone').value, $('ctText').value])
+    callApi('sendMessage', [$('ctName').value, $('ctPhone').value, $('ctText').value, $('ctEmail').value, session() || ''])
       .then(r => { alert(r.message); $('ctText').value = ''; closeModal('contactModal'); })
       .catch(onlyErr).finally(() => { btn.disabled = false; });
   }
@@ -4816,11 +4830,25 @@ var qrcode = function() {
   function loadAdminMessages() {
     callApi('adminMessages', [adminSession.pass]).then(res => {
       adminData.msgs = res.data; setTimeout(renderQueue);
-      $('adminMsgList').innerHTML = res.data.length ? res.data.map(m => `<div class="cm"><div class="sub-row"><strong>${esc(m.name)}</strong><span class="badge ${m.status === 'done' ? 'badge-approved' : 'badge-pending'}">${m.status === 'done' ? 'منجزة' : 'جديدة'}</span></div>
-        <p style="white-space:pre-wrap;">${esc(m.text)}</p><p class="sub">${esc(m.phone)} • ${esc(m.created_at)}</p>
-        <div class="act-row">${m.status === 'done' ? '' : `<button type="button" class="btn btn-success btn-sm" data-id="${esc(m.id)}" data-a="done" onclick="msgAct(this)">تمت</button>`}
-        <button type="button" class="btn btn-danger btn-sm" data-id="${esc(m.id)}" data-a="delete" onclick="msgAct(this)">حذف</button></div></div>`).join('') : '<p class="sub">لا توجد رسائل.</p>';
+      $('adminMsgList').innerHTML = res.data.length ? res.data.map(m => { const wa = waNumber(m.phone), id = `data-id="${esc(m.id)}"`; return `<div class="cm msg-card"><div class="sub-row"><strong>${esc(m.name)}</strong><span class="badge ${m.status === 'done' ? 'badge-approved' : 'badge-pending'}">${m.status === 'done' ? 'منجزة' : 'جديدة'}</span></div>
+        <p style="white-space:pre-wrap;">${esc(m.text)}</p><p class="sub"><span dir="ltr">${esc([m.phone, m.email].filter(Boolean).join(' • ') || 'لا توجد وسيلة للرد')}</span> • ${esc(m.created_at)}</p>
+        ${wa || m.email ? `<textarea class="msg-reply" maxlength="2000" placeholder="اكتب الرد هنا"></textarea>` : ''}
+        <div class="act-row">${wa ? `<button type="button" class="btn btn-success btn-sm" ${id} data-wa="${wa}" onclick="replyWa(this)">💬 رد بالواتساب</button>` : ''}
+        ${m.email ? `<button type="button" class="btn btn-primary btn-sm" ${id} onclick="replyMail(this)">📧 رد بالإيميل</button>` : ''}
+        ${m.status === 'done' ? '' : `<button type="button" class="btn btn-outline btn-sm" ${id} data-a="done" onclick="msgAct(this)">تمت</button>`}
+        <button type="button" class="btn btn-danger btn-sm" ${id} data-a="delete" onclick="msgAct(this)">حذف</button></div></div>`; }).join('') : '<p class="sub">لا توجد رسائل.</p>';
     }).catch(onlyErr);
+  }
+  const replyText = b => b.closest('.msg-card').querySelector('.msg-reply').value.trim();
+  function replyWa(b) {
+    const t = replyText(b); if (!t) return alert('اكتب الرد أولاً.');
+    window.open('https://wa.me/' + b.dataset.wa + '?text=' + encodeURIComponent(t), '_blank');
+    callApi('messageAction', [b.dataset.id, 'done', adminSession.pass]).then(loadAdminMessages).catch(onlyErr);
+  }
+  function replyMail(b) {
+    const t = replyText(b); if (!t) return alert('اكتب الرد أولاً.');
+    b.disabled = true;
+    callApi('messageReply', [b.dataset.id, t, adminSession.pass]).then(r => { alert(r.message); loadAdminMessages(); }).catch(e => { b.disabled = false; onlyErr(e); });
   }
   function msgAct(btn) {
     if (btn.dataset.a === 'delete' && !confirm('حذف الرسالة؟')) return;
