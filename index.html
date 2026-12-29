@@ -609,12 +609,13 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
     <div class="form-section" style="background:#fffbeb;border-color:#fde68a;color:#451a03;">
       <h4 style="color:#92400e;">🔒 بيانات التواصل (تظهر للمدير فقط ولا تُنشر)</h4>
       <div class="form-grid">
+        <p class="sub" id="wContactHint" style="grid-column:1/-1;margin:0;">يكفي أحدهما: رقم الجوال أو البريد الإلكتروني *</p>
         <div class="form-group"><label>اسم رافع الطلب *</label><input type="text" id="wContactName" required placeholder="اسمك الكامل"></div>
-        <div class="form-group"><label>البريد الإلكتروني للتواصل *</label><input type="email" id="wContactEmail" required placeholder="name@example.com" dir="ltr"></div>
-        <div class="form-group"><label>رقم الجوال / واتساب (اختياري)</label><input type="tel" inputmode="tel" id="wContactPhone" placeholder="05xxxxxxxx"></div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="wContactEmail" placeholder="name@example.com" dir="ltr"></div>
+        <div class="form-group"><label>رقم الجوال / واتساب</label><input type="tel" inputmode="tel" id="wContactPhone" placeholder="05xxxxxxxx"></div>
         <div class="form-group" id="wNotifyBox"><label>كيف نبلغك باعتماد طلبك؟</label>
-          <label class="choice"><input type="radio" name="wNotify" value="email" checked onchange="notifyChanged()"> 📧 على الإيميل</label>
-          <label class="choice"><input type="radio" name="wNotify" value="wa" onchange="notifyChanged()"> 💬 على الواتساب (اكتب رقم الجوال)</label></div>
+          <label class="choice"><input type="radio" name="wNotify" value="email" checked> 📧 على الإيميل</label>
+          <label class="choice"><input type="radio" name="wNotify" value="wa"> 💬 على الواتساب (اكتب رقم الجوال)</label></div>
       </div>
     </div>
     <div class="notice-send" id="wPublicBox">📢 ينشر التطبيق <strong>دعوات المناسبات العامة فقط</strong>، وتظهر لكل من يفتحه. الدعوات الخاصة لا تُعتمد.
@@ -3168,7 +3169,9 @@ var qrcode = function() {
   }
   function paintKindForm() {
     const curKind = formKind;
-    $('wNotifyBox').hidden = !!(editingWed || editingAdmin); notifyChanged();
+    $('wNotifyBox').hidden = !!(editingWed || editingAdmin || adminSession); 
+    $('wContactHint').hidden = !!(editingWed || editingAdmin);
+    $('wContactHint').textContent = adminSession ? 'أنت في الإدارة: الاسم يكفي، والجوال والبريد اختياريان.' : 'يكفي أحدهما: رقم الجوال أو البريد الإلكتروني *';
     $('wPublicBox').hidden = !!(editingAdmin && editingAdmin.type === 'Weddings'); // التأكيد لا يخص المدير
     const set = (id, t) => { const l = $(id).closest('.form-group').querySelector('label'); l.textContent = t; };
     set('wGroom', curKind ? 'اسم الخاطب الثلاثي *' : 'اسم العريس الثلاثي *');
@@ -3468,11 +3471,12 @@ var qrcode = function() {
     notify_by: $('wNotifyBox').hidden ? '' : notifyChoice()
   });
   const notifyChoice = () => document.querySelector('input[name=wNotify]:checked').value;
-  function notifyChanged() {
-    const wa = notifyChoice() === 'wa', p = $('wContactPhone');
-    p.required = wa && !$('wNotifyBox').hidden;
-    p.closest('.form-group').querySelector('label').textContent = wa ? 'رقم الجوال / واتساب *' : 'رقم الجوال / واتساب (اختياري)';
-  }
+  // إذا كتب المستخدم وسيلة واحدة فقط نختار طريقة الرد المناسبة لها
+  document.addEventListener('input', e => {
+    if (e.target.id !== 'wContactEmail' && e.target.id !== 'wContactPhone') return;
+    const email = $('wContactEmail').value.trim(), phone = $('wContactPhone').value.trim();
+    if (!email !== !phone) document.querySelector(`input[name=wNotify][value=${phone ? 'wa' : 'email'}]`).checked = true;
+  });
   async function sendCard(fn, args, what) {
     try { await callApi(fn, args(await resizeImage(document.getElementById('wCardImg').files[0], 1400, 0.82))); }
     catch (e) { alert(`${what}، لكن تعذر رفع البطاقة بجودة عالية: ${e.message}`); }
@@ -3482,6 +3486,11 @@ var qrcode = function() {
     if (editingAdmin && editingAdmin.type === 'Weddings') return submitWeddingAdmin(e);
     const fields = weddingFields();
     if (!fields.place_name || !fields.town) return alert('يرجى تعبئة البلد واسم المكان.');
+    if (!adminSession && !editingWed) {
+      if (!fields.contact_email && !fields.contact_phone) { wContactPhone.focus(); return alert('اكتب رقم الجوال أو البريد الإلكتروني (يكفي أحدهما).'); }
+      if (fields.notify_by === 'email' && !fields.contact_email) fields.notify_by = 'wa';
+      if (fields.notify_by === 'wa' && !fields.contact_phone) fields.notify_by = 'email';
+    }
     if (fields.notify_by === 'wa' && !waNumber(fields.contact_phone)) { wContactPhone.focus(); return alert('اكتب رقم جوال صحيح ليصلك الرد على الواتساب، أو اختر الإيميل.'); }
     if (!$('wPublic').checked) { $('wPublic').focus(); return alert('ينشر التطبيق المناسبات العامة فقط. فضلاً أكّد أن هذه دعوة عامة قبل الإرسال.'); }
     if (!confirm('سيُرسل طلبك إلى الإدارة، ويُنشر بعد اعتماده والموافقة عليه. إرسال؟')) return;
@@ -3502,7 +3511,7 @@ var qrcode = function() {
           if (token) { editingWed = null; alert(res.message); return openMine(); }
           const mine = getMine(); mine.push({ token: tk, name: fields.groom, type: 'Weddings' }); saveMine(mine);
           resCode.textContent = tk;
-          $('resNotify').textContent = fields.notify_by === 'wa' ? '💬 ستبلغك الإدارة بالرد على الواتساب (ويصلك على الإيميل أيضاً).' : '📧 سيصلك الرد على إيميلك.';
+          $('resNotify').textContent = fields.notify_by === 'wa' ? '💬 ستبلغك الإدارة بالرد على الواتساب.' : (fields.notify_by ? '📧 سيصلك الرد على إيميلك.' : '');
           resWa.href = 'https://wa.me/?text=' + encodeURIComponent(`رمز تعديل مناسبة (${fields.groom}): ${tk}`);
           openModal('resultModal');
         }).withFailureHandler(fail)[token ? 'updateRecord' : 'addRecord'](...(token ? ['Weddings', token, record] : ['Weddings', record]));
@@ -4878,7 +4887,7 @@ var qrcode = function() {
   }
 
   function keepContacts(keep) {
-    ['wContactName', 'wContactEmail'].forEach(id => { $(id).required = !keep; });
+    $('wContactName').required = !keep;
     const hint = 'اتركه فارغاً للإبقاء على المسجل';
     $('wContactName').placeholder = keep ? hint : 'اسمك الكامل';
     $('wContactEmail').placeholder = keep ? hint : 'name@example.com';
