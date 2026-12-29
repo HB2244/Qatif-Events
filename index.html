@@ -278,6 +278,8 @@ header{min-height:calc(4.3rem + env(safe-area-inset-top));display:flex;flex-dire
 header .hb-logo{top:calc(1.2rem + env(safe-area-inset-top)) !important}
 .login-btn #accountBtnText{max-width:3.4rem}
 .tab-btn[hidden]{display:none}
+.logo-box label.sub,.logo-box input[type=range],.logo-box select,.logo-box input[type=file]{display:block;width:100%;margin-top:.3rem}
+.logo-box .btn-danger{margin-top:.5rem}
 #panel .perms{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .4rem;font-size:.85rem}
 #panel .perms label{margin:0;min-height:0}
 #tab-weddings{padding-bottom:4.5rem}
@@ -554,6 +556,13 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
           <button class="btn btn-success full" onclick="handleCSVUpload()">رفع واستيراد الملف</button>
         </div>
       </div>
+        </details>
+        <details id="dLog" ontoggle="if (this.open) loadLog()">
+          <summary>🕘 سجل التغييرات</summary>
+          <div class="admin-card" style="display:none;">
+            <div class="form-grid"><select id="logAction" onchange="paintLog()"><option value="">كل العمليات</option></select><select id="logWho" onchange="paintLog()"><option value="">كل الأشخاص</option></select></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadLog()">🔄 تحديث</button><div id="logList"></div>
+          </div>
         </details>
         <details id="dExport">
           <summary>💾 نسخة احتياطية</summary>
@@ -3149,7 +3158,7 @@ var qrcode = function() {
 
 </script>
 <script>
-  const APP_VERSION = '23';
+  const APP_VERSION = '25';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين","الجارودية"];
   // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
   const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
@@ -3945,7 +3954,7 @@ var qrcode = function() {
     const note = adminSession ? '👑 أنت مدير: تُنشر ملفاتك مباشرة.' : 'تظهر الملفات بعد موافقة الإدارة.';
     if (!adminSession && access === 'pending') return '<div class="upload-box"><p class="sub">⏳ يمكنك الرفع بعد أن توثق الإدارة حسابك.</p></div>';
     if (!adminSession && access !== 'active') return '<div class="upload-box"><button type="button" class="btn btn-outline btn-block" onclick="openAccount()">🔐 سجّل لتضيف صوراً أو فيديو</button><p class="sub">مشاهدة الألبوم متاحة للجميع.</p></div>';
-    return `<div class="upload-box">
+    return `<div class="upload-box">${logoBox()}
         <label class="btn btn-outline btn-block" for="upFiles">➕ إضافة صور أو فيديو</label>
         <input type="file" id="upFiles" accept="image/*,video/*" multiple style="display:none" data-r="${esc(rid)}" onchange="uploadFiles(this)">
         <p class="sub">${note} الفيديو حتى 12 ميجا.</p><div id="upStatus" class="sub"></div>
@@ -3972,13 +3981,80 @@ var qrcode = function() {
   }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  function resizeImage(file, maxW, q) {
+  // ===== سجل التغييرات =====
+  let logRows = [];
+  function loadLog() {
+    if (!adminSession || adminSession.role !== 'super') return;
+    callApi('adminLog', [adminSession.pass]).then(r => {
+      logRows = r.data;
+      [['logAction', 'action', 'كل العمليات'], ['logWho', 'who', 'كل الأشخاص']].forEach(([id, key, all]) => {
+        const sel = $(id), cur = sel.value;
+        sel.innerHTML = ''; sel.add(new Option(all, ''));
+        Array.from(new Set(logRows.map(x => x[key]))).forEach(v => sel.add(new Option(v, v)));
+        sel.value = cur;
+      });
+      paintLog();
+    }).catch(onlyErr);
+  }
+  function paintLog() {
+    const a = $('logAction').value, w = $('logWho').value;
+    $('logList').innerHTML = logRows.filter(x => (!a || x.action === a) && (!w || x.who === w)).map(x => `<div class="cm"><strong>${esc(x.action)}</strong> — ${esc(x.target)}
+      <p class="sub">بواسطة ${esc(x.who)} • ${esc(x.at)}</p>
+      ${x.details.map(d => `<p>${esc(d[0])}: ${d.length > 2 ? `<s style="color:#b91c1c">${esc(d[1])}</s> ← <b style="color:#15803d">${esc(d[2])}</b>` : esc(d[1] === undefined ? '' : (PERM_NAMES.length && d[0] === 'الصلاحيات' ? d[1].split(',').map(p => (PERM_NAMES.find(n => n[0] === p) || [p, p])[1]).join('، ') : d[1]))}</p>`).join('')}</div>`).join('') || '<p class="sub">لا توجد تغييرات مسجلة بعد.</p>';
+  }
+
+  // ===== لوجو على الصور (يحفظ على هذا الجهاز) =====
+  const logoCfg = () => { let c = {}; try { c = JSON.parse(lsGet('qatif_logocfg') || '{}'); } catch (e) {} return Object.assign({ on: true, pos: 'bl', size: 14, op: 85 }, c); };
+  function logoBox() {
+    const c = logoCfg(), has = lsGet('qatif_logo');
+    const opt = (v, t) => `<option value="${v}" ${c.pos === v ? 'selected' : ''}>${t}</option>`;
+    return `<details class="logo-box" style="margin-bottom:.6rem;text-align:right;" ${window._logoOpen ? 'open' : ''} ontoggle="window._logoOpen = this.open"><summary>🏷 لوجو على الصور (اختياري)${has && c.on ? ' ✓' : ''}</summary>
+      ${has ? `<img src="${has}" alt="اللوجو" style="max-height:60px;max-width:140px;display:block;margin:.5rem auto;">` : ''}
+      <label class="sub">اختر صورة اللوجو (الأفضل بخلفية شفافة)</label><input type="file" id="logoFile" accept="image/*" onchange="logoPick(this)">
+      ${has ? `<label class="choice"><input type="checkbox" id="logoOn" ${c.on ? 'checked' : ''} onchange="logoSave()"> أضف اللوجو على الصور</label>
+      <label class="sub">المكان</label><select id="logoPos" onchange="logoSave()">${opt('bl', 'أسفل اليسار')}${opt('br', 'أسفل اليمين')}${opt('tl', 'أعلى اليسار')}${opt('tr', 'أعلى اليمين')}</select>
+      <label class="sub">الحجم</label><input type="range" id="logoSize" min="8" max="22" value="${c.size}" onchange="logoSave()">
+      <label class="sub">الوضوح</label><input type="range" id="logoOp" min="40" max="100" value="${c.op}" onchange="logoSave()">
+      <button type="button" class="btn btn-danger btn-sm" onclick="logoRemove()">حذف اللوجو</button>` : ''}
+      <p class="sub">يضاف على الصور فقط، وليس على الفيديو.</p></details>`;
+  }
+  const logoRedraw = () => { const d = document.querySelector('.logo-box'); if (d) d.outerHTML = logoBox(); };
+  function logoSave() { lsSet('qatif_logocfg', JSON.stringify({ on: $('logoOn').checked, pos: $('logoPos').value, size: +$('logoSize').value, op: +$('logoOp').value })); logoRedraw(); }
+  function logoRemove() { lsSet('qatif_logo', ''); logoRedraw(); }
+  function logoPick(input) {
+    const f = input.files[0]; if (!f) return;
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => {
+      const sc = Math.min(1, 400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      lsSet('qatif_logo', c.toDataURL('image/png'));
+      if (!lsGet('qatif_logo')) return alert('تعذر حفظ اللوجو على هذا الجهاز.');
+      logoRedraw();
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); alert('تعذر قراءة الصورة.'); };
+    img.src = u;
+  }
+  function loadLogo() {
+    const src = lsGet('qatif_logo');
+    if (!src || !logoCfg().on) return Promise.resolve(null);
+    return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  }
+  function stampLogo(canvas, logo) {
+    const c = logoCfg(), g = canvas.getContext('2d');
+    let w = canvas.width * c.size / 100, h = w * logo.height / logo.width;
+    const max = canvas.height * 0.22; if (h > max) { w *= max / h; h = max; }
+    const m = canvas.width * 0.025, x = c.pos[1] === 'l' ? m : canvas.width - w - m, y = c.pos[0] === 't' ? m : canvas.height - h - m;
+    g.globalAlpha = c.op / 100; g.drawImage(logo, x, y, w, h); g.globalAlpha = 1;
+  }
+  function resizeImage(file, maxW, q, logo) {
     return new Promise((res, rej) => {
       const img = new Image(), u = URL.createObjectURL(file);
       img.onload = () => {
         const sc = Math.min(1, maxW / img.width), c = document.createElement('canvas');
         c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        if (logo) stampLogo(c, logo);
         res(c.toDataURL('image/jpeg', q).split(',')[1]);
       };
       img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('تعذر قراءة الصورة: ' + file.name)); };
@@ -3988,7 +4064,8 @@ var qrcode = function() {
   async function prepareMedia(f) {
     if (f.type.indexOf('image/') === 0) {
       let w = 1400, q = 0.8, b = '';
-      for (let i = 0; i < 4; i++) { b = await resizeImage(f, w, q); if (b.length < 3300000) break; w *= 0.75; q -= 0.1; }
+      const logo = await loadLogo();
+      for (let i = 0; i < 4; i++) { b = await resizeImage(f, w, q, logo); if (b.length < 3300000) break; w *= 0.75; q -= 0.1; }
       return { kind: 'image', mime: 'image/jpeg', b64: b };
     }
     if (['video/mp4', 'video/quicktime', 'video/webm'].indexOf(f.type) === -1) throw new Error('نوع الملف غير مدعوم: ' + f.name);
@@ -4006,7 +4083,7 @@ var qrcode = function() {
       st.textContent = `جاري رفع ${i + 1} من ${files.length}...`;
       try {
         const p = await prepareMedia(files[i]);
-        const thumb = p.kind === 'image' ? await resizeImage(files[i], 360, 0.7) : '';
+        const thumb = p.kind === 'image' ? await resizeImage(files[i], 360, 0.7, await loadLogo()) : '';
         await callApi('uploadMedia', [rid, p.kind, p.mime, p.b64, thumb, pass ? '' : session(), true, pass]); ok++;
       } catch (e) { errs.push(e.message); }
     }
@@ -4281,7 +4358,8 @@ var qrcode = function() {
     adminVersionNote.innerHTML = res.version === APP_VERSION ? `إصدار الخادم والواجهة: ${APP_VERSION} ✓` : `<span style="color:#dc2626;font-weight:bold;">⚠ نسخة Code.gs المنشورة (${esc(res.version || 'قديمة')}) لا تطابق الواجهة (${APP_VERSION}). انشر نسخة جديدة من Apps Script.</span>`;
     const isSuper = res.role === 'super';
     adminRoleLabel.textContent = isSuper ? 'المدير العام' : `${res.name} (مدير)`;
-    const show = { dStats: isSuper, dUsers: adminCan('users'), dMedia: adminCan('moderate'), dMsg: adminCan('messages'), dCm: adminCan('moderate'), dSubs: isSuper, dTotp: isSuper, dImport: adminCan('import'), dExport: isSuper };
+    const show = { dStats: isSuper, dUsers: adminCan('users'), dMedia: adminCan('moderate'), dMsg: adminCan('messages'), dCm: adminCan('moderate'), dSubs: isSuper, dTotp: isSuper, dImport: adminCan('import'), dLog: isSuper, dExport: isSuper };
+    $('dLog').open = false; $('logList').innerHTML = ''; logRows = [];
     Object.keys(show).forEach(id => { $(id).hidden = !show[id]; const c = $(id).querySelector('.admin-card'); c.style.display = show[id] ? 'block' : 'none'; });
     paintAccount(); closeModal('accountModal');
     $('adminTab').hidden = false; switchTab('admin', $('adminTab'));
@@ -4649,10 +4727,29 @@ var qrcode = function() {
   function doRegister() {
     if (!samePass()) return;
     const login = $('accId').value.trim();
-    callApi('registerUser', [$('regName').value, login, $('np1').value]).then(r => {
+    run().withSuccessHandler(r => {
       if (r.status === 'code') { accPending = { kind: 'reg', email: login }; alert(r.message); return accGo('code'); }
+      if (r.exists) return accExists(login, r.message);
+      if (r.suggest) return nameTaken(r);
+      if (r.status !== 'success') return alert(r.message || r.error || 'تعذر التسجيل، حاول مرة أخرى.');
       accSaid(r);
-    }).catch(onlyErr);
+    }).withFailureHandler(onlyErr).registerUser($('regName').value, login, $('np1').value);
+  }
+  // الحساب موجود: ندله على الدخول أو إعادة التعيين
+  function accExists(login, message) {
+    $('accountBody').innerHTML = `<p style="margin-bottom:.8rem;">⚠ ${esc(message)}</p>
+      <button type="button" class="btn btn-primary btn-block" data-l="${esc(login)}" onclick="accWith('login', this.dataset.l)">الدخول بحسابي</button>
+      <button type="button" class="btn btn-outline btn-block" style="margin-top:.5rem;" data-l="${esc(login)}" onclick="accWith('forgot', this.dataset.l)">🔑 إعادة تعيين كلمة المرور</button>`;
+  }
+  function accWith(view, login) { accGo(view); $('accId').value = login; }
+  // الاسم مأخوذ: ننبهه ونقترح اسماً آخر دون مسح ما كتبه
+  function nameTaken(r) {
+    const input = $('regName'), box = input.closest('.form-group');
+    let tip = $('nameTip');
+    if (!tip) { tip = document.createElement('div'); tip.id = 'nameTip'; box.appendChild(tip); }
+    tip.innerHTML = `<p style="color:#b91c1c;font-size:.85rem;margin:.3rem 0;">${esc(r.message)}</p>
+      <button type="button" class="btn btn-outline btn-sm" data-n="${esc(r.suggest)}" onclick="$('regName').value = this.dataset.n; $('nameTip').remove()">استعمل «${esc(r.suggest)}»</button>`;
+    input.focus(); input.scrollIntoView({ block: 'center' });
   }
   function doForgot() {
     const login = $('accId').value.trim();
