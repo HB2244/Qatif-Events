@@ -172,7 +172,27 @@
     .lb-top { display:flex; justify-content:space-between; align-items:center; }
     .lb .close-btn { color:#fff; }
     #lbStage { flex:1; display:flex; align-items:center; justify-content:center; min-height:50vh; }
-    #lbStage img, #lbStage video { max-width:100%; max-height:70vh; border-radius:6px; }
+    #lbStage img, #lbStage video { max-width:100%; max-height:64vh; border-radius:6px; }
+    #lbStage { position:relative; }
+    .ph { position:relative; display:inline-block; line-height:0; direction:ltr; max-width:100%; }
+    .ph.tagging { cursor:crosshair; outline:3px solid #d4a72c; }
+    .tbox { position:absolute; width:17%; aspect-ratio:1; transform:translate(-50%,-50%); border:2px solid #fff; box-shadow:0 0 0 1px #0006; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s; }
+    .tbox span { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:4px; background:#000c; color:#fff; font-size:.8rem; line-height:1.6; padding:0 .5rem; border-radius:5px; white-space:nowrap; direction:rtl; }
+    .ph:hover .tbox, .tbox.show { opacity:1; }
+    #tagEntry { position:absolute; bottom:0; left:50%; transform:translateX(-50%); z-index:3; width:230px; background:#fff; color:#111; border-radius:10px; box-shadow:0 4px 18px #0008; padding:.5rem; }
+    #tagEntry input { width:100%; margin-bottom:.4rem; }
+    #tagEntry div { display:flex; gap:.4rem; } #tagEntry div .btn { flex:1; }
+    .ph-panel { max-width:520px; width:100%; margin:.8rem auto 0; }
+    .ph-panel h4 { margin:.8rem 0 .4rem; }
+    .ph-panel .sub { color:#d1d5db; }
+    #phNames { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-bottom:.5rem; font-size:.9rem; }
+    .ph-chip { background:rgba(255,255,255,.14); border-radius:999px; padding:.15rem .7rem; cursor:pointer; }
+    .ph-chip b { color:#fca5a5; margin-inline-start:.5rem; }
+    #phTagBtn { background:rgba(255,255,255,.14); color:#fff; border:none; }
+    #phTagBtn[hidden] { display:none; }
+    .ph-cm { background:rgba(255,255,255,.1); border-radius:10px; padding:.45rem .7rem; margin-bottom:.4rem; }
+    .ph-send { display:flex; gap:.4rem; } .ph-send input { flex:1; min-width:0; }
+    .gate { background:#fff7e0; color:#5b4708; border:1px solid #e8c468; border-radius:10px; padding:.7rem; text-align:center; font-size:.9rem; }
     #lbStage iframe { width:100%; height:62vh; border:none; border-radius:6px; background:#000; }
     .lb-bar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.6rem; }
     .lb-bar .btn { background:rgba(255,255,255,.14); color:#fff; border:none; }
@@ -750,6 +770,8 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
   <div id="lbStage"></div>
   <p id="lbBy" style="text-align:center;font-size:.9rem;opacity:.8;margin-top:.4rem;"></p>
   <div class="lb-bar"><button class="btn" onclick="lbMove(-1)">▶ السابق</button><button class="btn" id="lbLikeBtn" onclick="lbLikeToggle()">♡ 0</button><button class="btn" onclick="lbMove(1)">التالي ◀</button></div>
+  <div class="ph-panel"><div id="phNames"></div><button type="button" class="btn btn-block" id="phTagBtn" onclick="toggleTag()" hidden>🏷 أشِر إلى شخص</button>
+    <h4>💬 التعليقات على الصورة</h4><div id="phComments"></div><div id="phForm"></div></div>
 </div></div>
 
 <!-- معاينة بطاقة الدعوة -->
@@ -3158,7 +3180,7 @@ var qrcode = function() {
 
 </script>
 <script>
-  const APP_VERSION = '25';
+  const APP_VERSION = '26';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين","الجارودية"];
   // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
   const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
@@ -3648,7 +3670,9 @@ var qrcode = function() {
     if (!rid) return '<div class="soc-sec"><h4>💬 التعليقات</h4><p class="sub">التعليقات غير متاحة لهذا السجل.</p></div>';
     return '<div class="soc-sec"><h4>💬 ' + (kind === 'w' ? 'التبريكات' : 'تعظيم الأجر') + '</h4><div id="cmList"><p class="sub">جاري التحميل...</p></div><div id="cmForm"></div></div>';
   }
-  const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  // مفتاحا الدخول: يُحفظان على الجهاز، أو لمدة فتح التطبيق فقط إذا لم يختر المستخدم البقاء مسجلاً
+  const SESSION_KEYS = ['qatif_session', 'qatif_adm'];
+  const lsGet = k => { try { return (SESSION_KEYS.includes(k) && sessionStorage.getItem(k)) || localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   function loadComments(kind, rid) {
     if (!rid) return;
     run().withSuccessHandler(res => {
@@ -3659,21 +3683,115 @@ var qrcode = function() {
         ? res.comments.map(c => `<div class="cm"><strong>${esc(c.author || 'زائر')}</strong> <span class="sub">• ${esc(c.created_at)}</span><p>${esc(c.text)}</p></div>`).join('')
         : `<p class="sub">${kind === 'w' ? 'كن أول المباركين.' : 'كن أول المعزّين.'}</p>`;
       if (!res.enabled) { form.innerHTML = `<p class="sub">🔒 ${res.mode === 'off' ? 'التعليقات مغلقة حالياً.' : 'أُغلقت التعليقات على هذه المناسبة.'}</p>`; return; }
+      if (!authNow()) { form.innerHTML = loginGate('🔐 سجّل الدخول لتكتب تعليقك. التصفح متاح للجميع.'); return; }
       const phrases = kind === 'w' ? ['حركة مباركة وسرور دائم', 'ألف مبارك', 'بارك الله لكما وبارك عليكما وجمع بينكما في خير وعافية', 'دامت أفراحكم ومسراتكم'] : ['أعظم الله أجركم', 'عظّم الله أجورنا وأجوركم', 'رحم الله فقيدكم'];
       form.innerHTML = `<div class="chips">${phrases.map(p => `<button type="button" class="chip" onclick="document.getElementById('cmText').value=this.textContent">${p}</button>`).join('')}</div>
-        <input type="text" id="cmAuthor" placeholder="اسمك (اختياري)" maxlength="40" value="${esc(lsGet('qatif_author'))}" style="margin-bottom:.5rem;">
         <textarea id="cmText" maxlength="300" placeholder="${kind === 'w' ? 'اكتب كلمة تبريك' : 'اكتب كلمة تعظيم أجر'}"></textarea>
         <button type="button" class="btn btn-primary btn-block" style="margin-top:.5rem;" data-k="${kind}" data-r="${esc(rid)}" onclick="sendComment(this)">${kind === 'w' ? 'إرسال التبريك' : 'إرسال تعظيم الأجر'}</button>`;
     }).getComments(KT[kind], rid);
   }
+  const authNow = () => adminSession ? adminSession.pass : session();
+  const loginGate = text => `<div class="gate">${text}<br><button type="button" class="btn btn-primary" style="margin-top:.5rem;" onclick="gateLogin()">👤 دخول</button></div>`;
+  function gateLogin() { stopTag(); closeModal('albumModal'); closeModal('weddingDetailModal'); openAccount(); }
   function sendComment(btn) {
     const kind = btn.dataset.k, rid = btn.dataset.r;
-    const text = document.getElementById('cmText').value.trim(), author = document.getElementById('cmAuthor').value.trim();
+    const text = document.getElementById('cmText').value.trim();
     if (!text) return alert('اكتب التعليق أولاً.');
-    try { localStorage.setItem('qatif_author', author); } catch (e) {}
     btn.disabled = true;
     run().withSuccessHandler(res => { btn.disabled = false; if (res.status !== 'success') alert(res.message); else if (/ستظهر|وسيظهر/.test(res.message)) alert(res.message); loadComments(kind, rid); })
-      .withFailureHandler(() => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); }).addComment(KT[kind], rid, author, text);
+      .withFailureHandler(() => { btn.disabled = false; alert('تعذر الإرسال، حاول مرة أخرى.'); }).addComment(KT[kind], rid, text, authNow());
+  }
+
+  // ===== التعليق والإشارة على الصور =====
+  let photo = { id: '', tags: [] }, tagging = false;
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  async function loadPhoto(it) {
+    stopTag(); photo = { id: it.id, tags: [] };
+    $('phNames').textContent = ''; $('phComments').innerHTML = '<p>جاري تحميل التعليقات...</p>'; $('phForm').innerHTML = ''; $('phTagBtn').hidden = true;
+    try {
+      const r = await callApi('photoInfo', [it.id, authNow()]);
+      if (photo.id !== it.id) return;
+      photo = Object.assign({ id: it.id }, r);
+      paintPhoto(it);
+    } catch (e) { if (photo.id === it.id) $('phComments').textContent = '⚠ ' + e.message; }
+  }
+  function paintPhoto(it) {
+    const names = $('phNames'); names.textContent = '';
+    if (it.kind !== 'video') {
+      if (!photo.member) names.append(mk('span', 'sub', '🔒 أسماء الأشخاص في الصور تظهر للمسجلين فقط.'));
+      else if (photo.tags.length) {
+        names.append(mk('span', '', 'في هذه الصورة:'));
+        photo.tags.forEach(g => {
+          const c = mk('span', 'ph-chip', g.name); c.onclick = () => flashTag(g.id);
+          if (g.mine) { const x = mk('b', '', '✕'); x.title = 'حذف الإشارة'; x.onclick = e => { e.stopPropagation(); dropTag(g); }; c.append(x); }
+          names.append(c);
+        });
+      }
+    }
+    $('phTagBtn').hidden = !photo.member || it.kind === 'video';
+    drawTags();
+    const list = $('phComments'); list.textContent = '';
+    (photo.comments || []).forEach(c => { const d = mk('div', 'ph-cm'); d.append(mk('strong', '', c.author), mk('p', '', c.text)); list.append(d); });
+    if (!(photo.comments || []).length) list.append(mk('p', 'sub', 'لا توجد تعليقات على هذه الصورة بعد.'));
+    const form = $('phForm');
+    if (!photo.enabled) form.innerHTML = '<p class="sub">🔒 التعليقات مغلقة.</p>';
+    else if (!photo.member) form.innerHTML = loginGate(it.kind === 'video' ? '🔐 سجّل الدخول لتعلّق.' : '🔐 سجّل الدخول لتعلّق أو تشير إلى شخص.');
+    else form.innerHTML = '<form class="ph-send" onsubmit="event.preventDefault(); sendPhotoComment()"><input id="phText" maxlength="300" placeholder="اكتب تعليقك" autocomplete="off"><button class="btn btn-primary">إرسال</button></form>';
+  }
+  // المربعات على الصورة نفسها
+  function drawTags() {
+    const ph = document.querySelector('#lbStage .ph'); if (!ph) return;
+    ph.querySelectorAll('.tbox').forEach(b => b.remove());
+    (photo.tags || []).forEach(g => {
+      const b = mk('div', 'tbox'); b.dataset.t = g.id; b.style.left = g.x + '%'; b.style.top = g.y + '%';
+      b.append(mk('span', '', g.name)); ph.append(b);
+    });
+  }
+  function flashTag(id) {
+    document.querySelectorAll('#lbStage .tbox').forEach(b => { if (id && b.dataset.t !== id) return; b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 1800); });
+  }
+  function stopTag() {
+    tagging = false;
+    const e = $('tagEntry'); if (e) e.remove();
+    const ph = document.querySelector('#lbStage .ph'); if (ph) ph.classList.remove('tagging');
+    $('phTagBtn').textContent = '🏷 أشِر إلى شخص';
+  }
+  function toggleTag() {
+    if (tagging) return stopTag();
+    const ph = document.querySelector('#lbStage .ph'); if (!ph) return;
+    tagging = true; ph.classList.add('tagging');
+    $('phTagBtn').textContent = 'اضغط على الوجه في الصورة… (إنهاء)';
+  }
+  function photoTap(e) {
+    const ph = e.target.closest('#lbStage .ph'); if (!ph) return;
+    if (!tagging) return flashTag();
+    if (e.target.closest('#tagEntry')) return;
+    if ($('tagEntry')) $('tagEntry').remove();
+    const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    const box = mk('form'); box.id = 'tagEntry';
+    const inp = mk('input'); inp.placeholder = 'من هذا؟'; inp.maxLength = 40;
+    const ok = mk('button', 'btn btn-primary', 'حفظ'), no = mk('button', 'btn btn-outline', 'إلغاء'); no.type = 'button';
+    const row = mk('div'); row.append(ok, no); box.append(inp, row);
+    no.onclick = ev => { ev.stopPropagation(); box.remove(); };
+    box.onsubmit = async ev => {
+      ev.preventDefault();
+      const name = inp.value.trim(); if (!name) return inp.focus();
+      ok.disabled = true;
+      try { await callApi('addTag', [photo.id, x, y, name, authNow()]); } catch (err) { ok.disabled = false; return alert(err.message); }
+      loadPhoto(_album[lbIdx]);
+    };
+    $('lbStage').append(box); inp.focus();
+  }
+  document.addEventListener('click', photoTap);
+  function dropTag(g) {
+    if (!confirm('حذف الإشارة إلى «' + g.name + '»؟')) return;
+    callApi('removeTag', [g.id, authNow()]).then(() => loadPhoto(_album[lbIdx])).catch(e => alert(e.message));
+  }
+  function sendPhotoComment() {
+    const inp = $('phText'), text = inp.value.trim(), id = photo.id;
+    if (!text) return;
+    const btn = inp.nextElementSibling; btn.disabled = true;
+    callApi('addComment', ['Media', id, text, authNow()]).then(r => { if (/وسيظهر/.test(r.message)) alert(r.message); loadPhoto(_album[lbIdx]); }).catch(e => { btn.disabled = false; alert(e.message); });
   }
 
   // ===== صفحة المناسبة (الزواج) =====
@@ -4094,23 +4212,25 @@ var qrcode = function() {
 
   // العارض (مثل ألبوم فيسبوك)
   let lbIdx = 0, lbX = 0;
-  function openAlbum(i) { lbIdx = i; renderLb(); openModal('albumModal'); }
+  function openAlbum(i) { lbIdx = i; photo = { id: '', tags: [] }; renderLb(); openModal('albumModal'); }
   async function renderLb() {
     const it = _album[lbIdx]; if (!it) return;
     const st = document.getElementById('lbStage');
     lbCount.textContent = `${lbIdx + 1} من ${_album.length}`;
     lbLikeBtn.textContent = heart(it.liked, it.likes);
     lbBy.textContent = it.uploader ? 'رفعها: ' + it.uploader : '';
-    if (st.dataset.id === it.id && st.dataset.ready === '1') return;
+    if (st.dataset.id === it.id && st.dataset.ready === '1') { if (photo.id !== it.id) loadPhoto(it); return; }
     st.dataset.id = it.id; st.dataset.ready = '';
     st.innerHTML = '<p>جاري التحميل...</p>';
+    loadPhoto(it);
     try {
       if (!it.src) {
         const f = await callApi('getMediaFile', [it.id, session(), '']);
         it.src = it.kind === 'video' ? URL.createObjectURL(await (await fetch(dataUri(f))).blob()) : dataUri(f);
       }
       if (st.dataset.id !== it.id) return;
-      st.innerHTML = it.kind === 'video' ? `<video controls playsinline src="${esc(it.src)}"></video>` : `<img src="${esc(it.src)}" alt="">`;
+      st.innerHTML = it.kind === 'video' ? `<video controls playsinline src="${esc(it.src)}"></video>` : `<div class="ph"><img src="${esc(it.src)}" alt=""></div>`;
+      drawTags();
       st.dataset.ready = '1';
     } catch (e) { if (st.dataset.id === it.id) st.innerHTML = `<p>⚠ ${esc(e.message)}</p>`; }
   }
@@ -4124,7 +4244,7 @@ var qrcode = function() {
     g.querySelectorAll('.al-likes').forEach((el, i) => { if (_album[i]) el.textContent = heart(_album[i].liked, _album[i].likes); });
   }
   document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('#lbStage')) lbX = e.touches[0].clientX; }, { passive: true });
-  document.addEventListener('touchend', e => { if (!(e.target.closest && e.target.closest('#lbStage'))) return; const dx = e.changedTouches[0].clientX - lbX; if (Math.abs(dx) > 50) lbMove(dx < 0 ? 1 : -1); }, { passive: true });
+  document.addEventListener('touchend', e => { if (!(e.target.closest && e.target.closest('#lbStage'))) return; const dx = e.changedTouches[0].clientX - lbX; if (!tagging && Math.abs(dx) > 50) lbMove(dx < 0 ? 1 : -1); }, { passive: true });
   document.addEventListener('keydown', e => { if (document.getElementById('albumModal').style.display === 'block') { if (e.key === 'ArrowLeft') lbMove(1); if (e.key === 'ArrowRight') lbMove(-1); if (e.key === 'Escape') closeModal('albumModal'); } });
 
   // إدارة الوسائط (المدير)
@@ -4350,8 +4470,9 @@ var qrcode = function() {
   // ===== الإدارة =====
   let adminData = { users: [], media: [], msgs: [] };
   const adminCan = x => !!adminSession && adminSession.permissions.indexOf(x) > -1;
-  function adminSignedIn(res) {
-    lsSet('qatif_admdev', res.device); lsSet('qatif_session', '');
+  function adminSignedIn(res, resumed) {
+    if (res.device) lsSet('qatif_admdev', res.device);
+    lsSet('qatif_session', ''); lsSet('qatif_adm', res.token);
     adminSession = { pass: res.token, role: res.role, permissions: res.permissions, name: res.name };
     account = { state: 'admin', name: res.name }; accView = 'login'; accPending = null;
     adminDashboard.style.display = 'block';
@@ -4361,14 +4482,14 @@ var qrcode = function() {
     const show = { dStats: isSuper, dUsers: adminCan('users'), dMedia: adminCan('moderate'), dMsg: adminCan('messages'), dCm: adminCan('moderate'), dSubs: isSuper, dTotp: isSuper, dImport: adminCan('import'), dLog: isSuper, dExport: isSuper };
     $('dLog').open = false; $('logList').innerHTML = ''; logRows = [];
     Object.keys(show).forEach(id => { $(id).hidden = !show[id]; const c = $(id).querySelector('.admin-card'); c.style.display = show[id] ? 'block' : 'none'; });
-    paintAccount(); closeModal('accountModal');
-    $('adminTab').hidden = false; switchTab('admin', $('adminTab'));
+    paintAccount(); $('adminTab').hidden = false;
+    if (!resumed) { closeModal('accountModal'); switchTab('admin', $('adminTab')); }
     if (isSuper) { paintTotp(res.twofa); loadSubAdmins(); }
     if (adminCan('moderate')) loadAdminComments();
     loadMailCard();
   }
   function logoutAdmin() {
-    adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {}; adminData = { users: [], media: [], msgs: [] };
+    lsSet('qatif_adm', ''); adminSession = null; adminDashboard.style.display = 'none'; window._thumbs = {}; adminData = { users: [], media: [], msgs: [] };
     ['adminUsersList', 'adminMsgList', 'adminMediaList', 'adminCmList', 'subAdminsList', 'adminWeddingsBody', 'alerts', 'queue', 'adminMailBody'].forEach(id => { $(id).innerHTML = ''; });
     document.querySelectorAll('#panel details').forEach(d => { d.open = false; });
     adminCache.Weddings = []; paintBadge();
@@ -4577,7 +4698,20 @@ var qrcode = function() {
   }
   // ================= إضافات الإصدار 14 =================
   const $ = id => document.getElementById(id);
-  const lsSet = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+  const lsSet = (k, v) => {
+    try {
+      let store = localStorage;
+      if (SESSION_KEYS.includes(k)) { sessionStorage.removeItem(k); localStorage.removeItem(k); if (localStorage.getItem('qatif_forget')) store = sessionStorage; }
+      v ? store.setItem(k, v) : store.removeItem(k);
+    } catch (e) {}
+  };
+  function setRemember(on) {
+    const kept = SESSION_KEYS.map(k => [k, lsGet(k)]);
+    lsSet('qatif_forget', on ? '' : '1');
+    kept.forEach(([k, v]) => lsSet(k, v));
+  }
+  const rememberBox = () => `<label style="display:flex;gap:.5rem;align-items:center;margin:.3rem 0;cursor:pointer;"><input type="checkbox" style="width:auto;" id="accRemember" ${lsGet('qatif_forget') ? '' : 'checked'} onchange="setRemember(this.checked)"> ابقني مسجلاً على هذا الجهاز</label>
+    <p class="sub" style="margin-bottom:.6rem;">بدون العلامة يتم الخروج تلقائياً عند إغلاق التطبيق.</p>`;
   const onlyErr = e => alert(e.message);
 
   // ===== إقرار المسؤولية عن الصور =====
@@ -4668,7 +4802,7 @@ var qrcode = function() {
     if (accView === 'newpass') { box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">اختر كلمة مرور جديدة.</p>' + accForm('saveForcedPass', accNewPass(), 'حفظ كلمة المرور') + accBack; return; }
     if (account.state === 'admin') {
       box.innerHTML = `<p style="margin-bottom:.8rem;"><strong>${esc(account.name)}</strong> — ${adminSession.role === 'super' ? 'المدير العام' : 'مدير'}</p>
-        <button type="button" class="btn btn-primary btn-block" onclick="closeModal('accountModal'); switchTab('admin', $('adminTab'))">⚙ لوحة التحكم</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="closeModal('accountModal'); switchTab('admin', $('adminTab'))">⚙ لوحة التحكم</button>${rememberBox()}
         <button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutAdmin()">تسجيل الخروج</button>` + pkBlock();
       pkPrepare();
       return;
@@ -4677,7 +4811,7 @@ var qrcode = function() {
       box.innerHTML = `<p><strong>${esc(account.name)}</strong></p>
         <p class="sub" style="margin-bottom:.8rem;">${account.state === 'active' ? '✓ حسابك موثق: يمكنك رفع الصور والفيديوهات.' : '⏳ حسابك بانتظار توثيق الإدارة.'}</p>` +
         accForm('doChangePass', accField('accOld', 'كلمة المرور الحالية', 'password', 'autocomplete="current-password"') + accNewPass(), 'تغيير كلمة المرور') +
-        `<button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutUser()">تسجيل الخروج</button>` + pkBlock();
+        `<button type="button" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="logoutUser()">تسجيل الخروج</button>` + rememberBox() + pkBlock();
       pkPrepare();
       return;
     }
@@ -4693,12 +4827,12 @@ var qrcode = function() {
       return;
     }
     if (accView === 'register') {
-      box.innerHTML = accForm('doRegister', accField('regName', 'الاسم الكامل', 'text', 'autocomplete="name"') + accField('accId', 'البريد أو رقم الجوال 05xxxxxxxx', 'text', 'dir="ltr" autocomplete="username"') + accNewPass(), 'إنشاء الحساب') +
+      box.innerHTML = accForm('doRegister', accField('regName', 'الاسم الكامل', 'text', 'autocomplete="name"') + accField('accId', 'البريد أو رقم الجوال 05xxxxxxxx', 'text', 'dir="ltr" autocomplete="username"') + accNewPass() + rememberBox(), 'إنشاء الحساب') +
         '<p class="hint">البريد يوثق برمز يصلك، ورقم الجوال توثقه الإدارة. بياناتك تخزن مشفرة.</p>' + accBack;
       return;
     }
-    box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">التصفح وإضافة المناسبات متاحة للجميع. الحساب مطلوب فقط لرفع الصور والفيديوهات.</p>' +
-      accForm('doLogin', accField('accId', 'البريد أو رقم الجوال أو اسم المستخدم', 'text', 'dir="auto" autocomplete="username"') + accField('accPass', 'كلمة المرور', 'password', 'autocomplete="current-password"') + '<div class="form-group" id="accCodeBox" style="display:none;"><input type="text" id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>', 'دخول') +
+    box.innerHTML = '<p class="sub" style="margin-bottom:.6rem;">التصفح وإضافة المناسبات متاحة للجميع. الحساب مطلوب لرفع الصور والفيديوهات، وللتعليق والإشارة إلى الأشخاص.</p>' +
+      accForm('doLogin', accField('accId', 'البريد أو رقم الجوال أو اسم المستخدم', 'text', 'dir="auto" autocomplete="username"') + accField('accPass', 'كلمة المرور', 'password', 'autocomplete="current-password"') + '<div class="form-group" id="accCodeBox" style="display:none;"><input type="text" id="accCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق (6 أرقام)"></div>' + rememberBox(), 'دخول') +
       `<p style="text-align:center;margin:.4rem 0;"><button type="button" class="linkbtn" onclick="accGo('forgot')">نسيت كلمة المرور؟</button></p>
        <button type="button" class="btn btn-outline btn-block" onclick="accGo('register')">➕ إنشاء حساب جديد</button>`;
     if (pkOk && lsGet('qatif_pklast')) {
@@ -4940,7 +5074,7 @@ var qrcode = function() {
     { q: 'إضافة زواج', k: ['اضيف زواج', 'اضافه زواج', 'اضافه مناسبه', 'اضيف مناسبه', 'دعوه'], a: 'اضغط «➕ إضافة» أعلى الجدول. يُنشر طلبك بعد اعتماد الإدارة.', act: ['فتح النموذج', () => openWeddingForm()] },
     { q: 'تعديل طلبي', k: ['تعديل', 'اعدل', 'تحديث', 'طلباتي', 'رمز'], a: 'من ☰ افتح «طلباتي». إذا كنت على جهاز آخر أدخل رمز التعديل الذي ظهر لك بعد الإرسال.', act: ['فتح طلباتي', () => openMine()] },
     { q: 'الحساب والتوثيق', k: ['حساب', 'تسجيل', 'دخول', 'توثيق', 'كلمه المرور', 'الرقم السري'], a: 'التسجيل مطلوب لرفع الصور والفيديوهات فقط: بالبريد (يصلك رمز) أو برقم الجوال وتوثقه الإدارة. ونسيان كلمة المرور من نفس النافذة.', act: ['فتح حسابي', () => openAccount()] },
-    { q: 'الصور', k: ['صور', 'صوره', 'البوم', 'فيديو'], a: 'ألبوم المناسبة داخل صفحة تفاصيلها. المشاهدة للجميع، والرفع للمسجلين الموثقين، وكل ملف يُراجع قبل ظهوره.' },
+    { q: 'الصور', k: ['صور', 'صوره', 'البوم', 'فيديو'], a: 'ألبوم المناسبة داخل صفحة تفاصيلها. المشاهدة للجميع، والرفع للمسجلين الموثقين، وكل ملف يُراجع قبل ظهوره. المسجلون يعلّقون على الصور ويشيرون إلى الأشخاص فيها، وأسماء المشار إليهم تظهر للمسجلين فقط.' },
     { q: 'تثبيت التطبيق', k: ['تثبيت', 'تنزيل', 'تحميل التطبيق', 'ايفون', 'اندرويد'], a: 'اضغط زر «تثبيت» أعلى الصفحة واتبع الخطوات. لا يحتاج إلى المتجر.', act: ['تثبيت', () => installApp()] },
     { q: 'التنبيهات', k: ['تنبيه', 'اشعار', 'كتم'], a: 'من ☰ ثم «التنبيهات» فعّل إشعارات المناسبات أو اكتمها.', act: ['فتح التنبيهات', () => openNotify()] },
     { q: 'التقويم', k: ['تقويم', 'تذكير', 'ذكرني'], a: 'افتح تفاصيل المناسبة، واختر وقت التذكير ثم «أضف لتقويم الجوال».' },
@@ -5044,7 +5178,7 @@ var qrcode = function() {
       await loadXlsxLib();
       const res = await callApi('exportData', [adminSession.pass, pw]);
       if (res.status !== 'success') throw new Error(res.message || 'تعذر التصدير');
-      const names = { Weddings: 'المناسبات', Users: 'المستخدمون', SubAdmins: 'المديرون', Messages: 'الرسائل', Comments: 'التعليقات', Media: 'الصور والفيديو', Likes: 'الإعجابات', Stats: 'الإحصاءات', EventViews: 'المشاهدات' };
+      const names = { Weddings: 'المناسبات', Users: 'المستخدمون', SubAdmins: 'المديرون', Messages: 'الرسائل', Comments: 'التعليقات', Media: 'الصور والفيديو', Tags: 'الإشارات', Likes: 'الإعجابات', Stats: 'الإحصاءات', EventViews: 'المشاهدات' };
       const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
       Object.keys(names).forEach(k => {
         const rows = (res.sheets[k] || []).map(r => r.map(v => String(v).slice(0, 32000)));
@@ -5134,6 +5268,7 @@ var qrcode = function() {
     ['weddingForm'].forEach(id => $(id).addEventListener('reset', () => $(id).querySelectorAll('input[type=file]').forEach(f => f.dataset.ok = '')));
     if (isStandalone() || (window.google.script.host)) $('installBtn').style.display = 'none';
     paintAccount(); refreshAccount();
+    if (lsGet('qatif_adm')) callApi('resumeAdmin', [lsGet('qatif_adm')]).then(r => adminSignedIn(r, true)).catch(e => { if (!/تعذر الاتصال/.test(e.message)) lsSet('qatif_adm', ''); });
   }
 
   // ===== فلتر المكان =====
