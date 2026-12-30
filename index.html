@@ -259,6 +259,17 @@ body tr.ev{border-bottom:3px solid #0f5a43 !important}
 .hint{font-size:.8rem;opacity:.75;margin-top:.25rem}
 .pq{background:#fff;border:1px solid #cbd5e1;border-right:5px solid #f59e0b;border-radius:10px;padding:.8rem;margin-bottom:.6rem;color:#0f172a}
 .pq .acts{display:flex;gap:.4rem;margin-top:.6rem}.pq .acts button{flex:1}
+.pq.sel{background:#eef7f2;border-color:#14614a}
+.q-head{display:flex;gap:.6rem;align-items:flex-start}.q-head>div{flex:1;min-width:0}
+.q-head input,.q-all input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:#14614a}
+.q-all{display:flex;gap:.6rem;align-items:center;font-weight:700;margin-bottom:.6rem;cursor:pointer}
+.q-dup{display:inline-block;background:#fff1d6;color:#8a5300;border-radius:6px;font-size:.75rem;padding:0 .4rem}
+.q-more{margin-top:.5rem}
+.q-det{margin-top:.5rem;border-top:1px dashed #cbd5e1;padding-top:.4rem;font-size:.9rem;overflow-wrap:anywhere}
+.q-det>div{display:flex;gap:.5rem}.q-det b{min-width:92px;color:#64748b;font-weight:400}.q-det img{width:100%;border-radius:8px;margin-top:.4rem}
+.q-bar{position:sticky;bottom:0;display:flex;gap:.5rem;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:.5rem;z-index:5}
+.q-bar .btn{flex:1}.q-bar .btn-success{flex:2}.q-bar .btn:disabled{opacity:.45}
+@media (max-width:720px){.q-bar{bottom:calc(66px + env(safe-area-inset-bottom));padding-left:62px}}
 #panel details{background:#fff;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:.5rem;color:#0f172a}
 #panel summary{padding:.85rem;font-weight:bold;cursor:pointer}
 #panel details>.admin-card{display:block !important;border:0;box-shadow:none;margin:0}
@@ -720,6 +731,10 @@ body.ui-font, body.ui-font *{font-family:var(--uifont),Tahoma,"Segoe UI",sans-se
   <p><strong id="rejWho"></strong></p><div id="rejList"></div>
   <textarea id="rejMore" rows="2" maxlength="300" placeholder="ملاحظة إضافية (اختياري)"></textarea>
   <button type="button" id="rejBtn" class="btn btn-danger btn-block" style="margin-top:.6rem;" onclick="sendReject()">إرسال الرفض</button>
+</div></div>
+<div id="qSumModal" class="modal" style="z-index:1100;"><div class="modal-box">
+  <div class="modal-header"><h3 id="qsTitle"></h3><button class="close-btn" onclick="closeModal('qSumModal')">&times;</button></div>
+  <div id="qsBody"></div><button type="button" class="btn btn-primary btn-block" style="margin-top:.6rem;" onclick="closeModal('qSumModal')">تم</button>
 </div></div>
 <div id="replyModal" class="modal" style="z-index:1100;"><div class="modal-box">
   <div class="modal-header"><h3 id="repTitle"></h3><button class="close-btn" onclick="closeModal('replyModal')">&times;</button></div>
@@ -3180,7 +3195,7 @@ var qrcode = function() {
 
 </script>
 <script>
-  const APP_VERSION = '26';
+  const APP_VERSION = '27';
   const TOWNS = ["القطيف","سيهات","صفوى","تاروت","العوامية","القديح","أم الحمام","الجش","الملاحة","عنك","الأوجام","الخويلدية","التوبي","حلة محيش","البحاري","سنابس","الربيعية","دارين","الجارودية"];
   // الأماكن حسب البلد (من الملف الموثق ومن المناسبات السابقة)
   const VENUES_BY_TOWN = {"القطيف":["حسينية آل ماجد / آل جواد","حسينية الحمران","حسينية المرزوق","حسينية آل إسماعيل","حسينية آل مديفع","حسينية الجشي (العودة)","حسينية الحداد","مجلس العقيلة خلف المغتسل","مجلس سيد جعفر الماجد","حسينية الصغيرة (القصاب)","حسينية العودة","حسينية المربعة","حسينية سليس بالشريعة","حسينية فاطمة","مجلس بيت طه","حسينية آل إبراهيم","حسينية آل بزبوز","حسينية آل دعبل","حسينية آل مبارك","حسينية أم البنين","حسينية الإمام الحسن (آل مويس)","حسينية الإمام علي الجديدة","حسينية الإمام علي القديمة (القطان)","حسينية البتول","حسينية آل عرقان بالشويكة","حسينية الحجة بحي البحر","حسينية الدبيسي","حسينية الرايسي","حسينية العسيف","حسينية العقيلة","حسينية الموسى","مجلس أهل البيت","حسينية الشرقية (آل الفضل)","حسينية الغربية (حسينية البلد)","حسينية البيات بحي البحر","حسينية الجشي بحي البحر","حسينية الخنيزي بحي البحر","حسينية الزاير بحي البحر","حسينية الزريب","حسينية السدرة","حسينية السنان","حسينية الشماسي","حسينية العوامي","حسينية الفارس","حسينية النهاش","حسينية آل جمعة","حسينية البراهيم","حسينية الحوار","حسينية الصدير","حسينية الماحوزي","حسينية المطلق","حسينية المعبر بحي الجزيرة","حسينية الهواشم بالكويكب","حسينية علوية","مجلس المصطفى","حسينية ام السيد حسين الخباز","حسينية أم نادر القطري","حسينية الخباز بحي المدارس","حسينية الغراب","حسينية المتروك","حسينية زاهي","حسينية السبطين","حسينية الخنيزي (جويريد)","حسينية الصفار (بن عصفور)","حسينية اسليس بالشريعة","حسينية أم حسن آل دهنيم","حسينية المبارك","الحسينية الفاطمية","حسينية آل سند","حسينية أم بتول الخباز","حسينية أم سيد حيدر الصناع","حسينية الجراش","حسينية العباس بحي المدني","حسينية القطري","حسينية زاهي القطري","مجلس علي المزعل","حسينية أم سعيد الزاير","حسينية الأسود","حسينية النسوان (مياس)","حسينية مياس","مجلس المبارك بحي البحر","حسينية السنان بحي البحر","قصر النسيم بالمجيدية","مسجد السيدة خديجة بالمجيدية","مسجد المحروس بحي الشاطئ","حسينية العسيف بالشويكه","قصر الغانم للمناسبات","حسينية الامام الباقر بالمجيدية","حسينية العباس بالمدني","حسينية ابوكمال السنونة بالتركيا","مسجد الرسول الأعظم بالمحدود","حسينية أهل البيت بالمجيدية","حسينية الامام الرضا بالمجيدية","حسينية المحروس بالجزيرة","حسينية الامام المهدي بحي الحسين","حسينية القاسم (السنونة) بالتركيا","حسينية بن جمعة بالكويكب","حسينية النهاش بالقلعة","حسينية العسيف بالشويكة","قاعة شهاب","حسينية المناميين بأم الجزم","حسينية الرسول الأعظم بالمحدود","حسينية الفارس بحي البحر","صالة الملك عبدالله","حسينية الإمام الكاظم بالتركيا","حسينية الفاطمية بالقطيف","حسينية الإمام الجواد بالناصرة","قاعة الملك عبدالله","مجلس المصطفى بالكويكب","حسينية كمال السنونة بالتركيا","قصر الغانم","حسينية الإمام الباقر بالمجيدية","حسينية الإمام المهدي بالناصرة","حسينية الرسول الأعظم بالدخل المحدود","حسينية المحروس بحي الجزيرة","حسينية الشماسي بباب الشمال","قاعة بسمة الجزيرة بحي الجزيرة","قاعة توليب","حسينية الإمام الكاظم بتركيا","قاعة شهاب المرجانية","حسينية الإمام المهدي بحي الحسين","مسجد الرسول الأعظم بالدخل المحدود","مجلس المصطفى بحي الكويكب","مجلس أهل البيت بالشويكة","مسجد الرسول الأعظم بحي المحدود","حسينية آل سعيد بأم الجزم","صالة روزيتا الملكية","حسينية أهل البيت بالشويكة","حسينية أهل البيت (ع) بالمجيدية","قاعة روزيتا الملكية","مسجد الإمام زين العابدين بالمزروع","قاعة توليب 6 (سرايا الشرق)","مجلس آل تحيفه بدانة الرامس","حسينية السنونة بحي التركيا","قاعة توليب 20 بالدخل المحدود","قاعة توليب 21 بالدخل المحدود","حسينية الإمام الباقر بحي المجيدية","صالة شهاب الملكية","حسينية أبوكمال السنونة بالتركيا","حسينية المصطفى بالكويكب","حسينية الإمام علي بالشويكة","الحسينية الفاطمية بالبستان","قاعة روزيتا بالمجيدية","قبو ناصر عبدالغني بحي الجامعيين","قاعة توليب 7","حسينية الفاطمية بحي البستان","مجلس آل سعيد بأم الجزم","قاعة البطي بالدخل المحدود","قاعة الغانم للمناسبات","قاعة السكينة الملكية"],"سيهات":["حسينية الإمام المنتظر (شاخور)","حسينية الحسين (بالخضاب)","حسينية الراشد","حسينية الرميح","حسينية الرميح القديمة","حسينية الزبيل","حسينية السيهاتي","حسينية الشافعي","حسينية الكبيش","حسينية المطرود","حسينية المطوع","حسينية الناصر","حسينية النصر","حسينية اليوسف","حسينية خليفة","حسينية خليفة زين الدين","حسينية علي بن سالم","حسينية شاخور بسيهات","قصر النخيل بسيهات","مركز الأمير فيصل بن فهد بسيهات","حسينية الإمام المنتظر بسيهات","مركز الأمير فيصل بن فهد"],"صفوى":["حسينية أم أحمد الصادق","حسينية أم علي مرهون","حسينية الجعفرية","حسينية الحسنية","حسينية الحيدرية","حسينية الرسول الأعظم","حسينية الشهيد (الشرية)","حسينية المهدية","مجلس آل مبارك","مجلس أبو أنيس (الحزم)","مسجد الزهراء","صالة الحنابي"],"تاروت":["حسينية آل حبيب","حسينية آل سيف","حسينية آل مطر","حسينية أهل البيت","حسينية الأئمة","حسينية البيابي","حسينية الجعفرية","حسينية الشايب","حسينية الشيخ منصور آل سيف","حسينية الصايغ","حسينية الغربية","حسينية الفردان","حسينية القلاف","حسينية بن جمعة","حسينية عبدالرحيم","حسينية كريم أهل البيت","حسينية محمود","قاعة توليب 2","صالة السادة بتاروت","استراحة السادة بتاروت","قبو آل خاتم بتاروت","قبو المسجن بتاروت","قاعة توليب 2 بتاروت","قبو ابومحمد الخاتم بتاروت"],"العوامية":["حسينية أبو الفضل","حسينية أم البنين","حسينية أم البنين (المزيرع)","حسينية أم عماد هنيدي","حسينية أنوار أم البنين","حسينية أهل البيت (فلية)","حسينية أهل الكساء","حسينية الإمام الرضا (مجلس الزاهر)","حسينية الإمام علي (وقف منصور الخنيزي)","حسينية البتول","حسينية الجواد","حسينية الحسين (حيان)","حسينية الرباحة","حسينية الزهراء (المحسن)","حسينية الزواورة","حسينية الزينبية","حسينية السادة المنيرة","حسينية السبطين","حسينية السعيد","حسينية الشهداء (المناسف)","حسينية الشيبي","حسينية الشيخ جعفر","حسينية العباس","حسينية الفاطمية (مجلس آل الشيخ)","حسينية المعصومة (المناسف)","حسينية المنتظر","حسينية المهدية","حسينية النمر","حسينية باب المراد","حسينية زاهر","حسينية زين العابدين","حسينية سكينة","حسينية صالح محمد الفرج","حسينية عزيز الزهراء","حسينية علي العلي الفرج","حسينية عيال إبراهيم","حسينية غريب طوس","حسينية محمد بن عبدالله الفرج","حسينية مدن حماد","حسينية موسى بن جعفر","حسينية الإمام موسى بن جعفر","حسينية الامام علي بالعوامية","حسينية العباس بالعوامية","صالة الأقمار الخمسة بالعوامية","حسينية الإمام علي بالعوامية","حسينية الإمام الرضا بالعوامية","حسينية الإمام موسى ابن جعفر بالعوامية","قاعة الأقمار الخمسة بالعوامية","حسينية الإمام موسى بن جعفر بالعوامية"],"القديح":["حسينية آل كمال","حسينية أولاد مسلم بن عقيل","حسينية الإمام الباقر","حسينية الإمام الصادق (المطوع)","حسينية البشراوي (السبطين)","حسينية الجعفرية","حسينية الجنبي (أحمد بن منصور)","حسينية الجنبي الداخلية","حسينية الحليلي (عبدالله بن حسن)","حسينية الحليلي القديمة","حسينية الخاطر","حسينية الزين","حسينية السادة","حسينية السجاد","حسينية الشاعر","حسينية الشرقية (الملا هلال)","حسينية الشيخ","حسينية العبيدان","حسينية العلويات","حسينية الغربية (قائم آل محمد)","حسينية الغزوي (أحمد محمد)","حسينية الغزوي الشرقية","حسينية الغضبان","حسينية المحمود","حسينية المسيبيح","حسينية المعلم (الصيادية)","حسينية الناصر","حسينية باب الحوائج","حسينية بنت السيد كاظم","حسينية بنت الشيخ","حسينية بيت الحيان","حسينية بيت دعبل","حسينية سيد الشهداء","حسينية شهاب (الرسول الأعظم)","حسينية مرار","مجلس الربح","مجلس الملا عبدالله الزين","قبو الصبيخي بالقديح","حسينية الرسول الأعظم بالقديح","قبو علي ناصر الصبيخي بالقديح","قبو الغزوي بالقديح","صالة شهاب","قاعة شهاب بالقديح","قصور شهاب"],"أم الحمام":["حسينية الإمام الجواد","حسينية الإمام الحسن","حسينية عبدالعال","حسينية قيصوم","حسينية الإمام الصادق","حسينية دار المصطفى","حسينية أم البنين","حسينية الإمام المجتبى عليه السلام","حسينية قمبر","حسينية الامام الصادق بأم الحمام","حسينية المرتضى بأم الحمام","حسينية الإمام الحسن بأم الحمام","حسينية الإمام الصادق بأم الحمام","قاعة روزيتا فلاور بأم الحمام","حسينية دار المصطفى بأم الحمام","حسينية المجتبى بأم الحمام","حسينية قمبر بأم الحمام","حسينية قيصوم بأم الحمام"],"الجش":["حسينية آل سنبل (القائم)","حسينية حج أحمد","حسينية كريم أهل البيت","حسينية القائم (عج)","حسينية السيدة رقية","حسينية أم البنين بالجش","قاعة اللجين بالجش"],"الملاحة":["حسينية أهل البيت","حسينية الجنوبية (آل درويش)","حسينية الزهراء","حسينية الشمالية (آل حي محمد)","مجلس الرضا","حسينية أهل البيت بالملاحة","مجلس الرضا بالملاحة"],"عنك":[],"الأوجام":["حسينية أم البنين","حسينية أهل البيت","حسينية السنان","حسينية العاشور","حسينية المبارك","حسينية المرزوق","حسينية بيت دخيل","حسينية عبدالرحيم الناصر","حسينية ملا حسن","حسينية عبدالرحيم الناصر بالأوجام"],"الخويلدية":["حسينية آل حمقان","حسينية أهل البيت (العمدة)","حسينية المربعة (الإمام الصادق)","حسينية بيت ابن هلال","حسينية بيت بصرية","حسينية بيت رضوان","حسينية بيت زواد","حسينية بيت شلوة","حسينية بيت علي مكي آل إبراهيم","حسينية بيت مرزوق","حسينية بيت نتيف","حسينية سيد الشهداء","مجلس آل زواد","حسينية سيد الشهداء بالخويلدية","حسينية المصطفى بالخويلدية","مجلس آل زواد بالخويلدية","مجلس الزواد بالخويلدية"],"التوبي":["حسينية أهل البيت","حسينية الإمام الرضا","حسينية الإمام الكاظم","مجلس التوبي","حسينية الإمام المنتظر بالتوبي","حسينية الزهراء (السيدة نجيبة)","حسينية السيد سلمان الشاخوري","حسينية السيد موسى","حسينية السيد ناصر","حسينية الشيخ","حسينية العقيلة","حسينية باب الحوائج","حسينية علي بن إبراهيم البحراني","مجلس الإمام الرضا بالتوبي"],"حلة محيش":["حسينية أم علوي","حسينية اسليس","حسينية البوري","حسينية الجنبي","حسينية الرضا","حسينية السادة الشعلة","حسينية الشبيبة (الدرويش)","حسينية الصادق","حسينية العجيان","حسينية العوامي","حسينية النغموش","حسينية اليوسف","حسينية خديجة","حسينية سيد صالح","حسينية عبدالنبي الجنبي","حسينية موسى بن جعفر","صالة أصايل بحلة محيش","قاعة المملكة الذهبية بحلة محيش","حسينية الإمام الصادق بحلة محيش","قاعة أصايل بحلة محيش","صالة المملكة الذهبية"],"البحاري":["حسينية الإمام الحسن","حسينية الإمام علي","حسينية البطي","حسينية الشرقية","حسينية الغربية","حسينية علوي","مجلس الشريف","مجلس الكوثر","مجلس المياسة","مجلس بيت عليو","مجلس الكوثر بالبحاري","حسينية الإمام الحسن بالبحاري","حسينية الإمام علي بالبحاري"],"سنابس":["حسينية آل رضي","حسينية الصادقية","حسينية العودة","حسينية المعزى","حسينية الناصري","حسينية مكي الخباز","حسينية المعزى بالسنابس","حسينية الخوئي بالسنابس","قبو السادة بسنابس","قاعة السادة للمناسبات بسنابس","قبو السادة بالسنابس","قاعة السادة بالسنابس","صالة السادة بالسنابس"],"الربيعية":["حسينية عمارة بالربيعية"],"دارين":[],"الجارودية":["حسينية آل البيت","حسينية آل السيد كاظم","حسينية آل عبداللطيف","حسينية آل ليث","حسينية الأصيل","حسينية الإمام الحسن","حسينية الإمام الحسين","حسينية الإمام علي","حسينية الرسول الأعظم","حسينية الرضوية","حسينية السليمان","حسينية الشباب","حسينية المدن","حسينية المعراج","حسينية باب الحوائج","مجلس علي الأكبر","حسينية آل البيت بالجارودية","مجلس علي الأكبر بالجارودية","حسينية الإمام زين العابدين بالجارودية","حسينية زين العابدين بالجارودية"],"":["حسينية آل سعيد بالدويج","صالة الأقمار الخمسة","قاعة توليب 20"]};
@@ -3534,7 +3549,9 @@ var qrcode = function() {
       compressImage(cardFile, img => {
         const record = Object.assign({}, fields);
         if (img) record.card_img = img;
-        run().withSuccessHandler(async res => {
+        const submit = () => run().withSuccessHandler(async res => {
+          if (res.duplicate === 'other' && confirm(res.message)) { record.confirm_other = true; return submit(); }
+          if (res.duplicate === 'other') return done();
           if (res.status !== 'success') { done(); return alert(res.message || 'تعذر الإرسال.'); }
           const tk = token || res.token;
           if (cardFile) { btn.textContent = 'جاري رفع البطاقة...'; await sendCard('uploadCard', b => [tk, 'image/jpeg', b, true], 'حُفظت المناسبة'); }
@@ -3546,6 +3563,7 @@ var qrcode = function() {
           resWa.href = 'https://wa.me/?text=' + encodeURIComponent(`رمز تعديل مناسبة (${fields.groom}): ${tk}`);
           openModal('resultModal');
         }).withFailureHandler(fail)[token ? 'updateRecord' : 'addRecord'](...(token ? ['Weddings', token, record] : ['Weddings', record]));
+        submit();
       });
     };
     if (token) send(); else checkThenSend('Weddings', fields, btn, send);
@@ -4531,15 +4549,103 @@ var qrcode = function() {
     $('alerts').innerHTML = `<div class="alerts"><div class="sub-row"><strong>🔔 التنبيهات</strong><button type="button" class="btn btn-outline btn-sm" onclick="refreshAdmin(true)">🔄 تحديث</button></div>` +
       (al.map(x => `<button type="button" class="al-row" onclick="${x[2]}"><span>${x[1]}</span><b class="badge-n">${x[0]}</b></button>`).join('') || '<p class="sub">لا توجد تنبيهات جديدة ✓</p>') + '</div>';
     const act = (cls, a, label, id) => `<button type="button" class="btn ${cls}" data-t="Weddings" data-a="${a}" data-id="${esc(id)}" onclick="execAdmin(this)">${label}</button>`;
-    const reqs = c.req.map(w => `<div class="pq"><strong>${kwIcon(w)} ${isK(w) ? 'خطوبة' : 'زواج'}: ${esc(w.groom)}</strong><div class="sub">${esc(w.bride_father)} • ${esc(w.place_name)} - ${esc(w.town)} • ${esc(w.date)} (${esc(w.time)})</div>
-      <div class="sub">المرسل: ${esc(w.contact_name) || '-'} ${contactLinks(w)}</div>
-      <div class="acts">${adminCan('approve') ? act('btn-success', 'approve', '✓ اعتماد', w.id) : ''}${adminCan('edit') ? act('btn-outline', 'edit', 'تعديل', w.id) : ''}${adminCan('approve') ? act('btn-danger', 'reject', '✕ رفض', w.id) : ''}${adminCan('delete') ? act('btn-outline', 'delete', '🗑 حذف', w.id) : ''}${w.card_file && (adminCan('approve') || adminCan('edit')) ? act('btn-outline', 'card', '🖼 البطاقة', w.id) : ''}</div></div>`).join('');
-    const users = c.users.map(u => `<div class="pq"><strong>🪪 ${esc(u.name)}</strong><div class="sub">${userLine(u)} • ينتظر التوثيق</div>
-      <div class="acts">${userBtn(u, 'approve', '✓ توثيق', 'btn-success')}${userBtn(u, 'delete', 'رفض', 'btn-danger')}</div></div>`).join('');
+    // المفاتيح تبقى محفوظة حتى لا يضيع التحديد عند تحديث القائمة
+    const items = queueItems(c), live = new Set(items.map(x => x.key));
+    qSel.forEach(k => { if (!live.has(k)) qSel.delete(k); });
+    const det = rows => rows.filter(r => r[1]).map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+    const pick = it => `${it.can ? `<input type="checkbox" class="q-pick" data-k="${esc(it.key)}" ${qSel.has(it.key) ? 'checked' : ''} onchange="qPick(this)" aria-label="تحديد">` : ''}`;
+    const more = it => `<button type="button" class="btn btn-outline btn-sm q-more" data-k="${esc(it.key)}" onclick="qToggle(this)">${qOpen.has(it.key) ? '▴ إخفاء التفاصيل' : '👁 عرض التفاصيل'}</button>`;
+    const dupTag = it => it.dup ? '<span class="q-dup">⚠ مكرر — يشبه طلباً قبله</span>' : '';
+    const reqs = items.filter(x => x.w).map(it => { const w = it.w; return `<div class="pq${qSel.has(it.key) ? ' sel' : ''}"><div class="q-head">${pick(it)}<div><strong>${kwIcon(w)} ${isK(w) ? 'خطوبة' : 'زواج'}: ${esc(w.groom)}</strong><div class="sub">${esc(w.place_name)} - ${esc(w.town)} • ${esc(w.date)}</div>${dupTag(it)}</div></div>
+      ${more(it)}<div class="q-det" ${qOpen.has(it.key) ? '' : 'hidden'}>${det([['العريس', esc(w.groom)], ['والد العروس', esc(w.bride_father)], ['البلدة', esc(w.town)], ['المكان', esc(w.place_name)], ['التاريخ', esc(w.date)], ['الوقت', esc(w.time)],
+        ['الخريطة', safeUrl(w.map_url) ? `<a href="${esc(safeUrl(w.map_url))}" target="_blank" rel="noopener">فتح الموقع</a>` : ''], ['المرسل', esc(w.contact_name)], ['التواصل', w.contact_email || w.contact_phone ? contactLinks(w) : ''], ['أُرسل في', esc(w.created_at)]])}
+        ${cardSrc(w) && !w.card_file ? `<img src="${esc(cardSrc(w))}" alt="بطاقة الدعوة">` : ''}</div>
+      <div class="acts">${adminCan('approve') ? act('btn-success', 'approve', '✓ اعتماد', w.id) : ''}${adminCan('edit') ? act('btn-outline', 'edit', 'تعديل', w.id) : ''}${adminCan('approve') ? act('btn-danger', 'reject', '✕ رفض', w.id) : ''}${adminCan('delete') ? act('btn-outline', 'delete', '🗑 حذف', w.id) : ''}${w.card_file && (adminCan('approve') || adminCan('edit')) ? act('btn-outline', 'card', '🖼 البطاقة', w.id) : ''}</div></div>`; }).join('');
+    const users = items.filter(x => x.u).map(it => { const u = it.u; return `<div class="pq${qSel.has(it.key) ? ' sel' : ''}"><div class="q-head">${pick(it)}<div><strong>🪪 ${esc(u.name)}</strong><div class="sub">${userLine(u)} • ينتظر التوثيق</div>${dupTag(it)}</div></div>
+      ${more(it)}<div class="q-det" ${qOpen.has(it.key) ? '' : 'hidden'}>${det([['الاسم', esc(u.name)], ['الجوال', u.phone ? userLine(u) : ''], ['الإيميل', esc(u.email)], ['تاريخ التسجيل', esc(u.created_at)]])}</div>
+      <div class="acts">${userBtn(u, 'approve', '✓ توثيق', 'btn-success')}${userBtn(u, 'delete', 'رفض', 'btn-danger')}</div></div>`; }).join('');
     const resets = c.resets.map(u => `<div class="pq"><strong>🔑 ${esc(u.name)}</strong><div class="sub">نسي كلمة المرور • ${userLine(u)}</div><div class="acts">${userBtn(u, 'reset', 'كلمة مرور مؤقتة', 'btn-success')}</div></div>`).join('');
-    const n = c.req.length + c.users.length + c.resets.length;
-    $('queue').innerHTML = `<h3 style="margin:.8rem 0 .6rem;">⏳ بانتظار الاعتماد (${n})</h3>` + (reqs + users + resets || '<p class="sub">لا توجد طلبات معلّقة ✓</p>');
+    const n = c.req.length + c.users.length + c.resets.length, any = items.some(x => x.can);
+    $('queue').innerHTML = `<h3 style="margin:.8rem 0 .6rem;">⏳ بانتظار الاعتماد (${n})</h3>` +
+      (any ? '<label class="q-all"><input type="checkbox" id="qAll" onchange="qPickAll(this.checked)"> تحديد الكل (بدون المكرر)</label>' : '') +
+      (reqs + users + resets || '<p class="sub">لا توجد طلبات معلّقة ✓</p>') +
+      (any ? '<div class="q-bar"><button type="button" class="btn btn-success" id="qOk" onclick="qApprove()">✓ اعتماد المحدد</button><button type="button" class="btn btn-danger" id="qNo" onclick="qReject()">✕ رفض المحدد</button></div>' : '');
+    qPaint();
     paintBadge();
+  }
+
+  // ===== الاعتماد والرفض الجماعي =====
+  const qSel = new Set(), qOpen = new Set();
+  let qBusy = false;
+  const plainName = s => String(s || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
+  const tail9 = p => String(p || '').replace(/\D/g, '').slice(-9);
+  function queueItems(c) {
+    const same = (a, b) => !!a && !!b && a === b;
+    // القوائم مرتبة من الأحدث؛ المكرر هو ما يوجد طلب أقدم منه يشبهه
+    const reqs = c.req.map((w, i) => ({ key: 'w:' + (w.rid || w.id), w: w, can: adminCan('approve'), dup: c.req.slice(i + 1).some(o =>
+      (o.kind || '') === (w.kind || '') && plainName(o.groom) === plainName(w.groom) &&
+      (same(tail9(o.contact_phone), tail9(w.contact_phone)) || same(plainName(o.contact_email), plainName(w.contact_email)) || same(o.date, w.date))) }));
+    const users = c.users.map(u => ({ key: 'u:' + u.id, u: u, can: adminCan('users'), dup: adminData.users.some((o, j) =>
+      o.id !== u.id && (o.status !== 'pending' || j > adminData.users.indexOf(u)) &&
+      (same(tail9(o.phone), tail9(u.phone)) || same(plainName(o.email), plainName(u.email)) || same(plainName(o.name), plainName(u.name)))) }));
+    return reqs.concat(users);
+  }
+  const qChosen = () => queueItems(queueParts()).filter(x => x.can && qSel.has(x.key));
+  function qPaint() {
+    const n = qSel.size, ok = $('qOk'); if (!ok) return;
+    ok.textContent = '✓ اعتماد المحدد' + (n ? ` (${n})` : ''); $('qNo').textContent = '✕ رفض المحدد' + (n ? ` (${n})` : '');
+    ok.disabled = $('qNo').disabled = !n || qBusy;
+    const clean = queueItems(queueParts()).filter(x => x.can && !x.dup);
+    $('qAll').checked = !!clean.length && clean.every(x => qSel.has(x.key));
+  }
+  function qPick(box) { box.checked ? qSel.add(box.dataset.k) : qSel.delete(box.dataset.k); box.closest('.pq').classList.toggle('sel', box.checked); qPaint(); }
+  function qPickAll(on) { qSel.clear(); if (on) queueItems(queueParts()).forEach(x => { if (x.can && !x.dup) qSel.add(x.key); }); renderQueue(); }
+  function qToggle(btn) {
+    const box = btn.nextElementSibling, open = box.hidden;
+    box.hidden = !open; open ? qOpen.add(btn.dataset.k) : qOpen.delete(btn.dataset.k);
+    btn.textContent = open ? '▴ إخفاء التفاصيل' : '👁 عرض التفاصيل';
+  }
+  function qApprove() {
+    const list = qChosen();
+    if (!list.length || !confirm(`اعتماد ${list.length} من الطلبات؟`)) return;
+    qRun(list, 'approve', '');
+  }
+  function qReject() {
+    const list = qChosen(); if (!list.length) return;
+    const events = list.filter(x => x.w);
+    if (!events.length) { if (confirm(`رفض ${list.length} من المستخدمين؟ سيتم حذف حساباتهم.`)) qRun(list, 'reject', ''); return; }
+    window._rej = null; window._rejMany = list;
+    $('rejWho').textContent = `رفض ${list.length} من الطلبات — سبب واحد للجميع` + (events.length < list.length ? ' (حسابات المستخدمين المحددة تُحذف)' : '');
+    $('rejList').innerHTML = REJECT_REASONS.map(r => `<label class="choice"><input type="checkbox" class="rej-r" value="${r}" ${list.every(x => x.dup) && /مكرر/.test(r) ? 'checked' : ''}> ${r}</label>`).join('');
+    $('rejMore').value = ''; openModal('rejectModal');
+  }
+  // طلب بعد طلب حتى لا يزدحم الخادم
+  async function qRun(list, action, reason) {
+    qBusy = true; qPaint();
+    const failed = [], replies = [];
+    let done = 0;
+    for (const it of list) {
+      const name = it.w ? it.w.groom : it.u.name;
+      const btn = $(action === 'approve' ? 'qOk' : 'qNo'); if (btn) btn.textContent = `جاري التنفيذ ${done + failed.length + 1} من ${list.length}...`;
+      try {
+        const r = it.w ? await callApi('adminAction', ['Weddings', action, it.w.id, adminSession.pass, it.w.rid || '', reason, appBase()])
+          : await callApi('userAction', [it.u.id, action === 'approve' ? 'approve' : 'delete', adminSession.pass]);
+        done++; qSel.delete(it.key);
+        if (r.reply) replies.push({ name: name, reply: r.reply });
+      } catch (e) { failed.push(name + ': ' + e.message); }
+    }
+    qBusy = false;
+    qSummary(`${action === 'approve' ? 'تم اعتماد' : 'تم رفض'} ${done} من ${list.length}`, failed, replies);
+    loadAdminTables(); loadAdminUsers(); loadPublicData();
+  }
+  function qSummary(title, failed, replies) {
+    const wa = replies.filter(x => waNumber(x.reply.phone));
+    const mailed = replies.filter(x => x.reply.mail === 'sent').length;
+    $('qsTitle').textContent = title;
+    $('qsBody').innerHTML = (failed.length ? `<p style="color:#b91c1c;">⚠ تعذر تنفيذ:<br>${failed.map(esc).join('<br>')}</p>` : '') +
+      (mailed ? `<p>📧 أُرسل الرد بالإيميل إلى ${mailed}.</p>` : '') +
+      (wa.length ? '<p class="sub" style="margin:.4rem 0;">أرسل الرد بالواتساب لكل واحد:</p>' + wa.map(x => `<a class="btn btn-outline btn-block" style="margin-bottom:.4rem;text-decoration:none;text-align:center;" target="_blank" rel="noopener" href="https://wa.me/${waNumber(x.reply.phone)}?text=${encodeURIComponent(x.reply.text)}">💬 ${esc(x.name)}${x.reply.wantsWa ? ' (طلب الواتساب)' : ''}</a>`).join('') : '');
+    openModal('qSumModal');
   }
 
   // ===== كلمة مرور المدير =====
@@ -4616,7 +4722,7 @@ var qrcode = function() {
   const appBase = () => location.origin + location.pathname;
   const REJECT_REASONS = ['المناسبة خاصة وليست عامة', 'بيانات ناقصة أو غير واضحة', 'التاريخ أو المكان غير صحيح', 'الطلب مكرر', 'صورة البطاقة غير مناسبة'];
   function openReject(rec) {
-    window._rej = rec;
+    window._rej = rec; window._rejMany = null;
     $('rejWho').textContent = `${rec.groom} / ${rec.bride_father}`;
     $('rejList').innerHTML = REJECT_REASONS.map(r => `<label class="choice"><input type="checkbox" class="rej-r" value="${r}"> ${r}</label>`).join('');
     $('rejMore').value = ''; openModal('rejectModal');
@@ -4625,6 +4731,7 @@ var qrcode = function() {
     const list = Array.from(document.querySelectorAll('.rej-r:checked')).map(c => c.value);
     if ($('rejMore').value.trim()) list.push($('rejMore').value.trim());
     if (!list.length) return alert('اختر سبباً أو اكتبه.');
+    if (window._rejMany) { const many = window._rejMany; window._rejMany = null; closeModal('rejectModal'); return qRun(many, 'reject', list.map(x => '• ' + x).join('\n')); }
     const rec = window._rej, btn = $('rejBtn'); btn.disabled = true;
     run().withSuccessHandler(res => {
       btn.disabled = false;
