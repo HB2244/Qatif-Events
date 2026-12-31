@@ -449,6 +449,19 @@ body #tab-weddings #weddingsTableBody tr.cd>td, body #tab-weddings #weddingsTabl
 body #tab-weddings #weddingsTableBody tr.cd .cd-tx{text-align:right}
 body #tab-weddings #weddingsTableBody tr.cd .cd-father{display:inline !important}
 .q-bar .btn{font-size:.9rem;padding-inline:.35rem}
+
+/* تمييز الأيام في البطاقات: أخضر فاتح وأزرق يتناوبان (الذهبي للمواليد فقط) */
+body #tab-weddings #weddingsTableBody tr.cd.day0{--day:#0f6b55;--daybg:#e4f4ee}
+body #tab-weddings #weddingsTableBody tr.cd.day1{--day:#1f66a8;--daybg:#e3f0fc}
+body #tab-weddings #weddingsTableBody tr.ev.cd .cd-in{background:var(--daybg);border-color:var(--day);border-inline-start-width:7px}
+body #tab-weddings #weddingsTableBody tr.ev.cd .cd-date{background:var(--day)}
+body #tab-weddings #weddingsTableBody tr.ev.cd .cd-date b, body #tab-weddings #weddingsTableBody tr.ev.cd .cd-date small{color:#fff}
+body #tab-weddings #weddingsTableBody tr.ev.cd.day0 .cd-in{background:#fff;border:1px solid #cfe6dc}
+body #tab-weddings #weddingsTableBody tr.ev.cd.day0 .cd-date{background:var(--daybg)}
+body #tab-weddings #weddingsTableBody tr.ev.cd.day0 .cd-date b{color:var(--day)}
+body #tab-weddings #weddingsTableBody tr.ev.cd.day0 .cd-date small{color:#6b5f63}
+body #tab-weddings #weddingsTableBody tr.ev.cd.day-first>td{padding-top:.8rem !important}
+body #tab-weddings #weddingsTableBody tr.ev.cd>td{padding-block:.12rem !important}
 </style>
 </head>
 <body class="wedding-theme">
@@ -738,7 +751,7 @@ body #tab-weddings #weddingsTableBody tr.cd .cd-father{display:inline !important
     <b class="ui-h">ماذا تريد أن ترى؟</b>
     <div id="uiChecks"></div>
     <button type="button" class="btn btn-primary btn-block" onclick="closeModal('uiModal')">تم</button>
-    <button type="button" class="btn btn-outline btn-block" onclick="resetUi()">↩ رجوع للشكل الأصلي</button>
+    <button type="button" class="btn btn-outline btn-block" onclick="if (confirm('إلغاء كل تخصيصاتك والرجوع للشكل الأصلي؟')) resetUi()">↩ رجوع للشكل الأصلي</button>
   </div>
 </div>
 
@@ -3393,7 +3406,7 @@ var qrcode = function() {
 
   function toggleFavorite(id) {
     const i = favorites.indexOf(id);
-    if (i === -1) favorites.push(id); else favorites.splice(i, 1);
+    if (i === -1) favorites.push(id); else if (confirm('إزالة هذه المناسبة من المفضلة؟')) favorites.splice(i, 1); else return;
     try { localStorage.setItem('qatif_favs', JSON.stringify(favorites)); } catch (e) {}
     renderWeddings();
     // تحديث زر المفضلة في صفحة المناسبة المفتوحة
@@ -3496,9 +3509,12 @@ var qrcode = function() {
       return isNaN(d) ? '' : WD[d.getDay()] + (time === 'ليلاً' ? ' ليلة ' + WD[(d.getDay() + 1) % 7] : '');
     };
     const mwCard = m => monthHead(m.h) + `<tr class="cd cd-mw"><td colspan="3"><div class="cd-in">${dateBox(m.date)}<div class="cd-tx"><strong>🌟 ${esc(m.text)}</strong><small>${dayName(m.date, 'ليلاً')}</small></div></div></td></tr>`;
+    let dayNo = -1, dayPrev = null;
     const wCard = (w, idx) => {
       const date = normDate(w.date), d = new Date(date + 'T12:00:00'), fav = favorites.includes(w.id);
-      return (isNaN(d) ? '' : monthHead(hijOf(d))) + `<tr class="ev cd" onclick="rowOpen(event, ${idx})"><td colspan="3"><div class="cd-in">${dateBox(date)}<div class="cd-tx"><strong>${esc(w.groom)}</strong> <span class="cd-father">${esc(w.bride_father)}</span>${cardSrc(w) ? ' 🖼' : ''}<small>${esc(w.place_name)}<span class="cd-town"> - ${esc(w.town)}</span> • ${dayName(date, w.time)}</small></div><button type="button" class="favbtn${fav ? ' on' : ''}" data-id="${esc(w.id)}" aria-label="المفضلة" aria-pressed="${fav}" onclick="toggleFavorite(this.dataset.id)">${fav ? '❤' : '♡'}</button></div></td></tr>`;
+      const newDay = date !== dayPrev;
+      if (newDay) { dayNo++; dayPrev = date; }
+      return (isNaN(d) ? '' : monthHead(hijOf(d))) + `<tr class="ev cd day${dayNo % 2}${newDay ? ' day-first' : ''}" onclick="rowOpen(event, ${idx})"><td colspan="3"><div class="cd-in">${dateBox(date)}<div class="cd-tx"><strong>${esc(w.groom)}</strong> <span class="cd-father">${esc(w.bride_father)}</span>${cardSrc(w) ? ' 🖼' : ''}<small>${esc(w.place_name)}<span class="cd-town"> - ${esc(w.town)}</span> • ${dayName(date, w.time)}</small></div><button type="button" class="favbtn${fav ? ' on' : ''}" data-id="${esc(w.id)}" aria-label="المفضلة" aria-pressed="${fav}" onclick="toggleFavorite(this.dataset.id)">${fav ? '❤' : '♡'}</button></div></td></tr>`;
     };
     // ليالي المواليد التي تسبق هذا التاريخ، بعناوين أيامها
     const flush = before => { while (nights.length && (!before || nights[0].date < before)) { const m = nights.shift(); html += cardMode ? mwCard(m) : mwRow(m); lastKey = ''; } };
@@ -4335,7 +4351,7 @@ var qrcode = function() {
   }
   const logoRedraw = () => { const d = document.querySelector('.logo-box'); if (d) d.outerHTML = logoBox(); };
   function logoSave() { lsSet('qatif_logocfg', JSON.stringify({ on: $('logoOn').checked, pos: $('logoPos').value, size: +$('logoSize').value, op: +$('logoOp').value })); logoRedraw(); }
-  function logoRemove() { lsSet('qatif_logo', ''); logoRedraw(); }
+  function logoRemove() { if (!confirm('حذف اللوجو المحفوظ في هذا الجهاز؟')) return; lsSet('qatif_logo', ''); logoRedraw(); }
   function logoPick(input) {
     const f = input.files[0]; if (!f) return;
     const img = new Image(), u = URL.createObjectURL(f);
@@ -5592,7 +5608,7 @@ var qrcode = function() {
     }).catch(onlyErr);
   }
   function totpOn() { callApi('totpConfirm', [$('totpCode').value, adminSession.pass]).then(r => { adminSession.pass = r.token; alert(r.message); paintTotp(true); }).catch(onlyErr); }
-  function totpOff() { callApi('totpDisable', [$('totpCode').value, adminSession.pass]).then(r => { alert(r.message); paintTotp(false); }).catch(onlyErr); }
+  function totpOff() { if (!confirm('إيقاف التحقق بخطوتين؟ سيصبح الدخول بكلمة المرور فقط.')) return; callApi('totpDisable', [$('totpCode').value, adminSession.pass]).then(r => { alert(r.message); paintTotp(false); }).catch(onlyErr); }
 
   // ===== تشغيل الإضافات =====
   function initExtras() {
