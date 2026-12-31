@@ -462,6 +462,7 @@ body #tab-weddings #weddingsTableBody tr.ev.cd.day0 .cd-date b{color:var(--day)}
 body #tab-weddings #weddingsTableBody tr.ev.cd.day0 .cd-date small{color:#6b5f63}
 body #tab-weddings #weddingsTableBody tr.ev.cd.day-first>td{padding-top:.8rem !important}
 body #tab-weddings #weddingsTableBody tr.ev.cd>td{padding-block:.12rem !important}
+.favseg .seg-btn{white-space:nowrap;padding-inline:.3rem}
 </style>
 </head>
 <body class="wedding-theme">
@@ -494,7 +495,6 @@ body #tab-weddings #weddingsTableBody tr.ev.cd>td{padding-block:.12rem !importan
       <div class="toolbar">
         <div class="filters">
           
-          <div class="seg full"><button type="button" id="segUp" class="seg-btn active" onclick="toggleMenu(false); setWMode(false)">📅 القادمة</button><button type="button" id="segPast" class="seg-btn" onclick="toggleMenu(false); setWMode(true)">🗂 الأرشيف (السابقة)</button></div>
           <button type="button" class="btn btn-outline" onclick="loadPublicData()">🔄 تحديث</button>
           <button type="button" class="btn btn-outline" onclick="exportWeek()">🗓 جدول الأسبوع للمشاركة</button>
           <button type="button" class="btn btn-outline" onclick="exportCurrentSchedule()">🖼 تصدير كصورة</button>
@@ -508,8 +508,9 @@ body #tab-weddings #weddingsTableBody tr.ev.cd>td{padding-block:.12rem !importan
       </div>
     </div>
     <div class="seg favseg">
-      <button type="button" id="favAll" class="seg-btn active" onclick="setFavOnly(false)">كل المناسبات</button>
-      <button type="button" id="favMine" class="seg-btn" onclick="setFavOnly(true)">❤ المفضلة</button>
+      <button type="button" id="favAll" class="seg-btn active" onclick="setView(false, false)">كل المناسبات</button>
+      <button type="button" id="segPast" class="seg-btn" onclick="setView(true, false)">🗂 الأرشيف</button>
+      <button type="button" id="favMine" class="seg-btn" onclick="setView(false, true)">❤ المفضلة</button>
     </div>
     <input type="checkbox" id="favOnlyCheck" hidden>
     <div id="periodBar" hidden>
@@ -3438,8 +3439,6 @@ var qrcode = function() {
 
   function setWMode(p) {
     window._wPast = p;
-    document.getElementById('segUp').classList.toggle('active', !p);
-    document.getElementById('segPast').classList.toggle('active', p);
     renderWeddings();
   }
   function renderWeddings() {
@@ -3591,11 +3590,11 @@ var qrcode = function() {
     $('monthGrid').innerHTML = html;
   }
   function pickDay(iso) { selDay = selDay === iso ? '' : iso; renderWeddings(); }
-  function setFavOnly(v) { $('favOnlyCheck').checked = v; renderWeddings(); }
+  function setView(past, fav) { $('favOnlyCheck').checked = fav; setWMode(past); }
   function paintShowing() {
     const fav = $('favOnlyCheck').checked;
-    $('favAll').classList.toggle('active', !fav); $('favMine').classList.toggle('active', fav);
-    const on = [window._wPast && 'الأرشيف', $('placeFilter').value.slice(2)].filter(Boolean);
+    $('favAll').classList.toggle('active', !fav && !window._wPast); $('segPast').classList.toggle('active', !!window._wPast && !fav); $('favMine').classList.toggle('active', fav);
+    const on = [$('placeFilter').value.slice(2)].filter(Boolean);
     $('showing').hidden = !on.length;
     $('showing').innerHTML = on.length ? `تعرض: <strong>${on.map(esc).join(' • ')}</strong> <button type="button" class="linkbtn" onclick="showAll()">رجوع لكل المناسبات القادمة</button>` : '';
   }
