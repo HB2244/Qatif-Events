@@ -5426,16 +5426,19 @@ var qrcode = function() {
   async function installApp() {
     if (installEvent) {
       installEvent.prompt();
-      try { await installEvent.userChoice; } catch (e) {}
-      installEvent = null; return;
+      let done = false;
+      try { done = (await installEvent.userChoice).outcome === 'accepted'; } catch (e) {}
+      installEvent = null;
+      if (done) return; // إذا لم يكتمل التثبيت تظهر الخطوات والدليل
     }
     const ua = navigator.userAgent;
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|Twitter|WhatsApp|; wv\)/.test(ua);
     const steps = ios
-      ? ['افتح هذه الصفحة في متصفح Safari', 'اضغط زر المشاركة (المربع الذي يخرج منه سهم)', 'اختر «إضافة إلى الشاشة الرئيسية»', 'اضغط «إضافة»']
+      ? ['افتح هذه الصفحة في متصفح Safari', 'اضغط ⋯ بجانب شريط العنوان ثم «مشاركة» (أو زر المشاركة مباشرة إن ظهر)', 'اختر «إضافة إلى الشاشة الرئيسية»', 'اضغط «إضافة»']
       : ['افتح هذه الصفحة في متصفح Chrome', 'اضغط قائمة المتصفح ⋮', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»', 'أكّد بالضغط على «تثبيت»'];
     $('installBody').innerHTML = (inApp ? '<p class="cm">⚠ أنت داخل متصفح تطبيق آخر. انسخ الرابط وافتحه في ' + (ios ? 'Safari' : 'Chrome') + '.</p>' : '')
+      + (/googleusercontent|script\.google/.test(location.hostname) ? '' : '<a class="btn btn-primary btn-block" href="guide.html" style="text-decoration:none;text-align:center;">📖 الدليل المصور والفيديو</a>')
       + `<ol style="padding-inline-start:1.4rem;line-height:2.2;">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <button type="button" class="btn btn-outline btn-block" style="margin-top:.8rem;" onclick="_share.url=location.origin+location.pathname;copyLink()">🔗 نسخ رابط التطبيق</button>`;
     openModal('installModal');
